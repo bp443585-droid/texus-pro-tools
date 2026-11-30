@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Generator Wattage Sizing Guide | Free Home & Jobsite Power Calculator</title>
+  <meta name="description" content="Calculate your exact backup power needs with our free Generator Wattage Sizing Guide. Estimate running and surge watts for home appliances, tools, and emergency essentials." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/generator-wattage-sizing-guide/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Generator Wattage Sizing Guide",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An interactive power calculator to estimate running and starting wattage requirements for domestic appliances, HVAC systems, and heavy tools.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* TOOL SPECIFIC STYLING */
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px; }
+    @media (max-width: 850px) { .calc-grid { grid-template-columns: 1fr; } }
+
+    .appliance-section { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; }
+    .appliance-section h3 { font-size: 1.1rem; color: #0f172a; font-weight: 700; margin-top: 0; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    
+    .appliance-item { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
+    .appliance-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .appliance-label { font-size: 0.95rem; color: #334155; font-weight: 500; display: flex; flex-direction: column; }
+    .appliance-sub { font-size: 0.75rem; color: #64748b; }
+    
+    .appliance-controls { display: flex; align-items: center; gap: 12px; }
+    .qty-input { width: 60px; padding: 8px; text-align: center; border: 2px solid #cbd5e1; border-radius: 8px; font-weight: 700; font-size: 0.95rem; color: #0f172a; background: #ffffff; }
+    .qty-input:focus { border-color: #2563eb; outline: none; }
+
+    .results-box { background: #eff6ff; border: 2px solid #bfdbfe; border-radius: 16px; padding: 30px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+    .results-title { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: #1e40af; font-weight: 700; margin-bottom: 8px; }
+    .results-value { font-size: 3rem; font-weight: 800; color: #1e3a8a; line-height: 1.1; margin-bottom: 15px; }
+    .results-breakdown { display: flex; justify-content: space-around; margin-top: 20px; padding-top: 20px; border-top: 1px solid #bfdbfe; }
+    .breakdown-item { display: flex; flex-direction: column; }
+    .breakdown-label { font-size: 0.8rem; color: #475569; font-weight: 600; text-transform: uppercase; }
+    .breakdown-val { font-size: 1.3rem; color: #0f172a; font-weight: 700; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 20px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 140px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .results-value { font-size: 2.3rem; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>⚡</span> Generator Wattage Sizing Guide</div>
+    
+    <div class="f-card">
+      <div class="calc-grid">
+        <div class="appliance-section">
+          <h3><span>🏠</span> Select Essential Household Loads</h3>
+          
+          <div class="appliance-item">
+            <div class="appliance-label">
+              Refrigerator / Freezer
+              <span class="appliance-sub">700W Running / 2200W Surge</span>
+            </div>
+            <div class="appliance-controls">
+              <input type="number" class="qty-input" id="qty_fridge" value="1" min="0" max="5" oninput="calculatePower()">
+            </div>
+          </div>
+
+          <div class="appliance-item">
+            <div class="appliance-label">
+              Window AC Unit (10k BTU)
+              <span class="appliance-sub">1200W Running / 3600W Surge</span>
+            </div>
+            <div class="appliance-controls">
+              <input type="number" class="qty-input" id="qty_window_ac" value="0" min="0" max="5" oninput="calculatePower()">
+            </div>
+          </div>
+
+          <div class="appliance-item">
+            <div class="appliance-label">
+              Sump Pump (1/2 HP)
+              <span class="appliance-sub">1050W Running / 2150W Surge</span>
+            </div>
+            <div class="appliance-controls">
+              <input type="number" class="qty-input" id="qty_sump" value="0" min="0" max="3" oninput="calculatePower()">
+            </div>
+          </div>
+
+          <div class="appliance-item">
+            <div class="appliance-label">
+              Gas Furnace Blower Fan
+              <span class="appliance-sub">800W Running / 2350W Surge</span>
+            </div>
+            <div class="appliance-controls">
+              <input type="number" class="qty-input" id="qty_furnace" value="0" min="0" max="2" oninput="calculatePower()">
+            </div>
+          </div>
+
+          <div class="appliance-item">
+            <div class="appliance-label">
+              LED Lights / Phone Chargers
+              <span class="appliance-sub">300W Running / 300W Surge</span>
+            </div>
+            <div class="appliance-controls">
+              <input type="number" class="qty-input" id="qty_lights" value="1" min="0" max="10" oninput="calculatePower()">
+            </div>
+          </div>
+
+          <div class="appliance-item">
+            <div class="appliance-label">
+              Wi-Fi Router & Modem
+              <span class="appliance-sub">50W Running / 50W Surge</span>
+            </div>
+            <div class="appliance-controls">
+              <input type="number" class="qty-input" id="qty_wifi" value="1" min="0" max="5" oninput="calculatePower()">
+            </div>
+          </div>
+
+          <div class="appliance-item">
+            <div class="appliance-label">
+              Sذاب / Microwave Oven
+              <span class="appliance-sub">1500W Running / 1500W Surge</span>
+            </div>
+            <div class="appliance-controls">
+              <input type="number" class="qty-input" id="qty_microwave" value="0" min="0" max="2" oninput="calculatePower()">
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div class="results-box">
+            <div class="results-title">Recommended Generator Size</div>
+            <div class="results-value" id="totalGeneratorSize">3,500 W</div>
+            <p style="font-size: 0.9rem; color: #334155; margin: 0 0 10px 0;">Includes safety buffer for peak starting loads.</p>
+            
+            <div class="results-breakdown">
+              <div class="breakdown-item">
+                <span class="breakdown-label">Running Watts</span>
+                <span class="breakdown-val" id="totalRunningWatts">1,050 W</span>
+              </div>
+              <div class="breakdown-item">
+                <span class="breakdown-label">Max Surge Watts</span>
+                <span class="breakdown-val" id="totalSurgeWatts">2,550 W</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="f-action-strip">
+            <button class="f-btn f-btn-convert" onclick="calculatePower()">Recalculate Power</button>
+            <button class="f-btn f-btn-clear" onclick="resetCalculator()">Reset Defaults</button>
+          </div>
+        </div>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Sizing Advisory Note:</span>
+        Motor-driven appliances (fridges, pumps, compressors) require high starting (surge) wattage for a few seconds when cycling on. Ensure your portable or standby generator can handle the peak combined surge of any motor appliances running concurrently.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Complete Generator Wattage Sizing Guide: Calculating Running vs. Starting Power Requirements for Homes and Jobsites</h2>
+      <p class="seo-p">Selecting an appropriately sized backup generator is critical for protecting sensitive electronics, maintaining essential household comfort during grid failures, and ensuring continuous tool operation on remote construction sites. Purchasing a generator that is too small leads to frequent circuit overloads, tripped breakers, and potential motor burnout. Conversely, oversizing a unit results in unnecessary capital expense, excessive fuel consumption, and inefficient engine operating loads. This professional sizing guide explores the mechanical principles of running and surge wattage, reviews electrical load calculations, and provides expert strategies for matching your unique power profile to the ideal generator model.</p>
+      <p class="seo-p">Understanding the distinction between continuous load capacity and motor starting surges is the foundation of electrical engineering safety. Whether you are prepping for hurricane season storms or rigging a mobile work trailer, calculating true wattage demands prevents costly equipment failures.</p>
+
+      <div class="seo-callout">
+        <strong>The Motor Surge Multiplier:</strong> Electric motors equipped with compressors or inductive coils (such as refrigerators, well pumps, and air conditioners) typically require <b>2 to 3 times</b> their rated running wattage for a split second upon startup. Your generator must accommodate these cumulative peak surges without stalling.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Continuous vs. Starting Wattage Dynamics</h3>
+      <p class="seo-p">When analyzing appliance specifications, you will encounter two primary power metrics. Proper electrical planning accounts for both metrics simultaneously:</p>
+
+      <h4 class="seo-h3">1. Running (Rated) Watts</h4>
+      <p class="seo-p">Running watts represent the steady-state electrical power required to keep an appliance operating continuously once it has successfully initialized. This is the baseline load your generator must sustain over long operating hours.</p>
+
+      <h4 class="seo-h3">2. Starting (Surge) Watts</h4>
+      <p class="seo-p">Starting watts represent the initial electrical surge required to overcome stationary inertia in motor-driven machinery. While this surge lasts only a few milliseconds to a few seconds, it dictates the absolute peak output capacity your generator alternator must deliver.</p>
+
+      <h4 class="seo-h3">3. Power Factor and Inverter Technology</h4>
+      <p class="seo-p">Modern inverter generators provide clean, stable sine wave power with low Total Harmonic Distortion (THD), making them ideal for sensitive medical devices, laptops, and smart home appliances. Traditional open-frame contractor generators offer robust raw power output but require careful load management to protect electronic circuits.</p>
+
+      <h3>The Statutory Reference Matrix: Common Appliance Wattage Reference Table</h3>
+      <p class="seo-p">Review this standard appliance wattage matrix to estimate your total power consumption profile when sizing a portable or standby generator:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Appliance / Device Category</th>
+              <th>Estimated Running Watts</th>
+              <th>Estimated Starting (Surge) Watts</th>
+              <th>Primary Power Supply Considerations</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Standard Refrigerator / Freezer</td>
+              <td>700 W</td>
+              <td>2,200 W</td>
+              <td>Inductive compressor load; runs intermittently throughout the day.</td>
+            </tr>
+            <tr>
+              <td>Window Air Conditioner (10,000 BTU)</td>
+              <td>1,200 W</td>
+              <td>3,600 W</td>
+              <td>Heavy motor surge; requires dedicated circuit breaker allocation.</td>
+            </tr>
+            <tr>
+              <td>Sump Pump (1/2 HP)</td>
+              <td>1,050 W</td>
+              <td>2,150 W</td>
+              <td>Essential flood prevention tool; requires high wet-environment safety margins.</td>
+            </tr>
+            <tr>
+              <td>Gas Furnace Blower Fan</td>
+              <td>800 W</td>
+              <td>2,350 W</td>
+              <td>Powers forced-air heating systems during winter power outages.</td>
+            </tr>
+            <tr>
+              <td>Portable Space Heater</td>
+              <td>1,500 W</td>
+              <td>1,500 W</td>
+              <td>Pure resistive load; running watts equal starting watts.</td>
+            </tr>
+            <tr>
+              <td>LED Home Lighting &amp; Phone Chargers</td>
+              <td>300 W</td>
+              <td>300 W</td>
+              <td>Low-draw resistive load; safe for continuous multi-hour operation.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Generator Sizing &amp; Safety</h3>
+
+      <h3>How do I calculate total running and starting watts manually?</h3>
+      <p class="seo-p">To calculate total running watts, sum the running wattage of all appliances you intend to operate simultaneously. To determine starting wattage requirements, take your total running wattage and add the single highest starting wattage of the largest motor-driven appliance you plan to start. Do not add all starting watts together, as motors rarely cycle on at the exact same millisecond.</p>
+
+      <h3>Can I run sensitive electronics like computers on a standard generator?</h3>
+      <p class="seo-p">Standard portable generators produce power with higher harmonic distortion, which can potentially damage microprocessors in modern laptops, televisions, and smart home hubs. For sensitive electronics, choose an inverter generator featuring clean sine wave output with less than 3% THD.</p>
+
+      <h3>How does altitude and ambient temperature affect generator output?</h3>
+      <p class="seo-p">Internal combustion engines lose approximately 3.5% of their rated power for every 1,000 feet of elevation gain above sea level. Additionally, high ambient temperatures above 85°F (30°C) reduce engine cooling efficiency, requiring you to apply a 10% to 15% safety capacity buffer when sizing your unit for high-heat regions.</p>
+
+      <h3 class="seo-h2">Summary: Best Practices for Safe Generator Operation</h3>
+      <p class="seo-p">Proper generator sizing ensures reliable emergency preparedness and jobsite productivity. Always position portable generators at least 20 feet away from structures with the exhaust pointed away from windows and doors to prevent carbon monoxide poisoning. Never operate generators in enclosed spaces, garages, or damp rainy conditions without proper weather-proof enclosures.</p>
+      <p class="seo-p">Our interactive Generator Wattage Sizing Guide calculates your exact power requirements instantly, ensuring you select the optimal generator capacity without guesswork.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+
+    // TOOL LOGIC
+    const appliances = [
+      { id: 'qty_fridge', running: 700, surge: 2200 },
+      { id: 'qty_window_ac', running: 1200, surge: 3600 },
+      { id: 'qty_sump', running: 1050, surge: 2150 },
+      { id: 'qty_furnace', running: 800, surge: 2350 },
+      { id: 'qty_lights', running: 300, surge: 300 },
+      { id: 'qty_wifi', running: 50, surge: 50 },
+      { id: 'qty_microwave', running: 1500, surge: 1500 }
+    ];
+
+    function calculatePower() {
+      let totalRunning = 0;
+      let maxSingleSurge = 0;
+      let totalSurgeSum = 0;
+
+      appliances.forEach(app => {
+        const qty = parseInt(document.getElementById(app.id).value) || 0;
+        if (qty > 0) {
+          const run = app.running * qty;
+          const surg = app.surge * qty;
+          totalRunning += run;
+          totalSurgeSum += run; // base surge component
+          
+          // Find single largest motor surge addition
+          const singleItemSurge = app.surge - app.running;
+          if (singleItemSurge > maxSingleSurge && qty > 0) {
+            maxSingleSurge = singleItemSurge;
+          }
+        }
+      });
+
+      const totalSurge = totalRunning + maxSingleSurge;
+      // Recommended generator size with 20% safety margin over total surge/running peak
+      const recommendedSize = Math.ceil((totalSurge * 1.15) / 500) * 500;
+      const finalSize = Math.max(recommendedSize, 1000);
+
+      document.getElementById('totalRunningWatts').textContent = totalRunning.toLocaleString() + ' W';
+      document.getElementById('totalSurgeWatts').textContent = totalSurge.toLocaleString() + ' W';
+      document.getElementById('totalGeneratorSize').textContent = finalSize.toLocaleString() + ' W';
+    }
+
+    function resetCalculator() {
+      document.getElementById('qty_fridge').value = 1;
+      document.getElementById('qty_window_ac').value = 0;
+      document.getElementById('qty_sump').value = 0;
+      document.getElementById('qty_furnace').value = 0;
+      document.getElementById('qty_lights').value = 1;
+      document.getElementById('qty_wifi').value = 1;
+      document.getElementById('qty_microwave').value = 0;
+      calculatePower();
+    }
+
+    // Initial calculation on load
+    window.addEventListener('DOMContentLoaded', calculatePower);
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
