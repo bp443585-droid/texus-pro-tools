@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Freelance Project Retainer Calculator | Calculate Retainer & Project Fees</title>
+  <meta name="description" content="Calculate profitable freelance retainers and project milestone budgets instantly. Plan your hourly rates, billable hours, project scope, and recurring revenue models securely." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/freelance-project-retainer-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Freelance Project Retainer Calculator",
+    "operatingSystem": "Web",
+    "applicationCategory": "BusinessApplication",
+    "description": "An advanced financial planning utility for independent contractors and agencies to estimate project scopes, fixed-fee bids, and recurring monthly retainers accurately.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* TOOL-SPECIFIC LAYOUT STYLES */
+    .calc-tabs { display: flex; gap: 10px; margin-bottom: 30px; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; }
+    .calc-tab { background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; padding: 10px 20px; font-weight: 700; border-radius: 10px; cursor: pointer; transition: all 0.2s; font-size: 0.95rem; }
+    .calc-tab.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-input-field { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-input-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    .calc-results-box { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 24px; margin-top: 20px; }
+    .calc-result-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0; }
+    .calc-result-row:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .calc-result-label { font-size: 0.95rem; color: #475569; font-weight: 600; }
+    .calc-result-value { font-size: 1.4rem; color: #0f172a; font-weight: 800; }
+    .calc-result-value.highlight { color: #2563eb; font-size: 1.8rem; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 25px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      .calc-tabs { flex-direction: column; gap: 8px; }
+      .calc-tab { width: 100%; text-align: center; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>📊</span> Freelance Project Retainer Calculator</div>
+    
+    <div class="f-card">
+      <div class="calc-tabs">
+        <button class="calc-tab active" onclick="switchCalculatorMode('retainer')">Monthly Retainer Mode</button>
+        <button class="calc-tab" onclick="switchCalculatorMode('project')">Fixed-Fee Project Mode</button>
+      </div>
+
+      <!-- RETAINER MODE -->
+      <div id="retainerPanel" class="calc-mode-panel">
+        <div class="f-io-grid">
+          <div class="f-panel-box">
+            <label for="retTargetIncome">Desired Monthly Income ($)</label>
+            <input type="number" id="retTargetIncome" class="f-input-field" value="5000" min="0" step="100" oninput="calculateRetainer()">
+          </div>
+          <div class="f-panel-box">
+            <label for="retOverhead">Monthly Business Expenses ($)</label>
+            <input type="number" id="retOverhead" class="f-input-field" value="500" min="0" step="50" oninput="calculateRetainer()">
+          </div>
+        </div>
+
+        <div class="f-io-grid">
+          <div class="f-panel-box">
+            <label for="retHours">Allocated Monthly Hours per Client</label>
+            <input type="number" id="retHours" class="f-input-field" value="20" min="1" step="1" oninput="calculateRetainer()">
+          </div>
+          <div class="f-panel-box">
+            <label for="retTaxBuffer">Tax & Profit Buffer (%)</label>
+            <input type="number" id="retTaxBuffer" class="f-input-field" value="30" min="0" max="100" step="1" oninput="calculateRetainer()">
+          </div>
+        </div>
+
+        <div class="calc-results-box">
+          <div class="calc-result-row">
+            <span class="calc-result-label">Recommended Hourly Rate:</span>
+            <span class="calc-result-value" id="resRetHourly">$57.14</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Suggested Monthly Retainer Fee:</span>
+            <span class="calc-result-value highlight" id="resRetMonthly">$1,142.86</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT MODE -->
+      <div id="projectPanel" class="calc-mode-panel" style="display: none;">
+        <div class="f-io-grid">
+          <div class="f-panel-box">
+            <label for="projHourlyRate">Your Target Hourly Rate ($)</label>
+            <input type="number" id="projHourlyRate" class="f-input-field" value="75" min="0" step="5" oninput="calculateProject()">
+          </div>
+          <div class="f-panel-box">
+            <label for="projEstimatedHours">Estimated Project Hours</label>
+            <input type="number" id="projEstimatedHours" class="f-input-field" value="40" min="1" step="1" oninput="calculateProject()">
+          </div>
+        </div>
+
+        <div class="f-io-grid">
+          <div class="f-panel-box">
+            <label for="projRiskMargin">Scope Creep / Risk Buffer (%)</label>
+            <input type="number" id="projRiskMargin" class="f-input-field" value="20" min="0" max="100" step="1" oninput="calculateProject()">
+          </div>
+          <div class="f-panel-box">
+            <label for="projMilestones">Number of Milestones</label>
+            <input type="number" id="projMilestones" class="f-input-field" value="3" min="1" max="10" step="1" oninput="calculateProject()">
+          </div>
+        </div>
+
+        <div class="calc-results-box">
+          <div class="calc-result-row">
+            <span class="calc-result-label">Total Project Estimate (with buffer):</span>
+            <span class="calc-result-value highlight" id="resProjTotal">$3,600.00</span>
+          </div>
+          <div class="calc-result-row">
+            <span class="calc-result-label">Per Milestone Payment (Split):</span>
+            <span class="calc-result-value" id="resProjMilestone">$1,200.00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="recalculateActiveMode()">Recalculate Totals</button>
+        <button class="f-btn f-btn-copy" id="copyCalculationBtn" onclick="copyCalculationSummary()">📋 Copy Estimate Summary</button>
+        <button class="f-btn f-btn-clear" onclick="resetCalculatorForm()">Reset</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Secure Financial Sandbox Notice:</span>
+        All calculations execute entirely inside your local browser instance. No financial metrics, client data, or revenue numbers are transmitted or stored externally.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering Independent Contractor Finances: How to Price Freelance Projects, Structure Monthly Retainers, and Ensure Sustainable Business Growth</h2>
+      <p class="seo-p">Transitioning from a traditional salaried position into independent freelancing or starting a boutique digital agency requires a complete paradigm shift in financial planning. Unlike corporate employees who receive steady biweekly paychecks that automatically account for payroll taxes, health insurance, retirement contributions, and paid time off, independent consultants must bundle all these overhead variables directly into every billable hour and project quote. Without rigorous mathematical pricing models, freelancers frequently experience debilitating cash flow crunches, unpaid overtime, and professional burnout.</p>
+      <p class="seo-p">This extensive manual explores the core economic mechanics of freelance pricing, compares fixed-fee project models against recurring monthly retainers, reviews strategies for mitigating scope creep, and outlines industry-standard formulas to protect your bottom line securely.</p>
+
+      <div class="seo-callout">
+        <strong>The Retainer Advantage:</strong> Securing a recurring monthly retainer locks in predictable baseline revenue, stabilizes cash flow during economic downturns, and guarantees dedicated bandwidth for your most valued client partnerships.
+      </div>
+
+      <h3 class="seo-h2">The Financial Architecture: Hourly Rates vs. Fixed-Fee Retainers</h3>
+      <p class="seo-p">When structuring agreements for clients, independent professionals typically rely on three primary compensation models, each carrying distinct advantages and operational risks:</p>
+
+      <h4 class="seo-h3">1. Traditional Hourly Billing</h4>
+      <p class="seo-p">Charging by the hour is the simplest way to start, ensuring you get paid for every minute worked. However, hourly billing creates a direct inverse relationship between efficiency and income: as you gain expertise and complete tasks faster, your total earnings decrease. Furthermore, hourly models often cause client anxiety over unpredictable invoicing totals.</p>
+
+      <h4 class="seo-h3">2. Fixed-Fee Project Quotes</h4>
+      <p class="seo-p">Fixed-fee pricing shifts the focus from time spent to value delivered. Clients love predictable budgets, and efficient contractors can significantly increase their effective hourly earnings by finishing work ahead of schedule. The primary danger here is "scope creep"—when clients continuously request uncontracted additions without corresponding budget increases.</p>
+
+      <h4 class="seo-h3">3. Recurring Monthly Retainers</h4>
+      <p class="seo-p">Retainers combine the best of both worlds by establishing a guaranteed monthly fee in exchange for a set number of allocated hours or priority turnaround times. This model establishes predictable baseline revenue for the freelancer while giving the client dedicated, on-call agency support.</p>
+
+      <h3>The Statutory Reference Matrix: Comprehensive Freelance Financial Benchmarks</h3>
+      <p class="seo-p">Reviewing standard financial metrics helps calibrate your business model against industry averages and sustainable growth targets:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Business Metric Category</th>
+              <th>Junior / Entry Level</th>
+              <th>Mid-Level Specialist</th>
+              <th>Senior Expert / Agency Lead</th>
+              <th>Strategic Impact & Management Goal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Effective Hourly Rate</td>
+              <td>$35 – $60 / hr</td>
+              <td>$75 – $125 / hr</td>
+              <td>$150 – $300+ / hr</td>
+              <td>Covers operational overhead, self-employment tax, and profit margins.</td>
+            </tr>
+            <tr>
+              <td>Monthly Retainer Fee</td>
+              <td>$1,000 – $2,500 / mo</td>
+              <td>$3,000 – $6,500 / mo</td>
+              <td>$8,000 – $20,000+ / mo</td>
+              <td>Stabilizes baseline revenue and covers predictable fixed expenses.</td>
+            </tr>
+            <tr>
+              <td>Tax & Profit Buffer</td>
+              <td>25% – 30%</td>
+              <td>30% – 35%</td>
+              <td>35% – 45%</td>
+              <td>Insulates against unexpected self-employment tax liabilities and sick leave.</td>
+            </tr>
+            <tr>
+              <td>Scope Creep Margin</td>
+              <td>15% – 20%</td>
+              <td>20% – 25%</td>
+              <td>25% – 30%</td>
+              <td>Absorbs minor client revisions and extra communication rounds safely.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Business Strategy Segment</h3>
+
+      <h3>How do I calculate my baseline hourly rate from scratch?</h3>
+      <p class="seo-p">To calculate your true hourly rate, determine your desired annual personal income, add your annual business overhead expenses (software licenses, insurance, hardware), and factor in self-employment taxes (typically 15.3% in the US). Divide this total sum by your realistic billable hours per year (accounting for vacation, sick days, and non-billable marketing time—usually around 1,000 to 1,200 hours annually).</p>
+
+      <h3>What is the best way to handle scope creep on fixed-fee projects?</h3>
+      <p class="seo-p">Always establish a clear Statement of Work (SOW) before starting any project. Define exact deliverable counts, round limits for revisions, and turnaround schedules. When a client requests work outside the agreed scope, politely provide a formal change order outlining the additional hours and cost required.</p>
+
+      <h3>Should unused monthly retainer hours roll over to the next month?</h3>
+      <p class="seo-p">As a general rule, standard industry practice dictates a "use-it-or-lose-it" policy for monthly retainers. Because you are reserving your professional capacity and blocking out schedule availability for that client, unused hours do not roll over, as your operational overhead and opportunity costs remain fixed.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Freelance Financial Management</h3>
+      <p class="seo-p">Achieving long-term financial independence as a freelancer requires treating your solo practice like a serious enterprise. Maintain dedicated business bank accounts, rigorously track your billable and non-billable hours, incorporate healthy risk and tax buffers into every proposal, and transition steady clients into recurring monthly retainer agreements.</p>
+      <p class="seo-p">Our Advanced Freelance Project Retainer Calculator automates all these computational forecasting routines instantly, giving you precise, transparent financial targets across any desktop or mobile device.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    function switchCalculatorMode(mode) {
+      const tabs = document.querySelectorAll('.calc-tab');
+      tabs.forEach(t => t.classList.remove('active'));
+      
+      if (mode === 'retainer') {
+        document.querySelectorAll('.calc-tab')[0].classList.add('active');
+        document.getElementById('retainerPanel').style.display = 'block';
+        document.getElementById('projectPanel').style.display = 'none';
+        calculateRetainer();
+      } else {
+        document.querySelectorAll('.calc-tab')[1].classList.add('active');
+        document.getElementById('retainerPanel').style.display = 'none';
+        document.getElementById('projectPanel').style.display = 'block';
+        calculateProject();
+      }
+    }
+
+    function calculateRetainer() {
+      const income = parseFloat(document.getElementById('retTargetIncome').value) || 0;
+      const overhead = parseFloat(document.getElementById('retOverhead').value) || 0;
+      const hours = parseFloat(document.getElementById('retHours').value) || 1;
+      const taxBuffer = parseFloat(document.getElementById('retTaxBuffer').value) || 0;
+
+      const grossNeeded = (income + overhead) * (1 + (taxBuffer / 100));
+      const hourlyRate = grossNeeded / hours;
+      const monthlyRetainer = hourlyRate * hours;
+
+      document.getElementById('resRetHourly').textContent = '$' + hourlyRate.toFixed(2);
+      document.getElementById('resRetMonthly').textContent = '$' + monthlyRetainer.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    }
+
+    function calculateProject() {
+      const hourlyRate = parseFloat(document.getElementById('projHourlyRate').value) || 0;
+      const estHours = parseFloat(document.getElementById('projEstimatedHours').value) || 0;
+      const riskMargin = parseFloat(document.getElementById('projRiskMargin').value) || 0;
+      const milestones = parseInt(document.getElementById('projMilestones').value) || 1;
+
+      const baseTotal = hourlyRate * estHours;
+      const grandTotal = baseTotal * (1 + (riskMargin / 100));
+      const perMilestone = grandTotal / milestones;
+
+      document.getElementById('resProjTotal').textContent = '$' + grandTotal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      document.getElementById('resProjMilestone').textContent = '$' + perMilestone.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    }
+
+    function recalculateActiveMode() {
+      const retainerVisible = document.getElementById('retainerPanel').style.display !== 'none';
+      if (retainerVisible) {
+        calculateRetainer();
+      } else {
+        calculateProject();
+      }
+    }
+
+    function resetCalculatorForm() {
+      const retainerVisible = document.getElementById('retainerPanel').style.display !== 'none';
+      if (retainerVisible) {
+        document.getElementById('retTargetIncome').value = 5000;
+        document.getElementById('retOverhead').value = 500;
+        document.getElementById('retHours').value = 20;
+        document.getElementById('retTaxBuffer').value = 30;
+        calculateRetainer();
+      } else {
+        document.getElementById('projHourlyRate').value = 75;
+        document.getElementById('projEstimatedHours').value = 40;
+        document.getElementById('projRiskMargin').value = 20;
+        document.getElementById('projMilestones').value = 3;
+        calculateProject();
+      }
+    }
+
+    function copyCalculationSummary() {
+      const retainerVisible = document.getElementById('retainerPanel').style.display !== 'none';
+      let summaryText = '';
+
+      if (retainerVisible) {
+        const hourly = document.getElementById('resRetHourly').textContent;
+        const monthly = document.getElementById('resRetMonthly').textContent;
+        const hours = document.getElementById('retHours').value;
+        summaryText = `Freelance Retainer Estimate:\n- Monthly Retainer Fee: ${monthly}\n- Allocated Hours: ${hours} hrs/mo\n- Recommended Hourly Rate: ${hourly}`;
+      } else {
+        const total = document.getElementById('resProjTotal').textContent;
+        const milestone = document.getElementById('resProjMilestone').textContent;
+        const milestonesCount = document.getElementById('projMilestones').value;
+        summaryText = `Fixed-Fee Project Estimate:\n- Total Project Cost: ${total}\n- Milestone Breakdown (${milestonesCount} milestones): ${milestone} each`;
+      }
+
+      navigator.clipboard.writeText(summaryText).then(() => {
+        const btn = document.getElementById('copyCalculationBtn');
+        const originalText = btn.textContent;
+        btn.textContent = '✅ Copied to Clipboard!';
+        setTimeout(() => { btn.textContent = originalText; }, 2000);
+      }).catch(err => {
+        console.error('Failed to copy text: ', err);
+      });
+    }
+
+    // Initialize default calculation on load
+    window.onload = function() {
+      calculateRetainer();
+    };
+
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
