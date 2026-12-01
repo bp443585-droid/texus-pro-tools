@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Stripe Fee & Net Payout Calculator | Calculate Online Payment Deductions</title>
+  <meta name="description" content="Calculate your exact Stripe transaction fees, net payout, and the required charge amount if you want to pass fees onto customers. Fast, accurate, and free online financial calculator." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/stripe-fee-net-payout-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Stripe Fee & Net Payout Calculator Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "FinanceApplication",
+    "description": "An advanced financial calculation tool to evaluate exact payment gateway deductions, net payout amounts, and reverse fee additions instantly.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* INTERACTIVE GRID & INPUT SYSTEM */
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-input-field, .f-select-field { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 14px 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-input-field:focus, .f-select-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* RESULTS STATS CARDS */
+    .calc-results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 25px 0 20px 0; }
+    .calc-stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; text-align: left; box-sizing: border-box; }
+    .calc-stat-box.highlight { background: #eff6ff; border-color: #bfdbfe; }
+    .calc-stat-label { font-size: 0.8rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .calc-stat-value { font-size: 1.6rem; font-weight: 800; color: #0f172a; font-family: 'Courier New', Courier, monospace; }
+    .calc-stat-box.highlight .calc-stat-value { color: #1d4ed8; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 15px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+      .calc-results-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>💳</span> Stripe Fee & Net Payout Calculator</div>
+    
+    <div class="f-card">
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="amountInput">Transaction Amount ($)</label>
+          <input type="number" id="amountInput" class="f-input-field" value="100.00" min="0" step="0.01" oninput="calculateStripeFees()" />
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="regionSelect">Stripe Region / Tier Plan</label>
+          <select id="regionSelect" class="f-select-field" onchange="updateDefaultRates(); calculateStripeFees();">
+            <option value="us_standard">US Standard (2.9% + $0.30)</option>
+            <option value="us_in_person">US In-Person / Terminal (2.7% + $0.05)</option>
+            <option value="eu_standard">Europe Standard (1.5% + €0.25)</option>
+            <option value="uk_standard">UK Standard (1.5% + £0.20)</option>
+            <option value="custom">Custom Flat Rates</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="f-io-grid" id="customRateGroup" style="display: none; margin-top: 15px;">
+        <div class="f-panel-box">
+          <label for="customPercentage">Percentage Fee (%)</label>
+          <input type="number" id="customPercentage" class="f-input-field" value="2.9" min="0" step="0.01" oninput="calculateStripeFees()" />
+        </div>
+        <div class="f-panel-box">
+          <label for="customFixed">Fixed Fee ($)</label>
+          <input type="number" id="customFixed" class="f-input-field" value="0.30" min="0" step="0.01" oninput="calculateStripeFees()" />
+        </div>
+      </div>
+
+      <div class="calc-results-grid">
+        <div class="calc-stat-box">
+          <div class="calc-stat-label">Stripe Processing Fee</div>
+          <div class="calc-stat-value" id="resFee">$3.20</div>
+        </div>
+        <div class="calc-stat-box highlight">
+          <div class="calc-stat-label">Your Net Payout</div>
+          <div class="calc-stat-value" id="resNet">$96.80</div>
+        </div>
+        <div class="calc-stat-box">
+          <div class="calc-stat-label">Charge to Break Even (Pass Fee)</div>
+          <div class="calc-stat-value" id="resBreakEven">$103.30</div>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="calculateStripeFees()">Recalculate Totals</button>
+        <button class="f-btn f-btn-copy" id="copyResultsBtn" onclick="copyStripeResults()">📋 Copy Financial Breakdown</button>
+        <button class="f-btn f-btn-clear" onclick="resetStripeCalculator()">Reset</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Instant Financial Modeling Approved:</span>
+        Calculations update live as you type. Use the "Charge to Break Even" figure to determine exact customer invoice totals when passing processing fees onto clients.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering Payment Gateway Mathematics: Understanding Stripe Transaction Fees, Interchanged Rates, and Net Payout Optimizations</h2>
+      <p class="seo-p">Operating a modern e-commerce enterprise, software-as-a-service (SaaS) platform, or digital agency requires absolute transparency into transaction processing expenses. Payment gateways like Stripe simplify credit card acceptance globally, but their fee structures—composed of a variable percentage plus a fixed flat fee per charge—directly impact profit margins. If founders fail to account for these deductions during pricing model creation, processing fees can quietly erode up to 15% of net revenues on low-ticket invoices.</p>
+      <p class="seo-p">This extensive financial engineering manual examines Stripe pricing tiers, analyzes international cross-border currency conversion surcharges, reviews the mechanics of passing processing fees onto customers legally, and outlines best practices to optimize cash flow reconciliation cleanly.</p>
+
+      <div class="seo-callout">
+        <strong>The Revenue Retention Equation:</strong> Stripe's standard US online card processing formula is calculated as <br><b>Fee = (Amount × 0.029) + $0.30</b>. For international cards or currency conversions, additional surcharges apply automatically.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Fee Calculation Mechanics and Algebraic Breakdown</h3>
+      <p class="seo-p">When an electronic payment passes through the Stripe API infrastructure, three core calculations take place instantly:</p>
+
+      <h4 class="seo-h3">1. The Variable Percentage Deduction</h4>
+      <p class="seo-p">The primary component scales proportionally with transaction volume. Standard domestic card charges in the United States incur a 2.9% processor fee. High-volume merchants can negotiate customized interchange-plus pricing models with dedicated account representatives.</p>
+
+      <h4 class="seo-h3">2. The Per-Transaction Flat Fee</h4>
+      <p class="seo-p">Regardless of whether a customer purchases a $5 e-book or a $5,000 consulting package, Stripe deducts a flat authorization fee (typically $0.30 in the US, £0.20 in the UK, and €0.25 in the EU). This flat fee makes micro-transactions disproportionately expensive for merchants.</p>
+
+      <h4 class="seo-h3">3. Reverse Fee Calculations (Passing Fees to Buyers)</h4>
+      <p class="seo-p">To calculate the exact invoice amount required to receive a clean net payout (e.g., exactly $100.00 in your bank account), simple subtraction fails because Stripe charges the percentage on the *total* gross amount. The correct mathematical formula is:</p>
+      <p class="seo-p" style="background: #f8fafc; padding: 15px; border-radius: 8px; font-family: monospace;"><b>Gross Total = (Target Net + Fixed Fee) / (1 - Percentage Fee)</b></p>
+
+      <h3>Global Payment Gateway Reference Matrix: Standard Stripe Pricing Tiers</h3>
+      <p class="seo-p">Reviewing regional processing fee benchmarks is essential for businesses operating across multiple international jurisdictions:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Geographic Region & Tier</th>
+              <th>Percentage Fee (%)</th>
+              <th>Fixed Fee Amount</th>
+              <th>International Card Surcharge</th>
+              <th>Currency Conversion Fee</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>US Standard Online</td>
+              <td>2.9%</td>
+              <td>$0.30</td>
+              <td>+1.5%</td>
+              <td>1.0%</td>
+            </tr>
+            <tr>
+              <td>US In-Person (Terminal)</td>
+              <td>2.7%</td>
+              <td>$0.05</td>
+              <td>+1.5%</td>
+              <td>1.0%</td>
+            </tr>
+            <tr>
+              <td>Europe (EEA) Cards</td>
+              <td>1.5%</td>
+              <td>€0.25</td>
+              <td>+2.0% (Non-EEA)</td>
+              <td>2.0%</td>
+            </tr>
+            <tr>
+              <td>United Kingdom (UK)</td>
+              <td>1.5%</td>
+              <td>£0.20</td>
+              <td>+2.0% (International)</td>
+              <td>2.0%</td>
+            </tr>
+            <tr>
+              <td>Non-Profit Organization (US)</td>
+              <td>2.2%</td>
+              <td>$0.30</td>
+              <td>+1.5%</td>
+              <td>1.0%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Financial Operations Segment</h3>
+
+      <h3>How can I legally pass Stripe processing fees onto my customers?</h3>
+      <p class="seo-p">Surcharging laws vary significantly depending on your jurisdiction and business type. In the United States, credit card surcharging is legal in most states (with specific restrictions in states like Connecticut and Massachusetts) provided you do not surcharge debit cards or prepaid cards, and you clearly disclose the fee to the customer prior to checkout. Always consult a local legal professional before altering checkout pricing policies.</p>
+
+      <h3>Are Stripe fees refunded when I issue a customer refund?</h3>
+      <p class="seo-p">Effective March 2022, Stripe no longer returns the fixed transaction fee ($0.30 in the US) when you issue a full or partial refund to a customer. The variable percentage fee, however, is credited back to your account balance. This means merchants absorb a small unrecoverable cost on every refunded transaction.</p>
+
+      <h3>How does local calculation ensure my financial data privacy?</h3>
+      <p class="seo-p">Texus Pro Tools values your business data security above all else. This calculation utility runs entirely inside your browser's local JavaScript engine. No invoice amounts, revenue numbers, or business metrics ever transmit to external servers, providing a 100% private sandbox for your financial planning.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Payment Fee Management</h3>
+      <p class="seo-p">To protect profit margins, monitor your blended processing fee monthly. If your average order value is under $15, consider bundling products into larger packages to minimize the heavy impact of fixed per-transaction fees. For B2B invoices over $500, encourage customers to use ACH direct debit or bank wire transfers, which feature significantly lower fee caps.</p>
+      <p class="seo-p">Our Advanced Stripe Fee & Net Payout Calculator automates all these computational models instantly, delivering accurate financial insights across any desktop or mobile device.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+
+    function updateDefaultRates() {
+      const region = document.getElementById('regionSelect').value;
+      const customGroup = document.getElementById('customRateGroup');
+      const pInput = document.getElementById('customPercentage');
+      const fInput = document.getElementById('customFixed');
+
+      if (region === 'us_standard') {
+        customGroup.style.display = 'none';
+        pInput.value = 2.9;
+        fInput.value = 0.30;
+      } else if (region === 'us_in_person') {
+        customGroup.style.display = 'none';
+        pInput.value = 2.7;
+        fInput.value = 0.05;
+      } else if (region === 'eu_standard') {
+        customGroup.style.display = 'none';
+        pInput.value = 1.5;
+        fInput.value = 0.25;
+      } else if (region === 'uk_standard') {
+        customGroup.style.display = 'none';
+        pInput.value = 1.5;
+        fInput.value = 0.20;
+      } else if (region === 'custom') {
+        customGroup.style.display = 'grid';
+      }
+    }
+
+    function calculateStripeFees() {
+      const amount = parseFloat(document.getElementById('amountInput').value) || 0;
+      const pct = parseFloat(document.getElementById('customPercentage').value) / 100 || 0;
+      const fixed = parseFloat(document.getElementById('customFixed').value) || 0;
+
+      // Fee = (Amount * pct) + fixed
+      const fee = (amount * pct) + fixed;
+      const net = amount - fee;
+
+      // Break-even charge to get exact amount net: Target = (Amount + fixed) / (1 - pct)
+      const breakEven = (amount + fixed) / (1 - pct);
+
+      document.getElementById('resFee').innerText = '$' + fee.toFixed(2);
+      document.getElementById('resNet').innerText = '$' + (net > 0 ? net.toFixed(2) : '0.00');
+      document.getElementById('resBreakEven').innerText = '$' + (breakEven > 0 ? breakEven.toFixed(2) : '0.00');
+    }
+
+    function copyStripeResults() {
+      const amount = document.getElementById('amountInput').value;
+      const fee = document.getElementById('resFee').innerText;
+      const net = document.getElementById('resNet').innerText;
+      const breakEven = document.getElementById('resBreakEven').innerText;
+
+      const text = `Stripe Financial Breakdown:\n- Transaction Amount: $${amount}\n- Stripe Fee: ${fee}\n- Net Payout: ${net}\n- Break-Even Charge: ${breakEven}`;
+      
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyResultsBtn');
+        btn.innerText = '✓ Breakdown Copied!';
+        setTimeout(() => { btn.innerText = '📋 Copy Financial Breakdown'; }, 2000);
+      });
+    }
+
+    function resetStripeCalculator() {
+      document.getElementById('amountInput').value = '100.00';
+      document.getElementById('regionSelect').value = 'us_standard';
+      document.getElementById('customPercentage').value = '2.9';
+      document.getElementById('customFixed').value = '0.30';
+      document.getElementById('customRateGroup').style.display = 'none';
+      calculateStripeFees();
+    }
+
+    // Initial calculation on load
+    window.addEventListener('DOMContentLoaded', () => {
+      calculateStripeFees();
+    });
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
