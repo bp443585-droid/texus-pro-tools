@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Canvas Aspect Ratio Crop Simulator | Free Online Image Cropping & Ratio Tool</title>
+  <meta name="description" content="Simulate image crops, test custom aspect ratios (16:9, 4:3, 1:1, 9:16), inspect pixel coordinates, and preview responsive framing instantly in your browser." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/canvas-aspect-ratio-crop-simulator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Canvas Aspect Ratio Crop Simulator",
+    "operatingSystem": "Web",
+    "applicationCategory": "MultimediaApplication",
+    "description": "An advanced canvas and image cropping simulation utility to test precise dimension ratios, offsets, and target bounding boxes instantly.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* SIMULATOR CONTROLS GRID */
+    .sim-controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .sim-control-group { display: flex; flex-direction: column; gap: 8px; }
+    .sim-control-group label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .sim-select, .sim-input { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; font-size: 0.95rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .sim-select:focus, .sim-input:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* UPLOAD DROPZONE */
+    .sim-dropzone { border: 2px dashed #cbd5e1; border-radius: 16px; padding: 30px; text-align: center; background: #f8fafc; cursor: pointer; transition: all 0.2s; margin-bottom: 24px; }
+    .sim-dropzone:hover { border-color: #2563eb; background: #f1f5f9; }
+    .sim-dropzone p { margin: 0; color: #475569; font-weight: 500; font-size: 0.95rem; }
+    .sim-dropzone input { display: none; }
+
+    /* CANVAS PREVIEW STAGE */
+    .sim-canvas-stage { position: relative; width: 100%; background: #0f172a; border-radius: 16px; overflow: hidden; display: flex; justify-content: center; align-items: center; min-height: 400px; margin-bottom: 24px; box-sizing: border-box; }
+    #cropCanvas { max-width: 100%; height: auto; display: block; cursor: crosshair; }
+    .sim-overlay-info { position: absolute; bottom: 12px; left: 12px; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(4px); color: #f8fafc; padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; font-family: 'Courier New', Courier, monospace; border: 1px solid rgba(255,255,255,0.1); pointer-events: none; }
+
+    /* METRICS STATS BAR */
+    .sim-metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+    .sim-metric-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; text-align: center; }
+    .sim-metric-card span { display: block; font-size: 0.75rem; color: #64748b; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+    .sim-metric-card strong { font-size: 1.1rem; color: #0f172a; font-family: 'Courier New', Courier, monospace; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+      .sim-metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .sim-controls-grid { grid-template-columns: 1fr; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+      .sim-metrics-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🖼️</span> Canvas Aspect Ratio Crop Simulator</div>
+    
+    <div class="f-card">
+      <div class="sim-controls-grid">
+        <div class="sim-control-group">
+          <label for="aspectRatioSelect">Aspect Ratio Preset</label>
+          <select id="aspectRatioSelect" class="sim-select" onchange="handlePresetChange()">
+            <option value="16:9">16:9 Widescreen (Landscape)</option>
+            <option value="4:3">4:3 Standard Display</option>
+            <option value="1:1" selected>1:1 Square (Instagram / Profile)</option>
+            <option value="9:16">9:16 Vertical Story / Reel</option>
+            <option value="4:5">4:5 Portrait Feed</option>
+            <option value="custom">Custom Dimensions</option>
+          </select>
+        </div>
+
+        <div class="sim-control-group" id="customWidthGroup" style="display: none;">
+          <label for="customWidthInput">Target Width (px)</label>
+          <input type="number" id="customWidthInput" class="sim-input" value="1080" min="50" max="8192" oninput="updateCropDimensions()">
+        </div>
+
+        <div class="sim-control-group" id="customHeightGroup" style="display: none;">
+          <label for="customHeightInput">Target Height (px)</label>
+          <input type="number" id="customHeightInput" class="sim-input" value="1080" min="50" max="8192" oninput="updateCropDimensions()">
+        </div>
+
+        <div class="sim-control-group">
+          <label for="cropFitMode">Fitting Strategy</label>
+          <select id="cropFitMode" class="sim-select" onchange="redrawCanvas()">
+            <option value="cover">Cover (Center Crop)</option>
+            <option value="contain">Contain (Letterbox)</option>
+            <option value="stretch">Stretch to Fill</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sim-dropzone" onclick="document.getElementById('imageLoader').click()">
+        <p>📁 Click to upload custom image or drag and drop file here (PNG, JPG, WEBP)</p>
+        <input type="file" id="imageLoader" accept="image/*" onchange="handleImageUpload(event)">
+      </div>
+
+      <div class="sim-canvas-stage">
+        <canvas id="cropCanvas"></canvas>
+        <div class="sim-overlay-info" id="overlayInfo">X: 0 | Y: 0 | W: 0 | H: 0</div>
+      </div>
+
+      <div class="sim-metrics-grid">
+        <div class="sim-metric-card">
+          <span>Source Dimensions</span>
+          <strong id="statSourceDim">0 × 0 px</strong>
+        </div>
+        <div class="sim-metric-card">
+          <span>Crop Bounding Box</span>
+          <strong id="statCropBox">0 × 0 px</strong>
+        </div>
+        <div class="sim-metric-card">
+          <span>Effective Ratio</span>
+          <strong id="statRatio">1:1</strong>
+        </div>
+        <div class="sim-metric-card">
+          <span>Scale Factor</span>
+          <strong id="statScale">100%</strong>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="downloadCroppedImage()">💾 Export Cropped Canvas</button>
+        <button class="f-btn f-btn-copy" onclick="resetCropSimulator()">🔄 Reset Defaults</button>
+        <button class="f-btn f-btn-clear" onclick="loadSampleImage()">Demo Image</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Client-Side Sandbox Processing Active:</span>
+        All image scaling, HTML5 canvas rendering, and coordinate crop calculations execute locally within your browser memory without server uploads.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Engineering of HTML5 Canvas Aspect Ratio Simulators: Pixel Geometry, Bounding Box Calculations, and Responsive Image Clipping</h2>
+      <p class="seo-p">Developing high-performance web applications, digital publishing layouts, or e-commerce catalog pipelines requires absolute precision when managing image aspect ratios. When images from diverse digital cameras, mobile phones, and user uploads enter a rigid content grid, inconsistent dimensions can fracture user interfaces and degrade visual aesthetics. The HTML5 Canvas API provides robust rendering pipelines to calculate, simulate, and execute pixel-perfect image clipping directly in client browsers.</p>
+      <p class="seo-p">This professional technical manual examines the mathematical foundations of aspect ratio transformations, compares scaling strategies like cover, contain, and stretch, analyzes browser memory performance when manipulating large raster graphic buffers, and outlines step-by-step practices for building professional image processing pipelines.</p>
+
+      <div class="seo-callout">
+        <strong>The Aspect Ratio Mathematical Constant:</strong> Aspect ratio represents the proportional relationship between an image's width and its height, expressed mathematically as $W:H$. Maintaining this ratio during cropping prevents distortion and preserves core visual subjects across viewports.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Coordinate Mapping and Canvas Transformation Algorithms</h3>
+      <p class="seo-p">When high-resolution raster images pass through our client-side simulation matrix, the script executes precise mathematical transformations to map source coordinates onto target bounding frames:</p>
+
+      <h4 class="seo-h3">1. Source-to-Target Dimension Scaling</h4>
+      <p class="seo-p">The simulator calculates scale factors by comparing the source image's native width and height against target ratio constraints. Depending on the selected fitting strategy, scale adjustments prioritize edge retention or complete asset containment.</p>
+
+      <h4 class="seo-h3">2. Bounding Box Offset Calculations</h4>
+      <p class="seo-p">To center content automatically during crop simulation, the engine computes horizontal and vertical offset deltas ($\Delta X$ and $\Delta Y$). This ensures the focal point remains centered even when cropping rectangular landscapes into square or vertical frames.</p>
+
+      <h4 class="seo-h3">3. HTML5 2D Context Buffer Rendering</h4>
+      <p class="seo-p">Using `drawImage()` with source and destination rectangle parameters, the HTML5 canvas renders high-fidelity previews instantly without incurring network latency or risking server-side memory overloads.</p>
+
+      <h3>The Statutory Reference Matrix: Standard Aspect Ratio Presets &amp; Digital Use Cases</h3>
+      <p class="seo-p">Understanding standard display ratios and pixel allocations helps developers configure UI components and media upload validators effectively across digital platforms:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Ratio Signature</th>
+              <th>Common Dimensions (px)</th>
+              <th>Primary Platform &amp; Media Context</th>
+              <th>Compositional Focus &amp; Crop Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>16:9</b></td>
+              <td>1920 × 1080 | 1280 × 720</td>
+              <td>YouTube, HDTV Broadcasts, Presentation Slides, Web Banners.</td>
+              <td>Wide cinematic perspective; ideal for horizontal landscapes and video playback.</td>
+            </tr>
+            <tr>
+              <td><b>1:1</b></td>
+              <td>1080 × 1080 | 500 × 500</td>
+              <td>Instagram Feed, Product Catalog Thumbnails, Profile Avatars.</td>
+              <td>Symmetrical balance; crops outer horizontal edges from landscape sources.</td>
+            </tr>
+            <tr>
+              <td><b>9:16</b></td>
+              <td>1080 × 1920 | 720 × 1280</td>
+              <td>Instagram Reels, TikTok, YouTube Shorts, Mobile Stories.</td>
+              <td>Vertical immersion; crops side portions from standard photos to fit mobile screens.</td>
+            </tr>
+            <tr>
+              <td><b>4:3</b></td>
+              <td>1440 × 1080 | 1024 × 768</td>
+              <td>Legacy Monitors, iPad Displays, Digital Photography Standard.</td>
+              <td>Balanced rectangular frame; popular for traditional photo prints and galleries.</td>
+            </tr>
+            <tr>
+              <td><b>4:5</b></td>
+              <td>1080 × 1350 | 800 × 1000</td>
+              <td>Instagram Portrait Posts, Pinterest Pin Graphics.</td>
+              <td>Maximized vertical screen real estate within standard feed restrictions.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>What is the difference between "Cover" and "Contain" cropping strategies?</h3>
+      <p class="seo-p">The <b>Cover</b> strategy scales the image so it completely fills the target container without leaving empty space, which may crop out outer edges. The <b>Contain</b> strategy scales the image to fit entirely within the target container while preserving its full aspect ratio, resulting in letterbox or pillarbox padding.</p>
+
+      <h3>Does cropping an image on the HTML5 canvas reduce file size?</h3>
+      <p class="seo-p">When you export the cropped canvas using `canvas.toDataURL()` or `canvas.toBlob()`, the output image is generated exclusively from the selected pixel bounding box. This naturally reduces pixel data volume and optimizes file weight compared to the uncropped original.</p>
+
+      <h3>How does client-side processing ensure absolute data privacy?</h3>
+      <p class="seo-p">Texus Pro Tools prioritizes user security. All image rendering, scaling, and cropping operations happen entirely inside your web browser using HTML5 Canvas APIs. No images or files are ever uploaded or transmitted to external servers.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Image Crop Simulations</h3>
+      <p class="seo-p">To optimize web performance and visual presentation, always test user-submitted assets against target aspect ratios before production deployment. Use our Canvas Aspect Ratio Crop Simulator to inspect offset coordinates, verify scaling factors, and ensure responsive layouts render cleanly across all device viewports.</p>
+      <p class="seo-p">Our suite automates these computational geometry workflows instantly, providing absolute precision for developers, designers, and digital content creators.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+
+  <script>
+    // Canvas Crop Simulator Core Engine
+    const canvas = document.getElementById('cropCanvas');
+    const ctx = canvas.getContext('2d');
+    let currentImage = new Image();
+    let isImageLoaded = false;
+
+    // Default demo sample image generator
+    function loadSampleImage() {
+      const sampleCanvas = document.createElement('canvas');
+      sampleCanvas.width = 1200;
+      sampleCanvas.height = 800;
+      const sCtx = sampleCanvas.getContext('2d');
+      
+      // Draw gradient background
+      const grad = sCtx.createLinearGradient(0, 0, 1200, 800);
+      grad.addColorStop(0, '#2563eb');
+      grad.addColorStop(0.5, '#7c3aed');
+      grad.addColorStop(1, '#db2777');
+      sCtx.fillStyle = grad;
+      sCtx.fillRect(0, 0, 1200, 800);
+
+      // Draw grid lines & text
+      sCtx.strokeStyle = 'rgba(255,255,255,0.2)';
+      sCtx.lineWidth = 4;
+      for(let i=0; i<1200; i+=100) {
+        sCtx.beginPath(); sCtx.moveTo(i, 0); sCtx.lineTo(i, 800); sCtx.stroke();
+      }
+      for(let j=0; j<800; j+=100) {
+        sCtx.beginPath(); sCtx.moveTo(0, j); sCtx.lineTo(1200, j); sCtx.stroke();
+      }
+
+      sCtx.fillStyle = '#ffffff';
+      sCtx.font = 'bold 54px Inter, sans-serif';
+      sCtx.textAlign = 'center';
+      sCtx.fillText('TEXUS PRO TOOLS SIMULATOR', 600, 380);
+      sCtx.font = '28px Inter, sans-serif';
+      sCtx.fillText('1200 × 800 px Landscape Master Source', 600, 440);
+
+      currentImage.src = sampleCanvas.toDataURL('image/png');
+      currentImage.onload = () => {
+        isImageLoaded = true;
+        updateCropDimensions();
+      };
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        currentImage.src = e.target.result;
+        currentImage.onload = () => {
+          isImageLoaded = true;
+          updateCropDimensions();
+        };
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handlePresetChange() {
+      const preset = document.getElementById('aspectRatioSelect').value;
+      const wGroup = document.getElementById('customWidthGroup');
+      const hGroup = document.getElementById('customHeightGroup');
+
+      if (preset === 'custom') {
+        wGroup.style.display = 'flex';
+        hGroup.style.display = 'flex';
+      } else {
+        wGroup.style.display = 'none';
+        hGroup.style.display = 'none';
+        
+        let targetW = 1080, targetH = 1080;
+        if (preset === '16:9') { targetW = 1920; targetH = 1080; }
+        else if (preset === '4:3') { targetW = 1440; targetH = 1080; }
+        else if (preset === '1:1') { targetW = 1080; targetH = 1080; }
+        else if (preset === '9:16') { targetW = 1080; targetH = 1920; }
+        else if (preset === '4:5') { targetW = 1080; targetH = 1350; }
+
+        document.getElementById('customWidthInput').value = targetW;
+        document.getElementById('customHeightInput').value = targetH;
+      }
+      updateCropDimensions();
+    }
+
+    function getTargetDimensions() {
+      const preset = document.getElementById('aspectRatioSelect').value;
+      if (preset === 'custom') {
+        return {
+          w: parseInt(document.getElementById('customWidthInput').value) || 1080,
+          h: parseInt(document.getElementById('customHeightInput').value) || 1080
+        };
+      } else {
+        const parts = preset.split(':');
+        const rx = parseInt(parts[0]);
+        const ry = parseInt(parts[1]);
+        // Base size scaling
+        let base = 1080;
+        if (rx > ry) return { w: base, h: Math.round(base * (ry / rx)) };
+        else if (rx < ry) return { w: Math.round(base * (rx / ry)), h: base };
+        else return { w: base, h: base };
+      }
+    }
+
+    function updateCropDimensions() {
+      if (!isImageLoaded) return;
+      redrawCanvas();
+    }
+
+    function redrawCanvas() {
+      if (!isImageLoaded) return;
+
+      const target = getTargetDimensions();
+      const fitMode = document.getElementById('cropFitMode').value;
+      const srcW = currentImage.width;
+      const srcH = currentImage.height;
+
+      // Set canvas internal drawing buffer size
+      canvas.width = Math.min(target.w, 1200);
+      canvas.height = Math.round(canvas.width * (target.h / target.w));
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      let dx = 0, dy = 0, dw = canvas.width, dh = canvas.height;
+      let sx = 0, sy = 0, sw = srcW, sh = srcH;
+
+      if (fitMode === 'cover') {
+        const srcRatio = srcW / srcH;
+        const targetRatio = target.w / target.h;
+        if (srcRatio > targetRatio) {
+          sw = srcH * targetRatio;
+          sx = (srcW - sw) / 2;
+        } else {
+          sh = srcW / targetRatio;
+          sy = (srcH - sh) / 2;
+        }
+      } else if (fitMode === 'contain') {
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        const srcRatio = srcW / srcH;
+        const targetRatio = target.w / target.h;
+        if (srcRatio > targetRatio) {
+          dh = canvas.width / srcRatio;
+          dy = (canvas.height - dh) / 2;
+        } else {
+          dw = canvas.height * srcRatio;
+          dx = (canvas.width - dw) / 2;
+        }
+      }
+
+      ctx.drawImage(currentImage, sx, sy, sw, sh, dx, dy, dw, dh);
+
+      // Update metrics
+      document.getElementById('statSourceDim').innerText = `${srcW} × ${srcH} px`;
+      document.getElementById('statCropBox').innerText = `${target.w} × ${target.h} px`;
+      document.getElementById('statRatio').innerText = document.getElementById('aspectRatioSelect').value === 'custom' ? `${target.w}:${target.h}` : document.getElementById('aspectRatioSelect').value;
+      
+      const scaleVal = Math.round((canvas.width / target.w) * 100);
+      document.getElementById('statScale').innerText = `${scaleVal}%`;
+      document.getElementById('overlayInfo').innerText = `X: ${Math.round(sx)} | Y: ${Math.round(sy)} | W: ${Math.round(sw)} | H: ${Math.round(sh)}`;
+    }
+
+    function downloadCroppedImage() {
+      if (!isImageLoaded) {
+        alert('Please load or upload an image first.');
+        return;
+      }
+      const link = document.createElement('a');
+      link.download = 'cropped-simulation-output.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function resetCropSimulator() {
+      document.getElementById('aspectRatioSelect').value = '1:1';
+      document.getElementById('cropFitMode').value = 'cover';
+      handlePresetChange();
+      loadSampleImage();
+    }
+
+    // Initialize on load
+    window.onload = () => {
+      loadSampleImage();
+    };
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
