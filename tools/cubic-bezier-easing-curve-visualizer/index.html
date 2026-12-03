@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cubic Bezier Easing Curve Visualizer | CSS Transition Generator</title>
+  <meta name="description" content="Design, test, and generate custom CSS cubic-bezier easing curves instantly with our interactive curve visualizer, live ball animation preview, and preset library." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/cubic-bezier-easing-curve-visualizer/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Cubic Bezier Easing Curve Visualizer",
+    "operatingSystem": "Web",
+    "applicationCategory": "DeveloperApplication",
+    "description": "An advanced web developer tool to visualize, edit, and generate custom CSS cubic-bezier timing functions with interactive canvas nodes and live animation testing.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* TOOL SPECIFIC LAYOUT STYLES */
+    .bezier-workspace { display: grid; grid-template-columns: 1fr 380px; gap: 30px; align-items: start; }
+    @media (max-width: 950px) { .bezier-workspace { grid-template-columns: 1fr; } }
+
+    .canvas-panel { display: flex; flex-direction: column; align-items: center; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 18px; padding: 20px; position: relative; box-sizing: border-box; }
+    canvas#bezierCanvas { width: 100%; max-width: 400px; height: 400px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; cursor: crosshair; touch-action: none; box-shadow: inset 0 2px 4px rgba(0,0,0,0.03); }
+    
+    .preview-track { width: 100%; height: 60px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; margin-top: 20px; position: relative; overflow: hidden; display: flex; align-items: center; padding: 0 20px; box-sizing: border-box; }
+    .preview-ball { width: 28px; height: 28px; background: #2563eb; border-radius: 50%; position: absolute; left: 20px; top: 16px; box-shadow: 0 4px 10px rgba(37,99,235,0.4); will-change: transform; }
+
+    .controls-panel { display: flex; flex-direction: column; gap: 20px; }
+    .control-group { display: flex; flex-direction: column; gap: 8px; }
+    .control-group label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; }
+    .control-group label span { color: #2563eb; font-family: monospace; font-size: 0.95rem; }
+
+    .presets-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .preset-btn { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 6px; font-size: 0.78rem; font-weight: 600; color: #334155; cursor: pointer; transition: all 0.15s; text-align: center; }
+    .preset-btn:hover { background: #e2e8f0; border-color: #94a3b8; color: #0f172a; }
+    .preset-btn.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+
+    .slider-row { display: flex; align-items: center; gap: 12px; }
+    .slider-row input[type="range"] { flex: 1; accent-color: #2563eb; cursor: pointer; }
+    .slider-row input[type="number"] { width: 75px; padding: 6px 8px; font-size: 0.9rem; font-family: monospace; border: 1px solid #cbd5e1; border-radius: 8px; text-align: center; background: #ffffff; }
+
+    .code-output-box { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 12px; font-family: 'Courier New', Courier, monospace; font-size: 0.95rem; word-break: break-all; position: relative; border: 1px solid #334155; }
+    
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 24px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>📈</span> Cubic Bezier Easing Curve Visualizer</div>
+    
+    <div class="f-card">
+      <div class="bezier-workspace">
+        <div class="canvas-panel">
+          <canvas id="bezierCanvas" width="400" height="400"></canvas>
+          <div class="preview-track" id="previewTrack">
+            <div class="preview-ball" id="previewBall"></div>
+          </div>
+          <div style="margin-top: 12px; font-size: 0.8rem; color: #64748b; text-align: center;">
+            💡 Drag control points <b>P1</b> and <b>P2</b> directly on the canvas or use sliders below.
+          </div>
+        </div>
+
+        <div class="controls-panel">
+          <div class="control-group">
+            <label>Quick Presets</label>
+            <div class="presets-grid">
+              <button class="preset-btn active" onclick="setPreset(0.25, 0.1, 0.25, 1, this)">Ease</button>
+              <button class="preset-btn" onclick="setPreset(0.42, 0, 1, 1, this)">Ease In</button>
+              <button class="preset-btn" onclick="setPreset(0, 0, 0.58, 1, this)">Ease Out</button>
+              <button class="preset-btn" onclick="setPreset(0.42, 0, 0.58, 1, this)">Ease In-Out</button>
+              <button class="preset-btn" onclick="setPreset(0, 0, 1, 1, this)">Linear</button>
+              <button class="preset-btn" onclick="setPreset(0.68, -0.55, 0.265, 1.55, this)">Bounce / Back</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>P1 X (Time): <span id="valX1">0.25</span></label>
+            <div class="slider-row">
+              <input type="range" id="rangeX1" min="0" max="1" step="0.01" value="0.25" oninput="updateFromInputs()">
+              <input type="number" id="numX1" min="-0.5" max="1.5" step="0.01" value="0.25" oninput="updateFromInputs()">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>P1 Y (Progress): <span id="valY1">0.10</span></label>
+            <div class="slider-row">
+              <input type="range" id="rangeY1" min="-1" max="2" step="0.01" value="0.10" oninput="updateFromInputs()">
+              <input type="number" id="numY1" min="-2" max="3" step="0.01" value="0.10" oninput="updateFromInputs()">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>P2 X (Time): <span id="valX2">0.25</span></label>
+            <div class="slider-row">
+              <input type="range" id="rangeX2" min="0" max="1" step="0.01" value="0.25" oninput="updateFromInputs()">
+              <input type="number" id="numX2" min="-0.5" max="1.5" step="0.01" value="0.25" oninput="updateFromInputs()">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>P2 Y (Progress): <span id="valY2">1.00</span></label>
+            <div class="slider-row">
+              <input type="range" id="rangeY2" min="-1" max="2" step="0.01" value="1.00" oninput="updateFromInputs()">
+              <input type="number" id="numY2" min="-2" max="3" step="0.01" value="1.00" oninput="updateFromInputs()">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Generated CSS Code</label>
+            <div class="code-output-box" id="codeOutput">transition: all 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="triggerAnimation()">▶ Replay Animation</button>
+        <button class="f-btn f-btn-copy" id="copyBtn" onclick="copyBezierCode()">📋 Copy CSS Code</button>
+        <button class="f-btn f-btn-clear" onclick="resetBezier()">Reset</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Interactive Canvas & Live Physics Engine:</span>
+        Drag control handles directly on the grid or adjust input sliders to preview custom motion curves instantly with physics-based spring and bounce simulations.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Mathematics of Motion: Mastering CSS Cubic-Bezier Curves, Timing Functions, and UI Animation Ergonomics</h2>
+      <p class="seo-p">Crafting polished, professional web interfaces requires a deep understanding of motion design and physics-based transitions. When users interact with digital products, smooth animations provide crucial feedback, establishing spatial awareness, hierarchy, and tactile realism. At the core of modern CSS transitions and web animations lies the `cubic-bezier()` function—a powerful mathematical model derived from Pierre Bézier's work in computer-aided design.</p>
+      <p class="seo-p">This comprehensive technical manual explores the geometry of cubic bezier easing curves, analyzes acceleration and deceleration curves, examines browser compositing performance pipelines, and provides actionable guidelines for building delightful user experiences without sacrificing runtime performance.</p>
+
+      <div class="seo-callout">
+        <strong>The Four-Coordinate Blueprint:</strong> A CSS cubic-bezier curve is defined by four floating-point values `(x1, y1, x2, y2)` representing two control points (`P1` and `P2`). The starting point `P0` is fixed at `(0, 0)` and the ending point `P3` is fixed at `(1, 1)`.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: How Cubic Bezier Functions Control UI Motion</h3>
+      <p class="seo-p">Understanding how browsers calculate animation frames helps developers craft buttery-smooth interactions:</p>
+
+      <h4 class="seo-h3">1. Time vs. Progress Mapping</h4>
+      <p class="seo-p">The horizontal axis ($X$) represents time progression from `0%` (start of animation) to `100%` (`1.0`). The vertical axis ($Y$) represents output progress from `0` to `1` (or beyond for elastic/bounce effects). By manipulating how quickly the curve rises or flattens, we control velocity.</p>
+
+      <h4 class="seo-h3">2. Over-shooting and Elastic Physics</h4>
+      <p class="seo-p">Unlike standard linear or stepped easing functions, cubic bezier curves allow $Y$ values to drop below `0` or exceed `1`. This enables natural bounce-back and elastic spring effects where UI elements gracefully overshoot their target destination before settling into place.</p>
+
+      <h4 class="seo-h3">3. Hardware Acceleration and Compositing</h4>
+      <p class="seo-p">Modern browsers offload CSS transitions powered by `transform` and `opacity` properties directly to the GPU compositor thread. Combining these GPU-accelerated properties with optimized cubic-bezier timing curves guarantees fluid 60 FPS performance across mobile and desktop viewports.</p>
+
+      <h3>The Standard Easing Reference Matrix: Common CSS Timing Curves</h3>
+      <p class="seo-p">Reviewing standard keyword shortcuts and their precise coordinate equivalents helps maintain design consistency across large-scale frontend design systems:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Easing Keyword</th>
+              <th>Cubic-Bezier Coordinates</th>
+              <th>Velocity Profile</th>
+              <th>Primary UI Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>linear</b></td>
+              <td>`cubic-bezier(0, 0, 1, 1)`</td>
+              <td>Constant speed throughout.</td>
+              <td>Continuous spinners, progress bars, looping background motion.</td>
+            </tr>
+            <tr>
+              <td><b>ease</b> (Default)</td>
+              <td>`cubic-bezier(0.25, 0.1, 0.25, 1)`</td>
+              <td>Fast acceleration, gradual deceleration.</td>
+              <td>Standard general-purpose UI transitions and modal popups.</td>
+            </tr>
+            <tr>
+              <td><b>ease-in</b></td>
+              <td>`cubic-bezier(0.42, 0, 1, 1)`</td>
+              <td>Slow start, accelerates until completion.</td>
+              <td>Elements sliding offscreen or exiting the viewport.</td>
+            </tr>
+            <tr>
+              <td><b>ease-out</b></td>
+              <td>`cubic-bezier(0, 0, 0.58, 1)`</td>
+              <td>Fast start, decelerates smoothly to a stop.</td>
+              <td>Elements entering the screen or dropdown menus expanding.</td>
+            </tr>
+            <tr>
+              <td><b>ease-in-out</b></td>
+              <td>`cubic-bezier(0.42, 0, 0.58, 1)`</td>
+              <td>Slow start and slow finish.</td>
+              <td>Smooth state switches, repositioning, and tab switching.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>Can cubic-bezier curves have negative coordinate values?</h3>
+      <p class="seo-p">Yes! While $X_1$ and $X_2$ must remain strictly between `0` and `1` to maintain valid time progression (preventing time reversal), $Y_1$ and $Y_2$ can be negative or greater than `1`. Negative $Y$ values cause the animation to pull backward before moving forward, while $Y$ values above `1` create overshoot and bounce effects.</p>
+
+      <h3>What is the difference between CSS transitions and CSS keyframe animations?</h3>
+      <p class="seo-p">CSS transitions animate a property from a starting state to an ending state when triggered by an event (such as `:hover` or class changes). CSS `@keyframes` animations allow you to define multiple intermediate waypoints along a timeline. Both systems accept `cubic-bezier()` timing functions to control acceleration.</p>
+
+      <h3>How does local device script compilation ensure business security benchmarks?</h3>
+      <p class="seo-p">Texus Pro Tools values your data privacy. Our easing curve visualizer and code generators run entirely within your browser's client-side JavaScript engine. No code snippets or configuration parameters ever leave your device, ensuring total privacy.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for UI Animation Design</h3>
+      <p class="seo-p">To build polished web applications, keep animation durations snappy (typically between `200ms` and `400ms` for micro-interactions), use natural deceleration curves (`ease-out`) for incoming elements, and leverage hardware-accelerated CSS properties.</p>
+      <p class="seo-p">Our Cubic Bezier Easing Curve Visualizer simplifies this workflow, giving you precise visual control and instant copy-paste CSS code for your frontend projects.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+
+  <script>
+    // Bezier Visualizer Core Engine
+    const canvas = document.getElementById('bezierCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    let x1 = 0.25, y1 = 0.10, x2 = 0.25, y2 = 1.00;
+    let draggingPoint = null;
+    let animStartTime = null;
+    let isAnimating = false;
+
+    const padding = 40;
+    const graphSize = canvas.width - (padding * 2);
+
+    function toCanvasX(x) {
+      return padding + (x * graphSize);
+    }
+    function toCanvasY(y) {
+      // Invert Y axis for canvas (0 at top, 1 at bottom of grid)
+      // We map Y from -0.5 to 1.5 for visual headroom
+      const yMin = -0.5, yMax = 1.5;
+      const normalized = (y - yMin) / (yMax - yMin);
+      return canvas.height - padding - (normalized * graphSize);
+    }
+    function fromCanvasX(px) {
+      return Math.max(0, Math.min(1, (px - padding) / graphSize));
+    }
+    function fromCanvasY(py) {
+      const yMin = -0.5, yMax = 1.5;
+      const normalized = (canvas.height - padding - py) / graphSize;
+      return yMin + (normalized * (yMax - yMin));
+    }
+
+    function drawGrid() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Background grid lines
+      ctx.strokeStyle = '#f1f5f9';
+      ctx.lineWidth = 1;
+      
+      for (let i = 0; i <= 4; i++) {
+        const val = i / 4;
+        // Vertical
+        ctx.beginPath();
+        ctx.moveTo(toCanvasX(val), toCanvasY(-0.5));
+        ctx.lineTo(toCanvasX(val), toCanvasY(1.5));
+        ctx.stroke();
+
+        // Horizontal
+        const yVal = -0.5 + (i / 4) * 2;
+        ctx.beginPath();
+        ctx.moveTo(toCanvasX(0), toCanvasY(yVal));
+        ctx.lineTo(toCanvasX(1), toCanvasY(yVal));
+        ctx.stroke();
+      }
+
+      // Unit square boundary (0,0 to 1,1)
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(toCanvasX(0), toCanvasY(1), graphSize, graphSize);
+
+      // Axes labels
+      ctx.fillStyle = '#64748b';
+      ctx.font = '11px Inter, sans-serif';
+      ctx.fillText('0,0', toCanvasX(0) - 22, toCanvasY(0) + 14);
+      ctx.fillText('1,1', toCanvasX(1) + 8, toCanvasY(1) - 6);
+    }
+
+    function drawCurve() {
+      const p0 = { x: toCanvasX(0), y: toCanvasY(0) };
+      const cp1 = { x: toCanvasX(x1), y: toCanvasY(y1) };
+      const cp2 = { x: toCanvasX(x2), y: toCanvasY(y2) };
+      const p3 = { x: toCanvasX(1), y: toCanvasY(1) };
+
+      // Handle lines
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 4]);
+      
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.lineTo(cp1.x, cp1.y);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(p3.x, p3.y);
+      ctx.lineTo(cp2.x, cp2.y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Bezier curve
+      ctx.strokeStyle = '#2563eb';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, p3.x, p3.y);
+      ctx.stroke();
+
+      // Control points P1, P2
+      drawHandleCircle(cp1.x, cp1.y, 'P1', '#2563eb');
+      drawHandleCircle(cp2.x, cp2.y, 'P2', '#1d4ed8');
+    }
+
+    function drawHandleCircle(x, y, label, color) {
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(x, y, 8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillText(label, x + 12, y + 4);
+    }
+
+    function updateUI() {
+      document.getElementById('valX1').textContent = x1.toFixed(2);
+      document.getElementById('rangeX1').value = x1;
+      document.getElementById('numX1').value = x1;
+
+      document.getElementById('valY1').textContent = y1.toFixed(2);
+      document.getElementById('rangeY1').value = y1;
+      document.getElementById('numY1').value = y1;
+
+      document.getElementById('valX2').textContent = x2.toFixed(2);
+      document.getElementById('rangeX2').value = x2;
+      document.getElementById('numX2').value = x2;
+
+      document.getElementById('valY2').textContent = y2.toFixed(2);
+      document.getElementById('rangeY2').value = y2;
+      document.getElementById('numY2').value = y2;
+
+      const cssStr = `transition: all 0.6s cubic-bezier(${x1.toFixed(2)}, ${y1.toFixed(2)}, ${x2.toFixed(2)}, ${y2.toFixed(2)});`;
+      document.getElementById('codeOutput').textContent = cssStr;
+
+      drawGrid();
+      drawCurve();
+    }
+
+    function updateFromInputs() {
+      x1 = parseFloat(document.getElementById('numX1').value) || parseFloat(document.getElementById('rangeX1').value);
+      y1 = parseFloat(document.getElementById('numY1').value) || parseFloat(document.getElementById('rangeY1').value);
+      x2 = parseFloat(document.getElementById('numX2').value) || parseFloat(document.getElementById('rangeX2').value);
+      y2 = parseFloat(document.getElementById('numY2').value) || parseFloat(document.getElementById('rangeY2').value);
+
+      x1 = Math.max(0, Math.min(1, x1));
+      x2 = Math.max(0, Math.min(1, x2));
+
+      updateUI();
+    }
+
+    function setPreset(nx1, ny1, nx2, ny2, btn) {
+      x1 = nx1; y1 = ny1
