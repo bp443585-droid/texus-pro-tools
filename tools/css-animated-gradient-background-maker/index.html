@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CSS Animated Gradient Background Maker | Online CSS Generator</title>
+  <meta name="description" content="Generate smooth, lightweight, pure CSS animated gradient backgrounds instantly. Customize colors, speeds, directions, and export production-ready CSS keyframe code." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/css-animated-gradient-background-maker/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSS Animated Gradient Background Maker",
+    "operatingSystem": "Web",
+    "applicationCategory": "DeveloperApplication",
+    "description": "Create smooth, performant, pure CSS animated gradient backgrounds with live preview and custom keyframe code generation.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* DOUBLE BOX INTERACTIVE GRID SYSTEM */
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 12px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    /* PREVIEW & CONTROL CUSTOM STYLES */
+    .gradient-preview-viewport {
+      width: 100%;
+      height: 280px;
+      border-radius: 16px;
+      border: 2px solid #cbd5e1;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.08);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease;
+    }
+    .preview-overlay-text {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      pointer-events: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .ctrl-group { display: flex; flex-direction: column; gap: 6px; }
+    .ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .ctrl-label-title { font-size: 0.85rem; color: #334155; font-weight: 600; }
+    .ctrl-val { font-size: 0.85rem; color: #2563eb; font-weight: 700; font-family: monospace; }
+    
+    .range-input {
+      width: 100%;
+      accent-color: #2563eb;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .select-input {
+      width: 100%;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      color: #1e293b;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .select-input:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* COLOR PICKERS GRID */
+    .color-pickers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .color-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      padding: 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+    }
+    .color-card label { font-size: 0.72rem; color: #64748b; font-weight: 700; text-transform: uppercase; }
+    .color-card input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      width: 100%;
+      height: 36px;
+      border-radius: 8px;
+      cursor: pointer;
+      background: transparent;
+    }
+    .color-card input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    .color-card input[type="color"]::-webkit-color-swatch { border: 1px solid #cbd5e1; border-radius: 8px; }
+    
+    .hex-val-text { font-size: 0.75rem; font-family: monospace; font-weight: 700; color: #334155; }
+
+    /* PRESETS ROW */
+    .presets-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .preset-chip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-chip:hover { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+
+    .f-textarea-field { width: 100%; height: 210px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.92rem; font-family: 'Courier New', Courier, monospace; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.45; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      .color-pickers-grid { grid-template-columns: repeat(2, 1fr); }
+      .gradient-preview-viewport { height: 200px; }
+      .f-textarea-field { height: 180px; font-size: 0.85rem; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🎨</span> CSS Animated Gradient Background Maker</div>
+    
+    <div class="f-card">
+      <div class="f-io-grid">
+        <!-- LEFT PANEL: CONTROLS & PALETTE -->
+        <div class="f-panel-box">
+          <label>Gradient Palette Colors</label>
+          <div class="color-pickers-grid">
+            <div class="color-card">
+              <label>Stop 1</label>
+              <input type="color" id="c1" value="#ee7752" oninput="updateGradientGenerator()">
+              <span class="hex-val-text" id="c1-val">#ee7752</span>
+            </div>
+            <div class="color-card">
+              <label>Stop 2</label>
+              <input type="color" id="c2" value="#e73c7e" oninput="updateGradientGenerator()">
+              <span class="hex-val-text" id="c2-val">#e73c7e</span>
+            </div>
+            <div class="color-card">
+              <label>Stop 3</label>
+              <input type="color" id="c3" value="#23a6d5" oninput="updateGradientGenerator()">
+              <span class="hex-val-text" id="c3-val">#23a6d5</span>
+            </div>
+            <div class="color-card">
+              <label>Stop 4</label>
+              <input type="color" id="c4" value="#23d5ab" oninput="updateGradientGenerator()">
+              <span class="hex-val-text" id="c4-val">#23d5ab</span>
+            </div>
+          </div>
+
+          <label style="margin-top: 6px;">Curated Palette Presets</label>
+          <div class="presets-strip">
+            <button class="preset-chip" onclick="applyPreset(['#ee7752','#e73c7e','#23a6d5','#23d5ab'])">Sunset Wave</button>
+            <button class="preset-chip" onclick="applyPreset(['#0f172a','#1e1b4b','#312e81','#4338ca'])">Midnight Cyber</button>
+            <button class="preset-chip" onclick="applyPreset(['#059669','#10b981','#34d399','#a7f3d0'])">Aurora Borealis</button>
+            <button class="preset-chip" onclick="applyPreset(['#f43f5e','#fb7185','#fda4af','#fff1f2'])">Cotton Candy</button>
+            <button class="preset-chip" onclick="applyPreset(['#ff007f','#7928ca','#00dfd8','#ff007f'])">Neon Pulse</button>
+          </div>
+
+          <div class="ctrl-group" style="margin-top: 6px;">
+            <div class="ctrl-row">
+              <span class="ctrl-label-title">Gradient Angle Direction</span>
+              <span class="ctrl-val" id="angleVal">-45deg</span>
+            </div>
+            <input type="range" id="angleSlider" class="range-input" min="0" max="360" value="135" oninput="updateGradientGenerator()">
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-row">
+              <span class="ctrl-label-title">Animation Duration (Seconds)</span>
+              <span class="ctrl-val" id="speedVal">15s</span>
+            </div>
+            <input type="range" id="speedSlider" class="range-input" min="2" max="60" value="15" oninput="updateGradientGenerator()">
+          </div>
+
+          <div class="ctrl-group">
+            <span class="ctrl-label-title">Animation Dynamic Pattern</span>
+            <select id="animPatternSelect" class="select-input" onchange="updateGradientGenerator()">
+              <option value="diagonal">Diagonal Position Shift (400% Canvas Expansion)</option>
+              <option value="horizontal">Horizontal Flow (300% Width Shift)</option>
+              <option value="vertical">Vertical Rise (300% Height Shift)</option>
+              <option value="radial">Radial Pulsing Glow Shift</option>
+            </select>
+          </div>
+        </div>
+        
+        <!-- RIGHT PANEL: LIVE PREVIEW & CODE GENERATION -->
+        <div class="f-panel-box">
+          <label>Live Viewport Canvas</label>
+          <div class="gradient-preview-viewport" id="gradientCanvas">
+            <div class="preview-overlay-text">Live Canvas Animation Preview</div>
+          </div>
+
+          <label style="margin-top: 4px;">Generated CSS Stylesheet Code</label>
+          <textarea id="cssOutputBox" class="f-textarea-field" readonly spellcheck="false"></textarea>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="randomizeColors()">🎲 Randomize Palette</button>
+        <button class="f-btn f-btn-copy" id="copyCssBtn" onclick="copyCssToClipboard()">📋 Copy Generated CSS</button>
+        <button class="f-btn f-btn-clear" onclick="resetToDefaults()">Reset</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Hardware-Accelerated CSS Engine Output:</span>
+        Generated CSS code uses optimized background scaling and continuous keyframe position translation for silky smooth 60 FPS transitions without JavaScript execution overhead.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Architecture of Modern Web Canvas Dynamics: Hardware Acceleration, Interpolation Spaces, and Pure CSS Keyframe Gradients</h2>
+      <p class="seo-p">Integrating visually captivating motion backgrounds inside dynamic front-end web applications historically required heavy JavaScript frameworks, canvas rendering loops, or bloated video file assets. However, modern GPU compositing architectures enable browser rendering engines to render buttery-smooth, hardware-accelerated animated gradients using lightweight, pure CSS rules. By applying scaled linear background vectors combined with continuous keyframe coordinate offsets, web developers can create immersive UI hero sections, call-to-action blocks, and dashboard headers with zero runtime JavaScript overhead.</p>
+      <p class="seo-p">This authoritative technical manual covers the computational mechanics behind CSS background-position interpolation, GPU layer promotion best practices, frame rate stability optimization, and structural methodologies for deploying ultra-performant dynamic gradients across mobile and desktop browser platforms.</p>
+
+      <div class="seo-callout">
+        <strong>Performance Optimization Rule:</strong> Animating complex gradients across large desktop DOM elements requires scaling the <code>background-size</code> to 300%–400% of the viewport dimensions. This forces the GPU to stretch color stops beyond screen boundaries, preventing harsh color clipping during directional keyframe shifts.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Vector Scaling and GPU Render Pipeline Mechanics</h3>
+      <p class="seo-p">When a browser parses an animated linear gradient keyframe block, it passes mathematical rendering tasks directly through three distinct stages of the visual frame pipeline:</p>
+
+      <h4 class="seo-h3">1. Layout and Layer Creation (Layout Phase)</h4>
+      <p class="seo-p">The DOM element creates a rendering box sized according to specified layout coordinates. Applying a background gradient with a scaled size (e.g., <code>background-size: 400% 400%</code>) creates a spatial color matrix four times larger than the visible element bounds. This spatial expansion provides the color canvas buffer required for smooth movement.</p>
+
+      <h4 class="seo-h3">2. Rasterization and Texture Generation (Paint Phase)</h4>
+      <p class="seo-p">The browser rasterizes the color vector array—evaluating color stops, angle vectors, and hex values into bitmap textures stored in GPU memory. Selecting vibrant, multi-stop color combinations ensures uniform interpolation along keyframe intervals.</p>
+
+      <h4 class="seo-h3">3. Composite Layer Translation (Composite Phase)</h4>
+      <p class="seo-p">During keyframe execution, the browser translates the <code>background-position</code> coordinates (e.g., shifting from <code>0% 50%</code> to <code>100% 50%</code>). Because the gradient texture has already been rasterized into GPU memory, the graphics hardware translates coordinates continuously across frames, guaranteeing steady 60 FPS or 120 FPS performance on modern displays.</p>
+
+      <h3>Comparative Analysis of Dynamic Web Background Technologies</h3>
+      <p class="seo-p">Selecting the right visual background architecture depends heavily on performance targets, energy consumption boundaries, and rendering complexity requirements:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Technology Vector</th>
+              <th>CPU Render Footprint</th>
+              <th>GPU Memory Load</th>
+              <th>Network Payload Size</th>
+              <th>Primary Technical Advantage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Scaled CSS Keyframe Gradient</b></td>
+              <td>Near 0% (Minimal)</td>
+              <td>Low (Static Texture Shifting)</td>
+              <td>&lt; 1 KB (Pure CSS Text)</td>
+              <td>Ultra-lightweight, native responsiveness, zero external dependencies.</td>
+            </tr>
+            <tr>
+              <td><b>WebGL / Fragment Shaders</b></td>
+              <td>Moderate (3-8%)</td>
+              <td>High (Active Buffer Shader Loops)</td>
+              <td>150 KB - 500 KB (JS Math Modules)</td>
+              <td>Allows complex noise textures, liquid mesh distortions, and particle physics.</td>
+            </tr>
+            <tr>
+              <td><b>HTML5 Loop MP4 Video
