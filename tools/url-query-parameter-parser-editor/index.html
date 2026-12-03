@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>URL Query Parameter Parser & Editor | Online GET Request Builder</title>
+  <meta name="description" content="Parse, edit, add, and remove URL query parameters instantly with our free online utility. Cleanly reconstruct web links and GET request strings." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/url-query-parameter-parser-editor/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "URL Query Parameter Parser & Editor Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced URL query string inspection and modification tool to parse, add, edit, and reconstruct GET parameters cleanly.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; margin-bottom: 24px; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-textarea-field { width: 100%; height: 110px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .mono-font-panel { font-family: 'Courier New', Courier, monospace; font-weight: 700; font-size: 1.05rem; color: #0f172a; background: #f1f5f9; word-break: break-all; }
+
+    /* PARAMS TABLE DYNAMIC CONTAINER */
+    .params-table-wrapper { width: 100%; overflow-x: auto; margin-bottom: 20px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .params-table { width: 100%; min-width: 600px; border-collapse: collapse; text-align: left; }
+    .params-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 12px 16px; font-weight: 700; color: #0f172a; font-size: 0.85rem; text-transform: uppercase; }
+    .params-table td { border-bottom: 1px solid #e2e8f0; padding: 10px 16px; color: #475569; vertical-align: middle; }
+    .params-table tr:last-child td { border-bottom: none; }
+    
+    .param-input { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; font-family: inherit; color: #1e293b; outline: none; box-sizing: border-box; background: #fdfdfd; transition: border-color 0.15s; }
+    .param-input:focus { border-color: #2563eb; background: #ffffff; }
+
+    .param-del-btn { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: background 0.15s; }
+    .param-del-btn:hover { background: #fee2e2; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 15px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-add { background: #10b981; color: #ffffff; border-color: #10b981; }
+    .f-btn-add:hover { background: #059669; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95net; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-textarea-field { height: 90px; font-size: 1rem; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🌐</span> URL Query Parameter Parser & Editor</div>
+    
+    <div class="f-card">
+      <div class="f-panel-box">
+        <label for="fullUrlInput">Full URL Input String</label>
+        <textarea id="fullUrlInput" class="f-textarea-field" placeholder="Paste full web link here (e.g., https://example.com/search?q=texus&sort=desc&page=1)..." oninput="parseUrlToTable()"></textarea>
+      </div>
+
+      <div class="f-panel-box">
+        <label>Query Parameters Inspection & Editing Table</label>
+        <div class="params-table-wrapper">
+          <table class="params-table" id="paramsTable">
+            <thead>
+              <tr>
+                <th style="width: 35%;">Parameter Key</th>
+                <th style="width: 45%;">Parameter Value</th>
+                <th style="width: 20%; text-align: center;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="paramsTableBody">
+              <tr>
+                <td colspan="3" style="text-align: center; color: #94a3b8; padding: 24px;">No query parameters loaded. Enter a valid URL above.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="f-action-strip" style="margin-bottom: 20px;">
+        <button class="f-btn f-btn-add" onclick="addNewParameterRow()">➕ Add Parameter</button>
+      </div>
+
+      <div class="f-panel-box">
+        <label for="reconstructedUrlOutput">Reconstructed URL Output</label>
+        <textarea id="reconstructedUrlOutput" class="f-textarea-field mono-font-panel" readonly placeholder="Awaiting parameter modifications..."></textarea>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="rebuildUrlFromTable()">Update URL</button>
+        <button class="f-btn f-btn-copy" id="copyUrlBtn" onclick="copyReconstructedUrl()">📋 Copy Reconstructed URL</button>
+        <button class="f-btn f-btn-clear" onclick="clearUrlWorkspace()">Clear</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Live Bidirectional URL Binding Approved:</span>
+        Modifying the full URL string automatically extracts parameters into the interactive table. Editing table keys/values or adding new rows instantly updates the final reconstructed URL output string.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Architecture of HTTP Query Strings: URL Structure, Parameter Encoding, and GET Request Building Principles</h2>
+      <p class="seo-p">Navigating modern web applications requires a robust understanding of URL construction, query parameter serialization, and percent-encoding standards. Every web link follows a strict hierarchical syntax specified by RFC 3986, separating protocol schemas, host domains, port allocations, path directories, and query strings. When transmitting data via GET requests, query parameters serve as the primary communication vector between client web browsers and server-side backend application handlers.</p>
+      <p class="seo-p">This extensive technical guide explores the structural anatomy of URL query strings, examines percent-encoding rules for special characters, reviews array serialization strategies across different backend frameworks, and provides actionable insights into managing query parameters safely and efficiently for web development and API testing.</p>
+
+      <div class="seo-callout">
+        <strong>The Query String Delimiter Rule:</strong> A URL query parameter sequence always initiates with a question mark (<b>?</b>) immediately following the resource path, with individual key-value pairs separated by ampersand symbols (<b>&amp;</b>).
+      </div>
+
+      <h3 class="seo-h2">The Anatomy of a URL: From Protocol to Query Parameters</h3>
+      <p class="seo-p">To effectively manipulate and debug web requests, developers must recognize each distinct component of a fully qualified uniform resource locator:</p>
+
+      <h4 class="seo-h3">1. Protocol (Scheme)</h4>
+      <p class="seo-p">Defines the transmission protocol used to access the resource, such as `https://` or `http://`, dictating encrypted or plain-text communication layers.</p>
+
+      <h4 class="seo-h3">2. Authority (Host & Port)</h4>
+      <p class="seo-p">Specifies the target domain name (e.g., `api.texusprotools.com`) and optional port number (e.g., `:443` or `:8080`) where the web server listens for incoming connections.</p>
+
+      <h4 class="seo-h3">3. Path and Fragment Anchor</h4>
+      <p class="seo-p">The hierarchical directory path routes the request to a specific server endpoint. The optional fragment identifier (preceded by a `#`) instructs the browser on internal page scrolling destinations.</p>
+
+      <h4 class="seo-h3">4. Query Parameter Payload</h4>
+      <p class="seo-p">The dynamic payload section following the `?` character contains key-value pairs assigned via equals signs (`key=value`), allowing clients to pass filtering, pagination, tracking, and search variables.</p>
+
+      <h3>The Statutory Reference Matrix: URL Encoding and Special Character Mapping</h3>
+      <p class="seo-p">Because URLs can only transmit a limited set of ASCII characters safely, spaces, punctuation marks, and non-Latin symbols must undergo percent-encoding (URL encoding) before transmission:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Character Class</th>
+              <th>Literal Symbol</th>
+              <th>Percent-Encoded Equivalent</th>
+              <th>Technical Function and Transmission Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Whitespace Separator</td>
+              <td><b>[Space]</b></td>
+              <td>`%20` (or `+`)</td>
+              <td>Spaces break URL parsing if left unencoded; transformed into `%20` for strict compliance.</td>
+            </tr>
+            <tr>
+              <td>Ampersand Delimiter</td>
+              <td><b>&amp;</b></td>
+              <td>`%26`</td>
+              <td>When used inside a parameter value, it must be encoded to prevent breaking the parameter split.</td>
+            </tr>
+            <tr>
+              <td>Assignment Operator</td>
+              <td><b>=</b></td>
+              <td>`%3D`</td>
+              <td>Encodes literal equals signs inside values to avoid confusing key-value boundary parsers.</td>
+            </tr>
+            <tr>
+              <td>Question Mark Anchor</td>
+              <td><b>?</b></td>
+              <td>`%3F`</td>
+              <td>Ensures literal question marks within parameter strings do not trigger unintended query splits.</td>
+            </tr>
+            <tr>
+              <td>Forward Slash Path</td>
+              <td><b>/</b></td>
+              <td>`%2F`</td>
+              <td>Prevents slashes in search queries or return URLs from being interpreted as directory paths.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>What is the maximum length limitation of a URL query string?</h3>
+      <p class="seo-p">While the HTTP specification (RFC 3986) does not impose a strict ceiling on URL lengths, practical constraints exist across software environments. Internet Explorer historically capped URLs at 2,083 characters. Modern browsers like Chrome and Firefox safely handle URLs up to 32,768 characters. However, enterprise web servers like Apache, Nginx, and IIS typically enforce header limits between 4KB and 8KB. For large data payloads, always utilize HTTP POST requests instead of GET query parameters.</p>
+
+      <h3>How do different backend frameworks handle array parameters in query strings?</h3>
+      <p class="seo-p">Query string array serialization lacks a universal global standard. Node.js frameworks like Express (using the `qs` library) commonly parse repeated keys or bracket notation (`filter[]=active&amp;filter[]=pending`) into native JavaScript arrays. PHP automatically parses repeated keys into arrays if square brackets (`tags[]=news`) are appended to the parameter key name. Our parser handles standard key-value pairings robustly across all web frameworks.</p>
+
+      <h3>Is my URL data secure when using this online parser?</h3>
+      <p class="seo-p">Yes. Texus Pro Tools processes all URL string parsing, parameter extraction, and reconstruction entirely within your browser's local JavaScript runtime memory. No URLs, API tokens, or tracking parameters ever transmit to external servers, ensuring absolute data privacy.</p>
+
+      <h3 class="seo-h2">Summary: Best Practices for URL Query String Management</h3>
+      <p class="seo-p">Maintaining clean, concise, and properly encoded URL query parameters is essential for SEO performance, API reliability, and clean application routing. Avoid embedding sensitive authentication tokens or plaintext passwords in GET query strings, as URLs are frequently logged in browser histories, proxy servers, and web analytics platforms.</p>
+      <p class="seo-p">Our Advanced URL Query Parameter Parser & Editor automates parsing, adding, editing, and reconstructing web links instantly, empowering developers, QA engineers, and digital marketers to manage GET parameters across any device with total precision.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    let currentBaseUrl = "";
+    let currentHash = "";
+
+    function parseUrlToTable() {
+      const rawInput = document.getElementById('fullUrlInput').value.trim();
+      const tbody = document.getElementById('paramsTableBody');
+      const outputArea = document.getElementById('reconstructedUrlOutput');
+
+      if (!rawInput) {
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align: center; color: #94a3b8; padding: 24px;">No query parameters loaded. Enter a valid URL above.</td></tr>';
+        outputArea.value = '';
+        currentBaseUrl = '';
+        currentHash = '';
+        return;
+      }
+
+      try {
+        let urlObj;
+        if (rawInput.includes('://') || rawInput.startsWith('//')) {
+          urlObj = new URL(rawInput);
+        } else {
+          urlObj = new URL('https://' + rawInput);
+        }
+
+        currentBaseUrl = urlObj.origin + urlObj.pathname;
+        currentHash = urlObj.hash;
+
+        let rowsHtml = '';
+        let index = 0;
+
+        urlObj.searchParams.forEach((value, key) => {
+          rowsHtml += `
+            <tr data-index="${index}">
+              <td><input type="text" class="param-input param-key" value="${escapeHtml(key)}" placeholder="Key" oninput="rebuildUrlFromTable()"></td>
+              <td><input type="text" class="param-input param-val" value="${escapeHtml(value)}" placeholder="Value" oninput="rebuildUrlFromTable()"></td>
+              <td style="text-align: center;"><button class="param-del-btn" onclick="removeParameterRow(this)">Remove</button></td>
+            </tr>
+          `;
+          index++;
+        });
+
+        if (index === 0) {
+          tbody.innerHTML = '<tr><td colspan="3" style="text-align: center; color: #94a3b8; padding: 24px;">URL contains no query parameters. Click "Add Parameter" to insert one.</td></tr>';
+        } else {
+          tbody.innerHTML = rowsHtml;
+        }
+
+        rebuildUrlFromTable();
+      } catch (e) {
+        // Fallback for partial URL strings without protocol or domain
+        parseManualQueryString(rawInput);
+      }
+    }
+
+    function parseManualQueryString(str) {
+      const tbody = document.getElementById('paramsTableBody');
+      const outputArea = document.getElementById('reconstructedUrlOutput');
+      
+      let queryPart = str;
+      let basePart = "";
+      
+      if (str.includes('?')) {
+        const parts = str.split('?');
+        basePart = parts[0];
+        queryPart = parts[1];
+      }
+      
+      if (basePart) {
+        currentBaseUrl = basePart;
+      } else if (!currentBaseUrl) {
+        currentBaseUrl = "https://example.com";
+      }
+
+      if (queryPart.includes('#')) {
+        const hashParts = queryPart.split('#');
+        queryPart = hashParts[0];
+        currentHash = '#' + hashParts[1];
+      }
+
+      const params = new URLSearchParams(queryPart);
+      let rowsHtml = '';
+      let index = 0;
+
+      params.forEach((value, key) => {
+        rowsHtml += `
+          <tr data-index="${index}">
+            <td><input type="text" class="param-input param-key" value="${escapeHtml(key)}" placeholder="Key" oninput="rebuildUrlFromTable()"></td>
+            <td><input type="text" class="param-input param-val" value="${escapeHtml(value)}" placeholder="Value" oninput="rebuildUrlFromTable()"></td>
+            <td style="text-align: center;"><button class="param-del-btn" onclick="removeParameterRow(this)">Remove</button></td>
+          </tr>
+        `;
+        index++;
+      });
+
+      if (index === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align: center; color: #94a3b8; padding: 24px;">URL contains no query parameters. Click "Add Parameter" to insert one.</td></tr>';
+      } else {
+        tbody.innerHTML = rowsHtml;
+      }
+
+      rebuildUrlFromTable();
+    }
+
+    function rebuildUrlFromTable() {
+      const rows = document.querySelectorAll('#paramsTableBody tr');
+      const params = new URLSearchParams();
+
+      rows.forEach(row => {
+        const keyInput = row.querySelector('.param-key');
+        const valInput = row.querySelector('.param-val');
+        if (keyInput && keyInput.value.trim() !== '') {
+          params.append(keyInput.value.trim(), valInput ? valInput.value : '');
+        }
+      });
+
+      let base = currentBaseUrl || "https://example.com";
+      const queryString = params.toString();
+      let finalUrl = base;
+
+      if (queryString) {
+        finalUrl += '?' + queryString;
+      }
+
+      if (currentHash) {
+        finalUrl += currentHash;
+      }
+
+      document.getElementById('reconstructedUrlOutput').value = finalUrl;
+    }
+
+    function addNewParameterRow() {
+      const tbody = document.getElementById('paramsTableBody');
+      const emptyMsg = tbody.querySelector('td[colspan="3"]');
+      if (emptyMsg) {
+        tbody.innerHTML = '';
+      }
+
+      const newRow = document.createElement('tr');
+      newRow.innerHTML = `
+        <td><input type="text" class="param-input param-key" value="" placeholder="Key" oninput="rebuildUrlFromTable()"></td>
+        <td><input type="text" class="param-input param-val" value="" placeholder="Value" oninput="rebuildUrlFromTable()"></td>
+        <td style="text-align: center;"><button class="param-del-btn" onclick="removeParameterRow(this)">Remove</button></td>
+      `;
+      tbody.appendChild(newRow);
+      rebuildUrlFromTable();
+    }
+
+    function removeParameterRow(btn) {
+      const row = btn.closest('tr');
+      row.remove();
+      
+      const tbody = document.getElementById('paramsTableBody');
+      if (tbody.children.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align: center; color: #94a3b8; padding: 24px;">No query parameters loaded. Click "Add Parameter" to insert one.</td></tr>';
+      }
+      rebuildUrlFromTable();
+    }
+
+    function clearUrlWorkspace() {
+      document.getElementById('fullUrlInput').value = '';
+      document.getElementById('reconstructedUrlOutput').value = '';
+      document.getElementById('paramsTableBody').innerHTML = '<tr><td colspan="3" style="text-align: center; color: #94a3b8; padding: 24px;">No query parameters loaded. Enter a valid URL above.</td></tr>';
+      currentBaseUrl = '';
+      currentHash = '';
+    }
+
+    function copyReconstructedUrl() {
+      const output = document.getElementById('reconstructedUrlOutput');
+      if (!output.value) return;
+      output.select();
+      navigator.clipboard.writeText(output.value).then(() => {
+        const btn = document.getElementById('copyUrlBtn');
+        const originalText = btn.innerText;
+        btn.innerText = '✅ Copied Successfully!';
+        setTimeout(() => { btn.innerText = originalText; }, 2000);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+    }
+  </script>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
