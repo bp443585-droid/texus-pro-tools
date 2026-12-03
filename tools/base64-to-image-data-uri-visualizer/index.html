@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Base64 to Image Data URI Visualizer | Convert & Preview Online</title>
+  <meta name="description" content="Instantly convert and visualize Base64 strings into fully rendered image data URIs. Inspect image metadata, dimensions, file size, and download instantly." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/base64-to-image-data-uri-visualizer/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Base64 to Image Data URI Visualizer Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "DeveloperApplication",
+    "description": "An advanced developer utility to instantly decode, render, inspect, and export Base64 image data strings into live visual graphic formats.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* DOUBLE BOX INTERACTIVE GRID SYSTEM */
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-textarea-field { width: 100%; height: 220px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.95rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .mono-font-panel { font-family: 'Courier New', Courier, monospace; font-size: 0.9rem; color: #0f172a; background: #f1f5f9; word-break: break-all; }
+
+    /* PREVIEW & METADATA PANEL */
+    .preview-container { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 220px; background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 16px; padding: 16px; box-sizing: border-box; position: relative; overflow: hidden; text-align: center; }
+    .preview-container img { max-width: 100%; max-height: 140px; object-fit: contain; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); background: #fff; background-image: linear-gradient(45deg, #f1f5f9 25%, transparent 25%), linear-gradient(-45deg, #f1f5f9 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #f1f5f9 75%), linear-gradient(-45deg, transparent 75%, #f1f5f9 75%); background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0px; }
+    .preview-placeholder { color: #64748b; font-size: 0.95rem; font-weight: 500; }
+    
+    /* METADATA CHIPS BAR */
+    .meta-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .meta-chip { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 20px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      .f-textarea-field { height: 160px; font-size: 0.9rem; }
+      .preview-container { height: 180px; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🖼️</span> Base64 to Image Data URI Visualizer</div>
+    
+    <div class="f-card">
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="base64InputConsole">Base64 String or Data URI Input</label>
+          <textarea id="base64InputConsole" class="f-textarea-field mono-font-panel" placeholder="Paste raw Base64 string or data:image/... URI here..." oninput="visualizeBase64Image()"></textarea>
+          <div style="margin-top: 6px; font-size: 0.8rem; color: #64748b;">Supports raw Base64 strings or complete data URIs with MIME prefixes.</div>
+        </div>
+        
+        <div class="f-panel-box">
+          <label>Live Graphic Render & Metadata</label>
+          <div class="preview-container" id="previewBox">
+            <span class="preview-placeholder" id="previewPlaceholder">🖼️ Awaiting valid Base64 payload...</span>
+            <img id="renderedImage" style="display: none;" alt="Base64 Preview" />
+          </div>
+          <div class="meta-chips" id="metaChipsContainer" style="display: none;">
+            <span class="meta-chip" id="chipMime">Type: -</span>
+            <span class="meta-chip" id="chipSize">Size: -</span>
+            <span class="meta-chip" id="chipDim">Dimensions: -</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="visualizeBase64Image()">Render & Verify</button>
+        <button class="f-btn f-btn-copy" id="copyDataUriBtn" onclick="copyDataUriToClipboard()">📋 Copy Data URI</button>
+        <button class="f-btn f-btn-copy" id="downloadImgBtn" onclick="downloadDecodedImage()" style="display:none;">💾 Download Image</button>
+        <button class="f-btn f-btn-clear" onclick="clearWorkspace()">Clear</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Client-Side Sandbox Processing:</span>
+        All Base64 decoding and visual rendering take place entirely inside your browser memory. Your image strings never touch external servers, guaranteeing absolute privacy.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Architecture of Base64 Image Encoding, Data URIs, and Inline Web Assets</h2>
+      <p class="seo-p">Modern web development requires balancing HTTP request overhead, page load speeds, and resource delivery efficiency. Embedding smaller graphical assets directly inside stylesheets or markup templates using Base64 Data URIs eliminates external network roundtrips, eradicating render-blocking bottlenecks for critical icons, logos, and UI graphics. However, troubleshooting raw Base64 strings without proper visualization tools can be frustrating and error-prone.</p>
+      <p class="seo-p">This extensive technical manual explores the internals of Base64 encoding schemas, data URI syntax structures, performance trade-offs in browser rendering pipelines, and how our client-side visualizer instantly inspects, validates, and exports encoded image nodes securely.</p>
+
+      <div class="seo-callout">
+        <strong>The Data URI Structure:</strong> A standard image Data URI follows the strict format `data:[<mediatype>][;base64],<data>`, where the mediatype specifies the MIME format (e.g., `image/png`, `image/jpeg`, `image/svg+xml`) followed by the encoded payload.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: How Base64 Translation and MIME Detection Function</h3>
+      <p class="seo-p">When raw binary image buffers are transformed into text strings and subsequently parsed back into visual elements, specific computing operations occur under the hood:</p>
+
+      <h4 class="seo-h3">1. Binary-to-Radix64 Conversion Math</h4>
+      <p class="seo-p">Base64 encoding translates binary data (8-bit bytes) into groups of 24 bits, which are then split into four 6-bit index values. Each 6-bit value maps directly onto a safe ASCII character set containing uppercase letters (A–Z), lowercase letters (a–z), numerals (0–9), plus symbols (`+` and `/`), with padding character (`=`) appended when byte counts are incomplete.</p>
+
+      <h4 class="seo-h3">2. MIME Type Identification</h4>
+      <p class="seo-p">When inspecting a Data URI, browser engines first read the prefix preceding the comma delimiter. Identifying whether a string represents a PNG, JPEG, GIF, WebP, or SVG allows the DOM to construct the appropriate rendering context without relying on file extension heuristics.</p>
+
+      <h4 class="seo-h3">3. Client-Side DOM Rendering & Memory Management</h4>
+      <p class="seo-p">Our visualizer parses input strings instantly, automatically correcting missing `data:image/` headers when standard raw base64 blocks are provided, computing exact decoded payload sizes, measuring natural image dimensions (`width` x `height`), and rendering live interactive graphics directly inside a secure sandbox container.</p>
+
+      <h3>The Statutory Reference Matrix: Image Format MIME Types & Base64 Signatures</h3>
+      <p class="seo-p">Understanding the header signatures and MIME classifications of various graphic formats ensures smooth integration into web projects and backend storage systems:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Image File Format</th>
+              <th>Standard MIME Type String</th>
+              <th>Magic Number / Binary Header</th>
+              <th>Best Use Case & Performance Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Portable Network Graphics</td>
+              <td>`image/png`</td>
+              <td>`89 50 4E 47 0D 0A 1A 0A`</td>
+              <td>Ideal for UI icons, transparent graphics, and lossless screenshots.</td>
+            </tr>
+            <tr>
+              <td>Joint Photographic Expert</td>
+              <td>`image/jpeg`</td>
+              <td>`FF D8 FF`</td>
+              <td>Best for complex photographs with color gradients; lossy compression.</td>
+            </tr>
+            <tr>
+              <td>Graphics Interchange Format</td>
+              <td>`image/gif`</td>
+              <td>`47 49 46 38`</td>
+              <td>Suitable for simple animations and low-color sprite graphics.</td>
+            </tr>
+            <tr>
+              <td>Scalable Vector Graphics</td>
+              <td>`image/svg+xml`</td>
+              <td>`&lt;svg&gt;` or `&lt;?xml`</td>
+              <td>Scalable markup vectors; lightweight and sharp at any display resolution.</td>
+            </tr>
+            <tr>
+              <td>WebP Image Format</td>
+              <td>`image/webp`</td>
+              <td>`52 49 46 46 ... WEBP`</td>
+              <td>Modern high-compression raster format offering superior web performance.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>What causes a Base64 string to fail rendering inside the visualizer?</h3>
+      <p class="seo-p">Rendering failures typically stem from truncated string tokens, corrupted padding characters (`=`), invalid MIME declarations, or unsupported image codecs. Ensure your string includes the complete sequence generated during export.</p>
+
+      <h3>Why do Base64 data URIs increase file sizes compared to binary files?</h3>
+      <p class="seo-p">Base64 encoding expands binary data volume by approximately 33% because 3 bytes of binary data are represented using 4 ASCII characters. Consequently, large photographic assets should be served via standard external URLs rather than inline data URIs.</p>
+
+      <h3>Is my image data secure when using this online visualizer?</h3>
+      <p class="seo-p">Yes! Texus Pro Tools prioritizes user privacy. All decoding, dimension calculation, and visual rendering operations run entirely within your local browser memory. No data strings or image files are ever transmitted to external servers.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Inline Asset Management</h3>
+      <p class="seo-p">To maintain optimal website performance, restrict inline Base64 data URIs to small critical graphical assets under 10KB (such as loading spinners, logo marks, or tiny UI buttons). For larger banners and background photos, always rely on conventional image hosting and CDN paths.</p>
+      <p class="seo-p">Our Base64 to Image Data URI Visualizer automates verification, decoding, and metadata inspection instantly, providing absolute clarity across all desktop and mobile devices.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+
+    // TOOL LOGIC ENGINE
+    let currentDataUri = '';
+
+    function visualizeBase64Image() {
+      let rawInput = document.getElementById('base64InputConsole').value.trim();
+      const previewBox = document.getElementById('previewBox');
+      const renderedImg = document.getElementById('renderedImage');
+      const placeholder = document.getElementById('previewPlaceholder');
+      const metaContainer = document.getElementById('metaChipsContainer');
+      const chipMime = document.getElementById('chipMime');
+      const chipSize = document.getElementById('chipSize');
+      const chipDim = document.getElementById('chipDim');
+      const downloadBtn = document.getElementById('downloadImgBtn');
+
+      if (!rawInput) {
+        resetWorkspace();
+        return;
+      }
+
+      // Format check & auto-prefix correction
+      let dataUri = rawInput;
+      if (!rawInput.startsWith('data:')) {
+        // If user pasted raw base64 without prefix, default to image/png
+        dataUri = `data:image/png;base64,${rawInput}`;
+      }
+
+      currentDataUri = dataUri;
+
+      renderedImg.onload = function() {
+        placeholder.style.display = 'none';
+        renderedImg.style.display = 'block';
+        metaContainer.style.display = 'flex';
+        downloadBtn.style.display = 'block';
+
+        // Extract MIME type
+        const mimeMatch = dataUri.match(/^data:(image\/[a-zA-Z0-9\-\+\.]+);base64,/);
+        const mimeType = mimeMatch ? mimeMatch[1] : 'image/unknown';
+        chipMime.textContent = `Type: ${mimeType}`;
+
+        // Calculate approximate byte size of base64 payload
+        const base64Data = dataUri.split(',')[1] || '';
+        const byteSize = Math.round((base64Data.length * 3) / 4);
+        let sizeFormatted = byteSize > 1024 ? (byteSize / 1024).toFixed(1) + ' KB' : byteSize + ' bytes';
+        chipSize.textContent = `Size: ${sizeFormatted}`;
+
+        // Dimensions
+        chipDim.textContent = `Dimensions: ${renderedImg.naturalWidth} × ${renderedImg.naturalHeight}px`;
+      };
+
+      renderedImg.onerror = function() {
+        placeholder.style.display = 'block';
+        placeholder.textContent = '❌ Invalid Base64 image payload or corrupted string.';
+        placeholder.style.color = '#dc2626';
+        renderedImg.style.display = 'none';
+        metaContainer.style.display = 'none';
+        downloadBtn.style.display = 'none';
+      };
+
+      renderedImg.src = dataUri;
+    }
+
+    function resetWorkspace() {
+      const previewBox = document.getElementById('previewBox');
+      const renderedImg = document.getElementById('renderedImage');
+      const placeholder = document.getElementById('previewPlaceholder');
+      const metaContainer = document.getElementById('metaChipsContainer');
+      const downloadBtn = document.getElementById('downloadImgBtn');
+
+      placeholder.style.display = 'block';
+      placeholder.textContent = '🖼️ Awaiting valid Base64 payload...';
+      placeholder.style.color = '#64748b';
+      renderedImg.style.display = 'none';
+      renderedImg.src = '';
+      metaContainer.style.display = 'none';
+      downloadBtn.style.display = 'none';
+      currentDataUri = '';
+    }
+
+    function clearWorkspace() {
+      document.getElementById('base64InputConsole').value = '';
+      resetWorkspace();
+    }
+
+    function copyDataUriToClipboard() {
+      const inputVal = document.getElementById('base64InputConsole').value.trim();
+      if (!inputVal) return;
+      
+      let targetUri = inputVal.startsWith('data:') ? inputVal : `data:image/png;base64,${inputVal}`;
+      navigator.clipboard.writeText(targetUri).then(() => {
+        const btn = document.getElementById('copyDataUriBtn');
+        const originalText = btn.textContent;
+        btn.textContent = '✅ Copied to Clipboard!';
+        setTimeout(() => { btn.textContent = originalText; }, 2000);
+      });
+    }
+
+    function downloadDecodedImage() {
+      if (!currentDataUri) return;
+      const mimeMatch = currentDataUri.match(/^data:(image\/[a-zA-Z0-9\-\+\.]+);base64,/);
+      let ext = 'png';
+      if (mimeMatch) {
+        const sub = mimeMatch[1].split('/')[1];
+        if (sub) ext = sub.replace('+xml', '');
+      }
+
+      const a = document.createElement('a');
+      a.href = currentDataUri;
+      a.download = `decoded-image.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
