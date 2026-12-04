@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CSS User Select Playground | Live Text Selection Tester & Generator</title>
+  <meta name="description" content="Test and generate CSS user-select property rules instantly. Control text highlighting, prevent user text selection, or customize cursor behaviors safely." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/css-user-select-playground/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSS User Select Playground Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An interactive web utility designed to configure, test, and export CSS user-select property rules across different document tree nodes.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* PLAYGROUND GRID SYSTEM */
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-textarea-field { width: 100%; height: 160px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .mono-font-panel { font-family: 'Courier New', Courier, monospace; font-weight: 700; font-size: 1.1rem; color: #0f172a; background: #f1f5f9; word-break: break-all; }
+
+    /* CONTROLS & OPTIONS */
+    .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .control-btn { padding: 12px 16px; font-weight: 700; border-radius: 12px; border: 2px solid #e2e8f0; background: #f8fafc; color: #475569; cursor: pointer; transition: all 0.15s ease; text-align: center; font-size: 0.9rem; }
+    .control-btn:hover { background: #f1f5f9; border-color: #cbd5e1; color: #0f172a; }
+    .control-btn.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+
+    /* LIVE PREVIEW BOX */
+    .preview-box { width: 100%; min-height: 140px; background: #ffffff; border: 2px dashed #cbd5e1; border-radius: 16px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; transition: all 0.2s; }
+    .preview-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #64748b; margin-bottom: 8px; letter-spacing: 0.5px; align-self: flex-start; }
+    .preview-content { font-size: 1.1rem; color: #1e293b; font-weight: 500; line-height: 1.6; max-width: 600px; padding: 10px; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 20px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      .f-textarea-field { height: 130px; font-size: 1rem; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🎨</span> CSS User Select Playground</div>
+    
+    <div class="f-card">
+      <div style="margin-bottom: 16px;">
+        <label style="font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 8px;">Select User-Select Mode Value</label>
+        <div class="controls-grid" id="modeSelectorGroup">
+          <button class="control-btn active" onclick="setSelectMode('auto')">auto</button>
+          <button class="control-btn" onclick="setSelectMode('none')">none</button>
+          <button class="control-btn" onclick="setSelectMode('text')">text</button>
+          <button class="control-btn" onclick="setSelectMode('all')">all</button>
+          <button class="control-btn" onclick="setSelectMode('contain')">contain</button>
+        </div>
+      </div>
+
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="customPreviewText">Custom Test Content</label>
+          <textarea id="customPreviewText" class="f-textarea-field" placeholder="Type or paste custom text here to test highlighting behavior..." oninput="updatePlayground()">Try selecting this text block! Depending on the active mode selected above, your browser will either highlight normally, block selection entirely, select the entire paragraph on a single click, or isolate boundaries cleanly.</textarea>
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="generatedCssCode">Generated CSS Output</label>
+          <textarea id="generatedCssCode" class="f-textarea-field mono-font-panel" readonly>/* Generated CSS Rule */
+.user-select-target {
+  -webkit-user-select: auto;
+  -moz-user-select: auto;
+  -ms-user-select: auto;
+  user-select: auto;
+}</textarea>
+        </div>
+      </div>
+
+      <div class="preview-title" style="margin-top: 10px;">Live Interactive Sandbox Preview Area:</div>
+      <div class="preview-box">
+        <div id="livePreviewBox" class="preview-content" style="user-select: auto; -webkit-user-select: auto; -moz-user-select: auto; -ms-user-select: auto;">
+          Try selecting this text block! Depending on the active mode selected above, your browser will either highlight normally, block selection entirely, select the entire paragraph on a single click, or isolate boundaries cleanly.
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="updatePlayground()">Refresh Rules</button>
+        <button class="f-btn f-btn-copy" id="copyCssBtn" onclick="copyCssToClipboard()">📋 Copy CSS Code</button>
+        <button class="f-btn f-btn-clear" onclick="resetPlaygroundDefaults()">Reset</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Multi-Vendor Prefix Generation Active:</span>
+        Outputs cross-browser vendor prefixes automatically to ensure full compatibility across legacy Safari, Internet Explorer, and modern Chromium browser engines.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering CSS User-Select: Controlling Text Highlighting, Preventing Copying, and Enhancing UI Interactivity</h2>
+      <p class="seo-p">Controlling how users interact with textual elements inside modern web interfaces is a critical skill for frontend engineers. Whether you are designing interactive button components, application toolbars, complex data tables, or editorial article layouts, the `user-select` property grants precise command over whether text can be highlighted, copied, or clicked through.</p>
+      <p class="seo-p">This deep-dive computing manual explores the technical specifications of all standard `user-select` values, analyzes browser rendering tree implications, examines usability trade-offs when restricting text selection, and provides robust patterns for clean styling implementations.</p>
+
+      <div class="seo-callout">
+        <strong>The Highlighting Paradigm:</strong> By default, modern browsers enable text highlighting across all DOM nodes to support accessibility readers and content sharing. Overriding this behavior with `user-select: none` transforms text nodes into UI chrome elements like icons or navigation menus.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Breaking Down User-Select Property Keywords</h3>
+      <p class="seo-p">The CSS `user-select` specification defines several distinct keywords that dictate text selection granularity and behavior:</p>
+
+      <h4 class="seo-h3">1. Auto (`user-select: auto`)</h4>
+      <p class="seo-p">The default behavior determined by the browser user agent stylesheet. In most contexts, this behaves identically to `text`, permitting standard mouse dragging and touch selection ranges.</p>
+
+      <h4 class="seo-h3">2. None (`user-select: none`)</h4>
+      <p class="seo-p">Prevents text within the element from being selected. While users cannot highlight or copy the text via standard pointer dragging, accessibility screen readers can still parse the underlying DOM text node safely.</p>
+
+      <h4 class="seo-h3">3. Text (`user-select: text`)</h4>
+      <p class="seo-p">Enables text selection within the target element. Unlike `auto`, this value explicitly forces text selection capabilities even inside elements where user-select might otherwise be inherited as disabled.</p>
+
+      <h4 class="seo-h3">4. All (`user-select: all`)</h4>
+      <p class="seo-p">A specialized modifier where clicking anywhere inside the element or pressing selection keys highlights the entire content block atomically in a single action. Ideal for code snippet blocks, coupon codes, and API keys.</p>
+
+      <h3>The Statutory Reference Matrix: Comprehensive User-Select Property Breakdown</h3>
+      <p class="seo-p">Reviewing property support, vendor prefix requirements, and primary use cases ensures bulletproof UI styling across desktop and mobile platforms:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Property Keyword</th>
+              <th>Vendor Prefix Required</th>
+              <th>Highlight Behavior</th>
+              <th>Primary UI Application Target</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>auto</b></td>
+              <td>`-webkit-`, `-moz-`, `-ms-`</td>
+              <td>Inherits default browser styling rules.</td>
+              <td>Standard paragraphs, blog posts, and default document bodies.</td>
+            </tr>
+            <tr>
+              <td><b>none</b></td>
+              <td>`-webkit-`, `-moz-`, `-ms-`</td>
+              <td>Completely disables text highlighting.</td>
+              <td>App navigation bars, buttons, UI chrome, and icons.</td>
+            </tr>
+            <tr>
+              <td><b>text</b></td>
+              <td>`-webkit-`, `-moz-`, `-ms-`</td>
+              <td>Allows fine-grained character selection.</td>
+              <td>Editable input containers and formatted code views.</td>
+            </tr>
+            <tr>
+              <td><b>all</b></td>
+              <td>`-webkit-`, `-moz-`, `-ms-`</td>
+              <td>Selects entire element on single click.</td>
+              <td>Copyable API keys, discount codes, and terminal snippets.</td>
+            </tr>
+            <tr>
+              <td><b>contain</b></td>
+              <td>`-webkit-`, `-moz-`, `-ms-`</td>
+              <td>Restricts selection to element boundaries.</td>
+              <td>Complex widget layouts and inline UI modules.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Diagnostic Segment</h3>
+
+      <h3>Does `user-select: none` prevent users from copying text via developer tools?</h3>
+      <p class="seo-p">No. The CSS `user-select` property is purely a visual and interaction styling rule. Anyone can inspect the DOM tree using browser developer tools or disable stylesheets to view and copy raw text. It should never be relied upon as a security measure for protecting sensitive information.</p>
+
+      <h3>Why are vendor prefixes required for `user-select` in CSS?</h3>
+      <p class="seo-p">Historically, web browsers implemented draft CSS specifications using proprietary vendor prefixes (`-webkit-`, `-moz-`, `-ms-`). While modern browser versions support the unprefixed `user-select` property, including legacy prefixes guarantees compatibility with older mobile browsers and WebKit engines.</p>
+
+      <h3>How does `user-select: all` improve user experience on mobile devices?</h3>
+      <p class="seo-p">On touch screens, dragging selection handles across small text strings can be frustrating. `user-select: all` allows users to tap once and instantly highlight an entire token or code block, significantly reducing interaction friction.</p>
+
+      <h3 class="seo-h2">Summary: Best Practices for Implementing Text Selection Rules</h3>
+      <p class="seo-p">When designing user interfaces, apply `user-select: none` selectively to interactive chrome elements like buttons, tabs, and navigation bars to prevent accidental text highlighting during rapid clicking. Conversely, reserve `user-select: all` for copy-paste utility boxes to streamline user workflows.</p>
+      <p class="seo-p">Our CSS User Select Playground lets you experiment with these configurations instantly, generating production-ready code snippets with full cross-browser vendor support in real time.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    let currentMode = 'auto';
+
+    function setSelectMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.controls-grid .control-btn').forEach(btn => {
+        if (btn.textContent.trim() === mode) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+      updatePlayground();
+    }
+
+    function updatePlayground() {
+      const customText = document.getElementById('customPreviewText').value || "Try selecting this text block!";
+      
+      // Update preview box text & style
+      const previewBox = document.getElementById('livePreviewBox');
+      previewBox.textContent = customText;
+      previewBox.style.userSelect = currentMode;
+      previewBox.style.webkitUserSelect = currentMode;
+      previewBox.style.MozUserSelect = currentMode;
+      previewBox.style.msUserSelect = currentMode;
+
+      // Generate CSS output
+      const cssOutput = `/* Generated CSS Rule */
+.user-select-target {
+  -webkit-user-select: ${currentMode};
+  -moz-user-select: ${currentMode};
+  -ms-user-select: ${currentMode};
+  user-select: ${currentMode};
+}`;
+      document.getElementById('generatedCssCode').value = cssOutput;
+    }
+
+    function copyCssToClipboard() {
+      const cssCode = document.getElementById('generatedCssCode');
+      cssCode.select();
+      cssCode.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(cssCode.value).then(() => {
+        const btn = document.getElementById('copyCssBtn');
+        const originalText = btn.textContent;
+        btn.textContent = '✅ Copied to Clipboard!';
+        setTimeout(() => { btn.textContent = originalText; }, 2000);
+      });
+    }
+
+    function resetPlaygroundDefaults() {
+      currentMode = 'auto';
+      document.getElementById('customPreviewText').value = "Try selecting this text block! Depending on the active mode selected above, your browser will either highlight normally, block selection entirely, select the entire paragraph on a single click, or isolate boundaries cleanly.";
+      setSelectMode('auto');
+    }
+
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
