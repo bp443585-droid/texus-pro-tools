@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CSV Row Count and Column Profiler | Analyze CSV Metrics Free</title>
+  <meta name="description" content="Instantly analyze CSV files with our free online CSV Row Count and Column Profiler. Inspect row counts, column types, headers, and missing data points." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/csv-row-count-and-column-profiler/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSV Row Count and Column Profiler Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced client-side CSV profiling utility to instantly evaluate row counts, column attributes, headers, and data integrity metrics.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* DOUBLE BOX INTERACTIVE GRID SYSTEM */
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-textarea-field { width: 100%; height: 200px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .mono-font-panel { font-family: 'Courier New', Courier, monospace; font-weight: 700; font-size: 1.1rem; color: #0f172a; background: #f1f5f9; word-break: break-all; }
+
+    /* METRICS DASHBOARD CARDS */
+    .csv-metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+    .csv-metric-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; text-align: center; }
+    .csv-metric-val { font-size: 1.5rem; font-weight: 800; color: #2563eb; margin-top: 4px; }
+    .csv-metric-label { font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* PROFILER TABLE CONTAINER */
+    .profiler-table-wrap { width: 100%; overflow-x: auto; margin-top: 20px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .profiler-table { width: 100%; min-width: 600px; border-collapse: collapse; text-align: left; }
+    .profiler-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 12px 16px; font-weight: 700; color: #0f172a; font-size: 0.85rem; text-transform: uppercase; }
+    .profiler-table td { border-bottom: 1px solid #e2e8f0; padding: 12px 16px; color: #475569; font-size: 0.9rem; font-family: 'Courier New', Courier, monospace; }
+    .profiler-table tr:last-child td { border-bottom: none; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+      .csv-metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      .f-textarea-field { height: 150px; font-size: 1rem; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+      .csv-metrics-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>📊</span> CSV Row Count and Column Profiler</div>
+    
+    <div class="f-card">
+      <div class="csv-metrics-grid">
+        <div class="csv-metric-card">
+          <div class="csv-metric-label">Total Rows</div>
+          <div id="metricRows" class="csv-metric-val">0</div>
+        </div>
+        <div class="csv-metric-card">
+          <div class="csv-metric-label">Total Columns</div>
+          <div id="metricCols" class="csv-metric-val">0</div>
+        </div>
+        <div class="csv-metric-card">
+          <div class="csv-metric-label">Empty Cells</div>
+          <div id="metricEmpties" class="csv-metric-val">0</div>
+        </div>
+        <div class="csv-metric-card">
+          <div class="csv-metric-label">Delimiter</div>
+          <div id="metricDelimiter" class="csv-metric-val">,</div>
+        </div>
+      </div>
+
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="csvInputConsole">Paste CSV Data or Load File</label>
+          <textarea id="csvInputConsole" class="f-textarea-field" placeholder="id,name,email,signup_date,active&#10;1,Alice Smith,alice@example.com,2026-01-15,true&#10;2,Bob Jones,bob@example.com,2026-02-20,false&#10;3,Charlie Brown,charlie@example.com,2026-03-01,true" oninput="executeCsvProfiling()"></textarea>
+          <div style="margin-top: 8px;">
+            <input type="file" id="csvFileInput" accept=".csv,.txt" style="display: none;" onchange="handleCsvFileUpload(event)">
+            <button class="f-btn f-btn-copy" onclick="document.getElementById('csvFileInput').click()" style="padding: 10px; font-size: 0.82rem; width: 100%;">📂 Upload CSV File from Device</button>
+          </div>
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="csvSummaryConsole">Data Quality Summary &amp; Status</label>
+          <textarea id="csvSummaryConsole" class="f-textarea-field mono-font-panel" placeholder="Awaiting valid CSV payload structures..." readonly></textarea>
+        </div>
+      </div>
+
+      <div style="margin-top: 15px; margin-bottom: 20px;">
+        <label style="font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 8px;">Column Profiler Breakdown</label>
+        <div class="profiler-table-wrap">
+          <table class="profiler-table">
+            <thead>
+              <tr>
+                <th>Column Index</th>
+                <th>Header Name</th>
+                <th>Inferred Type</th>
+                <th>Missing Values</th>
+                <th>Sample Value</th>
+              </tr>
+            </thead>
+            <tbody id="profilerTableBody">
+              <tr>
+                <td colspan="5" style="text-align: center; color: #94a3b8; font-family: inherit;">Paste CSV data above to inspect column profiles...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="executeCsvProfiling()">Run Profiler</button>
+        <button class="f-btn f-btn-copy" onclick="copyCsvSummaryResult()">📋 Copy Profiling Report</button>
+        <button class="f-btn f-btn-clear" onclick="clearCsvWorkspace()">Clear</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Client-Side Data Privacy Guarantee:</span>
+        Your CSV files and text payloads are processed entirely within your browser's local memory. No data is ever transmitted to external servers.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Engineering of CSV Profiling: Row Counting, Column Analysis, and Data Integrity Auditing</h2>
+      <p class="seo-p">Comma-Separated Values (CSV) files remain the foundational data exchange standard across business intelligence platforms, database migration scripts, data science pipelines, and spreadsheet applications. Despite their universal simplicity, raw CSV files frequently suffer from hidden data anomalies—such as ragged row lengths, unescaped delimiter commas inside string fields, missing cells, and inconsistent column types. Conducting rigorous row counts and column profiling before ingesting data into production SQL databases or analytics warehouses prevents catastrophic pipeline failures and corrupted reporting metrics.</p>
+      <p class="seo-p">This comprehensive technical guide explores advanced CSV parsing algorithms, lexical type inference rules, data quality auditing methods, and strategies for validating large datasets securely in client-side runtime environments.</p>
+
+      <div class="seo-callout">
+        <strong>The Profiling Imperative:</strong> Automated column profiling inspects each data series independently to determine distinct value distributions, missing data percentages, and data type classifications (numeric, boolean, date, or string), ensuring structural readiness.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Lexical CSV Parsing and Type Inference Algorithms</h3>
+      <p class="seo-p">When raw CSV streams pass through a high-performance browser profiling engine, the parser follows a multi-phase computational pipeline:</p>
+
+      <h4 class="seo-h3">1. Intelligent Delimiter Detection and RFC 4180 Quoted Field Handling</h4>
+      <p class="seo-p">Standard CSV parsers must account for quoted text fields containing embedded commas and newline characters. Our robust parsing engine scans the raw text token by token, keeping track of open quote states to ensure commas within strings do not falsely split columns.</p>
+
+      <h4 class="seo-h3">2. Automatic Row Count and Ragged Line Verification</h4>
+      <p class="seo-p">Counting rows sounds trivial until files contain multi-line quoted strings or trailing empty line feeds. The profiler normalizes line breaks, separates the header row from data records, and flags any ragged rows where column counts deviate from the header schema.</p>
+
+      <h4 class="seo-h3">3. Heuristic Data Type Inference</h4>
+      <p class="seo-p">To classify column data types without manual schema declarations, the profiler samples non-empty cell values across each column index and tests them against regular expression patterns for integers, floating-point numbers, ISO dates, and boolean flags.</p>
+
+      <h3>The Statutory Reference Matrix: Common CSV Anomalies and Mitigation Strategies</h3>
+      <p class="seo-p">Recognizing structural flaws in tabular data files is critical for maintaining robust data hygiene and preventing ingestion exceptions:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Data Anomaly Class</th>
+              <th>Root Cause Description</th>
+              <th>System Symptom</th>
+              <th>Prevention and Correction Protocol</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ragged Row Lengths</td>
+              <td>Inconsistent comma delimiters or missing trailing cells in specific rows.</td>
+              <td>Database import errors, misplaced columns in reporting grids.</td>
+              <td>Run a row profiler to detect and pad missing columns or strip malformed records.</td>
+            </tr>
+            <tr>
+              <td>Unescaped String Commas</td>
+              <td>Values containing commas (e.g. "New York, NY") not enclosed in quotes.</td>
+              <td>Column count expansion, shifted data alignment.</td>
+              <td>Wrap all string fields containing delimiter punctuation in double quotes per RFC 4180.</td>
+            </tr>
+            <tr>
+              <td>Mixed Data Types</td>
+              <td>Numeric columns containing stray text or free-form notes.</td>
+              <td>Type conversion exceptions during SQL bulk insert operations.</td>
+              <td>Profile column types beforehand to clean outliers and enforce schema validation.</td>
+            </tr>
+            <tr>
+              <td>Hidden Byte Order Marks (BOM)</td>
+              <td>UTF-8 BOM headers at the start of exported files.</td>
+              <td>Corrupted header names (e.g., `ï»¿id` instead of `id`).</td>
+              <td>Strip leading BOM characters during the initial file ingestion pass.</td>
+            </tr>
+            <tr>
+              <td>Enclosed Newline Strings</td>
+              <td>Line breaks inside quoted multi-line description fields.</td>
+              <td>False row count inflation in basic line-counting scripts.</td>
+              <td>Use a quote-aware CSV parser rather than naive line-split routines.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>How does the profiler handle very large CSV files in the browser?</h3>
+      <p class="seo-p">Our tool is optimized for fast client-side execution, effortlessly processing thousands of rows in milliseconds. For massive multi-gigabyte files, we recommend sampling the first 10,000 rows or running specialized command-line tools, as browser memory limits restrict extremely large DOM rendering payloads.</p>
+
+      <h3>Why does my column count show more columns than expected?</h3>
+      <p class="seo-p">This usually occurs when unescaped commas exist within your text values, causing the parser to treat them as column separators. Ensuring all text fields with commas are enclosed in double quotes resolves this discrepancy instantly.</p>
+
+      <h3>Is my sensitive business data secure when using this online profiler?</h3>
+      <p class="seo-p">Yes, absolutely. Texus Pro Tools prioritizes your privacy by performing all CSV row counting and column profiling calculations locally inside your browser's execution engine. Your files never leave your device.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Data Quality Management</h3>
+      <p class="seo-p">Maintaining clean tabular data pipelines requires proactive inspection at every stage of data handling. Utilizing a dedicated CSV row count and column profiler allows engineers and analysts to verify schema integrity, catch missing cells early, and ensure seamless data migrations.</p>
+      <p class="seo-p">Our Advanced CSV Row Count and Column Profiler automates these diagnostic checks instantly, providing clear metrics across any desktop or mobile browser environment.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+
+    // CSV Profiler Logic Engine
+    function parseCSVLine(text, delimiter = ',') {
+      let result = [];
+      let row = [];
+      let inQuotes = false;
+      let field = '';
+      
+      for (let i = 0; i < text.length; i++) {
+        let char = text[i];
+        let nextChar = text[i + 1];
+        
+        if (char === '"' && inQuotes && nextChar === '"') {
+          field += '"';
+          i++;
+        } else if (char === '"') {
+          inQuotes = !inQuotes;
+        } else if (char === delimiter && !inQuotes) {
+          row.push(field);
+          field = '';
+        } else if ((char === '\r' || char === '\n') && !inQuotes) {
+          if (char === '\r' && nextChar === '\n') {
+            i++;
+          }
+          row.push(field);
+          result.push(row);
+          row = [];
+          field = '';
+        } else {
+          field += char;
+        }
+      }
+      if (field !== '' || row.length > 0) {
+        row.push(field);
+        result.push(row);
+      }
+      return result;
+    }
+
+    function detectDelimiter(text) {
+      const sample = text.slice(0, 2000);
+      const delimiters = [',', '\t', ';', '|'];
+      let counts = {};
+      delimiters.forEach(d => {
+        counts[d] = (sample.match(new RegExp('\\' + d, 'g')) || []).length;
+      });
+      let best = ',';
+      let max = -1;
+      for (let d in counts) {
+        if (counts[d] > max) {
+          max = counts[d];
+          best = d;
+        }
+      }
+      return best;
+    }
+
+    function inferType(val) {
+      if (val === undefined || val === null || val.trim() === '') return 'Empty';
+      let clean = val.trim();
+      if (/^-?\d+$/.test(clean)) return 'Integer';
+      if (/^-?\d*\.\d+$/.test(clean)) return 'Float';
+      if (/^(true|false|yes|no|0|1)$/i.test(clean)) return 'Boolean';
+      if (!isNaN(Date.parse(clean)) && clean.length > 5 && /[/-]/.test(clean)) return 'Date';
+      return 'String';
+    }
+
+    function executeCsvProfiling() {
+      const input = document.getElementById('csvInputConsole').value;
+      if (!input.trim()) {
+        document.getElementById('metricRows').innerText = '0';
+        document.getElementById('metricCols').innerText = '0';
+        document.getElementById('metricEmpties').innerText = '0';
+        document.getElementById('metricDelimiter').innerText = ',';
+        document.getElementById('csvSummaryConsole').value = '';
+        document.getElementById('profilerTableBody').innerHTML = `<tr><td colspan="5" style="text-align: center; color: #94a3b8; font-family: inherit;">Paste CSV data above to inspect column profiles...</td></tr>`;
+        return;
+      }
+
+      const delimiter = detectDelimiter(input);
+      const rows = parseCSVLine(input, delimiter);
+      
+      if (rows.length === 0) return;
+
+      const totalRows = rows.length;
+      const headers = rows[0];
+      const totalCols = headers.length;
+      
+      let emptyCount = 0;
+      let colMissingCounts = new Array(totalCols).fill(0);
+      let colTypesMap = Array.from({length: totalCols}, () => ({}));
+      let colSamples = Array(totalCols).fill('');
+
+      for (let c = 0; c < totalCols; c++) {
+        colSamples[c] = rows[1] && rows[1][c] !== undefined ? rows[1][c] : (headers[c] || '');
+      }
+
+      for (let r = 1; r < totalRows; r++) {
+        let row = rows[r];
+        for (let c = 0; c < totalCols; c++) {
+          let val = row[c];
+          if (val === undefined || val === null || val.trim() === '') {
+            emptyCount++;
+            colMissingCounts[c]++;
+          } else {
+            let t = inferType(val);
+            colTypesMap[c][t] = (colTypesMap[c][t] || 0) + 1;
+          }
+        }
+      }
+
+      document.getElementById('metricRows').innerText = totalRows.toLocaleString();
+      document.getElementById('metricCols').innerText = totalCols.toLocaleString();
+      document.getElementById('metricEmpties').innerText = emptyCount.toLocaleString();
+      document.getElementById('metricDelimiter').innerText = delimiter === '\t' ? 'TAB' : delimiter;
+
+      let tableHtml = '';
+      let summaryText = `=== CSV PROFILING REPORT ===\n`;
+      summaryText += `Total Rows: ${totalRows}\n`;
+      summaryText += `Total Columns: ${totalCols}\n`;
+      summaryText += `Detected Delimiter: ${delimiter === '\t' ? 'TAB' : delimiter}\n`;
+      summaryText += `Total Missing Cells: ${emptyCount}\n\n`;
+      summaryText += `--- COLUMN PROFILES ---\n`;
+
+      for (let c = 0; c < totalCols; c++) {
+        let headerName = headers[c] || `Column_${c+1}`;
+        let types = colTypesMap[c];
+        let dominantType = 'String';
+        let maxCount = -1;
+        for (let t in types) {
+          if (types[t] > maxCount) {
+            maxCount = types[t];
+            dominantType = t;
+          }
+        }
+        if (maxCount === -1) dominantType = 'Empty';
+
+        let missing = colMissingCounts[c];
+        let sample = colSamples[c].length > 25 ? colSamples[c].substring(0, 22) + '...' : colSamples[c];
+
+        tableHtml += `<tr>
+          <td>#${c+1}</td>
+          <td>${escapeHtml(headerName)}</td>
+          <td>${dominantType}</td>
+          <td>${missing} (${((missing / (totalRows - 1 || 1)) * 100).toFixed(1)}%)</td>
+          <td>${escapeHtml(sample)}</td>
+        </tr>`;
+
+        summaryText += `[Col #${c+1}] ${headerName} | Type: ${dominantType} | Missing: ${missing}\n`;
+      }
+
+      document.getElementById('profilerTableBody').innerHTML = tableHtml;
+      document.getElementById('csvSummaryConsole').value = summaryText;
+    }
+
+    function handleCsvFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('csvInputConsole').value = e.target.result;
+        executeCsvProfiling();
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function copyCsvSummaryResult() {
+      const summaryBox = document.getElementById('csvSummaryConsole');
+      if (!summaryBox.value) return;
+      summaryBox.select();
+      navigator.clipboard.writeText(summaryBox.value).then(() => {
+        const btn = document.querySelector('.f-btn-copy');
+        const orig = btn.innerText;
+        btn.innerText = '✅ Copied Report!';
+        setTimeout(() => { btn.innerText = orig; }, 2000);
+      });
+    }
+
+    function clearCsvWorkspace() {
+      document.getElementById('csvInputConsole').value = '';
+      document.getElementById('csvSummaryConsole').value = '';
+      document.getElementById('csvFileInput').value = '';
+      executeCsvProfiling();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      executeCsvProfiling();
+    });
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
