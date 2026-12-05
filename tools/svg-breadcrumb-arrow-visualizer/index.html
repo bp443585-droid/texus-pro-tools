@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SVG Breadcrumb Arrow Visualizer | Custom Chevron Generator</title>
+  <meta name="description" content="Design, preview, and generate scalable SVG breadcrumb arrows and chevrons instantly. Customize heights, widths, colors, and border strokes with live export." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/svg-breadcrumb-arrow-visualizer/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SVG Breadcrumb Arrow Visualizer Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "DeveloperApplication",
+    "description": "An advanced vector design utility to create, customize, and export responsive SVG breadcrumb arrow separators and chevron navigation indicators cleanly.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* TOOL SPECIFIC CONTROLS GRID */
+    .visualizer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px; }
+    @media (max-width: 850px) { .visualizer-grid { grid-template-columns: 1fr; } }
+
+    .control-group { display: flex; flex-direction: column; gap: 16px; background: #f8fafc; padding: 24px; border-radius: 16px; border: 1px solid #e2e8f0; }
+    .control-row { display: flex; flex-direction: column; gap: 6px; }
+    .control-row label { font-size: 0.82rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center; }
+    .control-row label span { font-weight: 600; color: #2563eb; font-size: 0.9rem; }
+
+    .control-input, .control-select { width: 100%; padding: 10px 14px; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 0.95rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .control-input:focus, .control-select:focus { border-color: #2563eb; }
+    .control-range { width: 100%; accent-color: #2563eb; cursor: pointer; }
+    .color-picker-wrapper { display: flex; gap: 10px; align-items: center; }
+    .color-picker-wrapper input[type="color"] { -webkit-appearance: none; border: none; width: 40px; height: 40px; border-radius: 8px; cursor: pointer; background: none; }
+    .color-picker-wrapper input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    .color-picker-wrapper input[type="color"]::-webkit-color-swatch { border: 2px solid #cbd5e1; border-radius: 8px; }
+
+    /* PREVIEW & OUTPUT PANELS */
+    .preview-panel { display: flex; flex-direction: column; gap: 16px; background: #f8fafc; padding: 24px; border-radius: 16px; border: 1px solid #e2e8f0; justify-content: space-between; }
+    .preview-box { background: #ffffff; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 180px; position: relative; overflow: hidden; }
+    
+    .breadcrumb-demo { display: flex; align-items: center; background: #ffffff; padding: 12px 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); gap: 12px; font-size: 0.95rem; font-weight: 600; color: #334155; }
+    .breadcrumb-demo span { color: #64748b; font-weight: 500; }
+    .breadcrumb-demo span.active { color: #2563eb; font-weight: 700; }
+    .breadcrumb-demo svg { display: inline-block; vertical-align: middle; transition: transform 0.2s; }
+
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; margin-top: 20px; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-textarea-field { width: 100%; height: 160px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.95rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .mono-font-panel { font-family: 'Courier New', Courier, monospace; font-weight: 600; font-size: 0.95rem; color: #0f172a; background: #f1f5f9; word-break: break-all; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 20px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .visualizer-grid { grid-template-columns: 1fr; gap: 20px; }
+      .f-textarea-field { height: 130px; font-size: 0.9rem; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>📐</span> SVG Breadcrumb Arrow Visualizer</div>
+    
+    <div class="f-card">
+      <div class="visualizer-grid">
+        <!-- CONTROLS PANEL -->
+        <div class="control-group">
+          <div class="control-row">
+            <label for="shapeStyle">Arrow Geometry Style</label>
+            <select id="shapeStyle" class="control-select" onchange="generateSvgArrow()">
+              <option value="chevron">Classic Chevron (Right Arrow)</option>
+              <option value="slant">Slanted Separator (Slash)</option>
+              <option value="angle">Wide Angle Arrow</option>
+              <option value="block">Solid Arrow Head</option>
+            </select>
+          </div>
+
+          <div class="control-row">
+            <label for="widthInput">SVG ViewBox Width <span id="widthVal">24</span>px</label>
+            <input type="range" id="widthInput" class="control-range" min="12" max="64" value="24" oninput="updateVal('widthVal', this.value); generateSvgArrow();">
+          </div>
+
+          <div class="control-row">
+            <label for="heightInput">SVG ViewBox Height <span id="heightVal">24</span>px</label>
+            <input type="range" id="heightInput" class="control-range" min="12" max="64" value="24" oninput="updateVal('heightVal', this.value); generateSvgArrow();">
+          </div>
+
+          <div class="control-row">
+            <label for="strokeWidthInput">Stroke / Line Thickness <span id="strokeWidthVal">2</span>px</label>
+            <input type="range" id="strokeWidthInput" class="control-range" min="1" max="8" step="0.5" value="2" oninput="updateVal('strokeWidthVal', this.value); generateSvgArrow();">
+          </div>
+
+          <div class="control-row">
+            <label for="fillColor">Arrow Fill Color</label>
+            <div class="color-picker-wrapper">
+              <input type="color" id="fillColor" value="#94a3b8" oninput="document.getElementById('fillHex').value=this.value; generateSvgArrow();">
+              <input type="text" id="fillHex" class="control-input" value="#94a3b8" oninput="document.getElementById('fillColor').value=this.value; generateSvgArrow();">
+            </div>
+          </div>
+        </div>
+
+        <!-- PREVIEW PANEL -->
+        <div class="preview-panel">
+          <label style="font-size: 0.82rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Live Navigation Preview</label>
+          <div class="preview-box">
+            <div class="breadcrumb-demo" id="breadcrumbDemo">
+              <span>Home</span>
+              <div id="svgContainer" style="display:inline-flex; align-items:center;"></div>
+              <span>Products</span>
+              <div id="svgContainer2" style="display:inline-flex; align-items:center;"></div>
+              <span class="active">Visualizer</span>
+            </div>
+          </div>
+          <div style="font-size: 0.78rem; color: #64748b; text-align: center;">
+            Scaling dynamically scales vector coordinates without pixel distortion.
+          </div>
+        </div>
+      </div>
+
+      <div class="f-panel-box">
+        <label for="svgCodeOutput">Generated SVG Markup Payload</label>
+        <textarea id="svgCodeOutput" class="f-textarea-field mono-font-panel" readonly placeholder="Awaiting SVG code generation..."></textarea>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="generateSvgArrow()">Regenerate Code</button>
+        <button class="f-btn f-btn-copy" id="copySvgBtn" onclick="copySvgToClipboard()">📋 Copy SVG Code</button>
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Vector Typography and Scalable UI Design: Why SVG Breadcrumb Arrows Outperform CSS Borders and Icon Fonts</h2>
+      <p class="seo-p">Designing intuitive, accessible, and high-performance navigation menus is a core pillar of modern user interface engineering. Breadcrumb trails provide critical hierarchical context for visitors on large-scale e-commerce catalogs, documentation libraries, and corporate web portals. Traditionally, developers relied on CSS pseudo-element border tricks (such as triangular borders) or bulky web icon fonts like FontAwesome to render separator arrows between navigation levels. However, these legacy approaches introduce brittle layout bugs, unpredictable subpixel rendering issues, and bloated asset dependency trees.</p>
+      <p class="seo-p">Scalable Vector Graphics (SVG) have emerged as the definitive web standard for UI component iconography. By encoding geometry directly into DOM nodes or injecting optimized markup strings inline, developers achieve crystal-clear rendering across Retina screens, dynamic CSS color inheritance via `currentColor`, and zero external network request latency. This extensive engineering guide explores the mathematics behind SVG coordinate spaces, analyzes vector optimization strategies, and provides actionable best practices for integrating breadcrumb separators into modern design systems.</p>
+
+      <div class="seo-callout">
+        <b>The Vector Advantage:</b> Unlike PNG or JPEG rasters, SVGs scale infinitely without loss of fidelity. By leveraging XML path coordinates, your breadcrumb arrows adapt seamlessly to high-density mobile viewports and large desktop monitors alike.
+      </div>
+
+      <h3 class="seo-h2">Anatomy of an SVG Breadcrumb Arrow: ViewBox, Paths, and Strokes</h3>
+      <p class="seo-p">Building an efficient SVG separator requires a firm grasp of core Scalable Vector Graphics attributes and drawing primitives:</p>
+
+      <h4 class="seo-h3">1. The ViewBox Coordinate System</h4>
+      <p class="seo-p">The `viewBox` attribute (e.g., `0 0 24 24`) establishes an independent internal coordinate grid. Regardless of whether the rendered DOM element measures 16px or 32px wide via CSS, the internal path coordinates scale proportionally. This decoupled scaling makes SVGs fundamentally responsive.</p>
+
+      <h4 class="seo-h3">2. Strokes vs. Filled Polygon Paths</h4>
+      <p class="seo-p">Depending on your UI design aesthetic, breadcrumb arrows can be rendered as stroke-based polylines (using properties like `stroke-linecap="round"` and `stroke-linejoin="round"` for smooth, organic chevrons) or solid filled polygonal shapes for bold geometric indicators.</p>
+
+      <h4 class="seo-h3">3. Dynamic Styling with `currentColor`</h4>
+      <p class="seo-p">By setting SVG `stroke` or `fill` properties to `currentColor`, the arrow automatically inherits the text color of its parent container. This allows hover states, dark mode toggles, and theme shifts to apply instantly without writing redundant CSS rules for icons.</p>
+
+      <h3>Comparative Analysis: SVG Separators vs. CSS Border Triangles</h3>
+      <p class="seo-p">Review how vector markup compares against legacy CSS border hacks across key developer metrics:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Evaluation Parameter</th>
+              <th>SVG Breadcrumb Arrow</th>
+              <th>CSS Border Triangle Hack</th>
+              <th>Icon Font Glyph</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>DOM Footprint</td>
+              <td>Extremely lightweight (&lt; 300 bytes)</td>
+              <td>Zero extra markup (pure CSS)</td>
+              <td>Requires external font file link</td>
+            </tr>
+            <tr>
+              <td>Subpixel Rendering</td>
+              <td>Crisp and mathematically precise</td>
+              <td>Prone to jagged edges on Safari/Chrome</td>
+              <td>Depends on system font smoothing</td>
+            </tr>
+            <tr>
+              <td>Customization Flexibility</td>
+              <td>Infinite (stroke width, angles, radii)</td>
+              <td>Rigid (limited to straight triangles)</td>
+              <td>Restricted to glyph shapes</td>
+            </tr>
+            <tr>
+              <td>Accessibility &amp; SEO</td>
+              <td>Easily marked `aria-hidden="true"`</td>
+              <td>Pure presentation layer</td>
+              <td>Requires careful screen reader masking</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Technical Troubleshooting</h3>
+
+      <h3>How do I make my SVG arrow inherit parent text colors automatically?</h3>
+      <p class="seo-p">To enable automatic color inheritance, set the SVG `stroke` or `fill` attribute value to `currentColor` (e.g., `stroke="currentColor"`). When users hover over your breadcrumb navigation item, changing the parent text color will instantly tint the arrow separator.</p>
+
+      <h3>Should I inline SVG code or use external sprite sheets?</h3>
+      <p class="seo-p">For micro-components like breadcrumb separators, inlining the raw SVG markup directly into your HTML template or component framework (React, Vue, Svelte) is recommended. It eliminates extra HTTP requests and allows immediate CSS styling control.</p>
+
+      <h3>How does local tool processing ensure data privacy?</h3>
+      <p class="seo-p">Texus Pro Tools processes all vector visualizations and markup generation entirely within your browser's client memory sandbox. No design parameters or exported code strings are ever transmitted to external servers.</p>
+
+      <h3 class="seo-h2">Summary: Streamlining Modern UI Design Workflows</h3>
+      <p class="seo-p">Crafting polished navigation interfaces requires attention to both visual hierarchy and technical efficiency. By utilizing our SVG Breadcrumb Arrow Visualizer, you can rapidly prototype custom chevrons, tweak stroke widths and aspect ratios in real time, and copy production-ready vector markup instantly for your web projects.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+
+    // Tool Specific Interactive Logic
+    function updateVal(id, val) {
+      document.getElementById(id).textContent = val;
+    }
+
+    function generateSvgArrow() {
+      const style = document.getElementById('shapeStyle').value;
+      const width = document.getElementById('widthInput').value;
+      const height = document.getElementById('heightInput').value;
+      const strokeWidth = document.getElementById('strokeWidthInput').value;
+      const color = document.getElementById('fillColor').value;
+
+      let innerContent = '';
+      if (style === 'chevron') {
+        innerContent = `<polyline points="9 18 15 12 9 6" fill="none" stroke="${color}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      } else if (style === 'slant') {
+        innerContent = `<line x1="16" y1="4" x2="8" y2="20" fill="none" stroke="${color}" stroke-width="${strokeWidth}" stroke-linecap="round"/>`;
+      } else if (style === 'angle') {
+        innerContent = `<polyline points="6 4 18 12 6 20" fill="none" stroke="${color}" stroke-width="${strokeWidth}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      } else if (style === 'block') {
+        innerContent = `<polygon points="6,3 18,12 6,21" fill="${color}"/>`;
+      }
+
+      const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="${width}" height="${height}">\n  ${innerContent}\n</svg>`;
+
+      document.getElementById('svgCodeOutput').value = svgMarkup;
+      document.getElementById('svgContainer').innerHTML = svgMarkup;
+      document.getElementById('svgContainer2').innerHTML = svgMarkup;
+    }
+
+    function copySvgToClipboard() {
+      const textarea = document.getElementById('svgCodeOutput');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        const btn = document.getElementById('copySvgBtn');
+        const originalText = btn.textContent;
+        btn.textContent = '✅ Copied to Clipboard!';
+        btn.style.background = '#22c55e';
+        btn.style.color = '#ffffff';
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 2000);
+      });
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      generateSvgArrow();
+    });
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
