@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SVG Crosshair Reticle Maker | Custom Sniper Sight & HUD Generator</title>
+  <meta name="description" content="Design and export custom SVG crosshairs, sniper scopes, and aiming reticles instantly with live preview, color customization, gap controls, and clean code export." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/svg-crosshair-reticle-maker/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SVG Crosshair Reticle Maker Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced vector graphics utility to build, customize, and export professional SVG crosshair reticles and game HUD aiming sights.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* CUSTOM TOOL SPECIFIC LAYOUT */
+    .reticle-workspace { display: grid; grid-template-columns: 1fr 360px; gap: 30px; align-items: start; }
+    @media(max-width: 900px) { .reticle-workspace { grid-template-columns: 1fr; } }
+
+    .preview-panel { display: flex; flex-direction: column; gap: 16px; }
+    .canvas-box { width: 100%; height: 420px; background: #0f172a; border-radius: 20px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; border: 2px solid #334155; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5); }
+    .canvas-bg-toggle { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .canvas-bg-toggle:hover { background: rgba(255,255,255,0.2); }
+
+    .controls-panel { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box; }
+    .control-group { display: flex; flex-direction: column; gap: 6px; }
+    .control-group label { font-size: 0.82rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center; }
+    .control-group label span { color: #2563eb; font-weight: 800; font-size: 0.9rem; }
+    .control-group input[type="range"] { width: 100%; accent-color: #2563eb; cursor: pointer; }
+    .control-group select, .control-group input[type="color"] { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: inherit; font-size: 0.95rem; background: #fff; color: #1e293b; outline: none; }
+    .control-group input[type="color"] { height: 44px; padding: 4px; cursor: pointer; }
+
+    .presets-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 6px; }
+    .preset-btn { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px; font-size: 0.75rem; font-weight: 700; color: #334155; cursor: pointer; text-align: center; transition: all 0.15s; }
+    .preset-btn:hover { background: #eff6ff; border-color: #2563eb; color: #2563eb; }
+
+    .code-output-box { width: 100%; height: 140px; background: #f1f5f9; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.9rem; font-family: 'Courier New', Courier, monospace; font-weight: 600; color: #0f172a; outline: none; resize: vertical; box-sizing: border-box; line-height: 1.4; margin-top: 10px; }
+    
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 15px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .canvas-box { height: 300px; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🎯</span> SVG Crosshair Reticle Maker</div>
+    
+    <div class="f-card">
+      <div class="reticle-workspace">
+        <!-- PREVIEW AREA -->
+        <div class="preview-panel">
+          <div class="canvas-box" id="canvasBox">
+            <button class="canvas-bg-toggle" onclick="toggleCanvasBackground()">Toggle BG</button>
+            <div id="svgPreviewContainer" style="display:flex; align-items:center; justify-content:center; width:100%; height:100%;">
+              <!-- Dynamic SVG goes here -->
+            </div>
+          </div>
+          
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <label style="font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase;">Generated SVG Code</label>
+            <textarea id="svgCodeOutput" class="code-output-box" readonly></textarea>
+          </div>
+
+          <div class="f-action-strip">
+            <button class="f-btn f-btn-convert" onclick="downloadSvgFile()">💾 Download SVG</button>
+            <button class="f-btn f-btn-copy" id="copySvgBtn" onclick="copySvgToClipboard()">📋 Copy Code</button>
+          </div>
+        </div>
+
+        <!-- CONTROLS AREA -->
+        <div class="controls-panel">
+          <div style="font-size: 0.95rem; font-weight: 800; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 2px;">Reticle Presets</div>
+          <div class="presets-row">
+            <button class="preset-btn" onclick="loadPreset('tactical')">Tactical</button>
+            <button class="preset-btn" onclick="loadPreset('dot')">Clean Dot</button>
+            <button class="preset-btn" onclick="loadPreset('sniper')">Sniper</button>
+            <button class="preset-btn" onclick="loadPreset('gamer')">FPS HUD</button>
+          </div>
+
+          <div class="control-group">
+            <label>Reticle Style</label>
+            <select id="reticleStyle" onchange="updateReticle()">
+              <option value="standard">Standard Crosshair + Center Dot</option>
+              <option value="circle">Ring Scope with Crosshair</option>
+              <option value="chevron">Military Chevron V-Sight</option>
+              <option value="dots">Multi-Dot Ballistic Stack</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label>Primary Color <span id="valColor">#00FF66</span></label>
+            <input type="color" id="reticleColor" value="#00FF66" oninput="updateReticle()">
+          </div>
+
+          <div class="control-group">
+            <label>Line Thickness <span id="valThickness">2 px</span></label>
+            <input type="range" id="reticleThickness" min="1" max="10" value="2" oninput="updateReticle()">
+          </div>
+
+          <div class="control-group">
+            <label>Line Length <span id="valLength">30 px</span></label>
+            <input type="range" id="reticleLength" min="10" max="120" value="35" oninput="updateReticle()">
+          </div>
+
+          <div class="control-group">
+            <label>Center Gap <span id="valGap">6 px</span></label>
+            <input type="range" id="reticleGap" min="0" max="40" value="6" oninput="updateReticle()">
+          </div>
+
+          <div class="control-group">
+            <label>Center Dot Size <span id="valDotSize">3 px</span></label>
+            <input type="range" id="reticleDotSize" min="0" max="15" value="3" oninput="updateReticle()">
+          </div>
+
+          <div class="control-group">
+            <label>Opacity <span id="valOpacity">100%</span></label>
+            <input type="range" id="reticleOpacity" min="10" max="100" value="100" oninput="updateReticle()">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Engineering of Precision Vector Reticles: UI Design, HUD Overlay Systems, and SVG Scalability</h2>
+      <p class="seo-p">Designing high-performance user interfaces, gaming HUD elements, firearm simulation overlays, or optical viewfinder applications requires precise vector reticles that remain razor-sharp across any screen resolution or device zoom setting. Traditional raster PNG or JPEG crosshairs suffer from pixelation and blurriness when scaled across responsive viewports, making vector graphics the undisputed gold standard for modern interactive experiences.</p>
+      <p class="seo-p">This extensive technical manual explores the mathematical foundations of vector reticle generation, reviews the rendering efficiency of Scalable Vector Graphics (SVG) in web and game engines, analyzes visual contrast and targeting psychology, and outlines best practices for embedding clean vector XML directly into your web applications or desktop HUD overlays.</p>
+
+      <div class="seo-callout">
+        <strong>The Vector Advantage:</strong> Unlike bitmap images, SVGs use geometric XML elements like lines, circles, and paths. This ensures infinite scaling fidelity without file bloat or jagged edges, whether rendered on a mobile phone or a 4K gaming monitor.
+      </div>
+
+      <h3 class="seo-h2">The Anatomy of a Professional Reticle: Key Geometric Elements</h3>
+      <p class="seo-p">Creating an effective aiming reticle involves balancing visibility, target occlusion, and geometric precision. Here are the core structural components generated by our SVG Reticle Maker:</p>
+
+      <h4 class="seo-h3">1. The Center Gap (Void Zone)</h4>
+      <p class="seo-p">A professional crosshair rarely extends all the way to the absolute center point. Leaving a calculated center gap prevents the reticle lines from completely obscuring small targets at long distances, allowing players and users to pinpoint the exact focal center.</p>
+
+      <h4 class="seo-h3">2. The Aiming Point (Center Dot or Chevron)</h4>
+      <p class="seo-p">Positioned right in the middle of the void zone, a crisp center dot or inverted chevron provides instant visual feedback for snap-aiming and micro-adjustments.</p>
+
+      <h4 class="seo-h3">3. Axis Ticks and Outer Ring Scopes</h4>
+      <p class="seo-p">Vertical and horizontal tick marks or framing rings help users gauge distance, compensate for bullet drop, or maintain stable alignment during rapid movements.</p>
+
+      <h3>Reference Matrix: Common Reticle Styles and Use Cases</h3>
+      <p class="seo-p">Different applications require specialized reticle configurations to maximize user performance and aesthetic harmony:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Reticle Style Name</th>
+              <th>Structural Configuration</th>
+              <th>Primary Target Application</th>
+              <th>Key Usability Advantage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Tactical Crosshair</b></td>
+              <td>Orthogonal lines + center dot</td>
+              <td>First-Person Shooters &amp; Snipers</td>
+              <td>Maximum precision for quick target acquisition and alignment.</td>
+            </tr>
+            <tr>
+              <td><b>Ring Scope</b></td>
+              <td>Concentric circle with crosshair arms</td>
+              <td>Optical viewports &amp; Target scopes</td>
+              <td>Provides peripheral framing and quick centering reference.</td>
+            </tr>
+            <tr>
+              <td><b>Military Chevron</b></td>
+              <td>Inverted V-sight + vertical drop dots</td>
+              <td>Ballistic simulation &amp; Tactical HUDs</td>
+              <td>Doesn't obscure the target point directly underneath the apex.</td>
+            </tr>
+            <tr>
+              <td><b>Clean Dot</b></td>
+              <td>Isolated center dot with subtle ticks</td>
+              <td>Minimalist UI overlays &amp; Aim trainers</td>
+              <td>Ultra-clean look with zero visual clutter on complex backgrounds.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Reticle Generator Guide</h3>
+
+      <h3>Can I use these generated SVG crosshairs in commercial video games or web apps?</h3>
+      <p class="seo-p">Yes, absolutely! All crosshairs created with our SVG Crosshair Reticle Maker are fully open-source and free to use in personal projects, indie video games, web applications, or graphic designs without any attribution requirements.</p>
+
+      <h3>How do I change the color of the crosshair dynamically in CSS?</h3>
+      <p class="seo-p">When you copy the SVG code, you can easily target the `stroke` and `fill` attributes of the inner elements using standard CSS (e.g., `svg path { stroke: #ff0000; }`), or you can pass color variables directly from your application framework.</p>
+
+      <h3>Why is SVG preferred over PNG for game HUD overlays?</h3>
+      <p class="seo-p">SVGs are written in lightweight XML code. They consume negligible memory, scale infinitely to any screen resolution without losing quality, and allow developers to animate or recolor individual components dynamically using code.</p>
+
+      <h3 class="seo-h2">Summary: Elevating Your User Interface Design</h3>
+      <p class="seo-p">Whether you are building an online aim training web app, designing a futuristic sci-fi game interface, or crafting precision targeting software, having instant access to clean, customizable SVG reticles accelerates your development workflow significantly.</p>
+      <p class="seo-p">Use our interactive tool above to dial in your exact stroke thickness, gaps, and color palettes, then export clean vector code instantly for your projects.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+
+    // RETICLE MAKER INTERACTIVE SCRIPT
+    let isDarkBg = true;
+
+    function toggleCanvasBackground() {
+      isDarkBg = !isDarkBg;
+      const box = document.getElementById('canvasBox');
+      box.style.background = isDarkBg ? '#0f172a' : '#e2e8f0';
+      box.style.borderColor = isDarkBg ? '#334155' : '#cbd5e1';
+    }
+
+    function loadPreset(type) {
+      if (type === 'tactical') {
+        document.getElementById('reticleStyle').value = 'standard';
+        document.getElementById('reticleColor').value = '#00FF66';
+        document.getElementById('reticleThickness').value = 2;
+        document.getElementById('reticleLength').value = 35;
+        document.getElementById('reticleGap').value = 6;
+        document.getElementById('reticleDotSize').value = 3;
+        document.getElementById('reticleOpacity').value = 100;
+      } else if (type === 'dot') {
+        document.getElementById('reticleStyle').value = 'standard';
+        document.getElementById('reticleColor').value = '#FF3333';
+        document.getElementById('reticleThickness').value = 1;
+        document.getElementById('reticleLength').value = 15;
+        document.getElementById('reticleGap').value = 10;
+        document.getElementById('reticleDotSize').value = 4;
+        document.getElementById('reticleOpacity').value = 90;
+      } else if (type === 'sniper') {
+        document.getElementById('reticleStyle').value = 'circle';
+        document.getElementById('reticleColor').value = '#38bdf8';
+        document.getElementById('reticleThickness').value = 2;
+        document.getElementById('reticleLength').value = 50;
+        document.getElementById('reticleGap').value = 8;
+        document.getElementById('reticleDotSize').value = 2;
+        document.getElementById('reticleOpacity').value = 95;
+      } else if (type === 'gamer') {
+        document.getElementById('reticleStyle').value = 'chevron';
+        document.getElementById('reticleColor').value = '#f59e0b';
+        document.getElementById('reticleThickness').value = 3;
+        document.getElementById('reticleLength').value = 40;
+        document.getElementById('reticleGap').value = 12;
+        document.getElementById('reticleDotSize').value = 0;
+        document.getElementById('reticleOpacity').value = 100;
+      }
+      updateReticle();
+    }
+
+    function updateReticle() {
+      const style = document.getElementById('reticleStyle').value;
+      const color = document.getElementById('reticleColor').value;
+      const thickness = parseInt(document.getElementById('reticleThickness').value);
+      const length = parseInt(document.getElementById('reticleLength').value);
+      const gap = parseInt(document.getElementById('reticleGap').value);
+      const dotSize = parseInt(document.getElementById('reticleDotSize').value);
+      const opacity = parseInt(document.getElementById('reticleOpacity').value) / 100;
+
+      // Update UI readouts
+      document.getElementById('valColor').innerText = color;
+      document.getElementById('valThickness').innerText = thickness + ' px';
+      document.getElementById('valLength').innerText = length + ' px';
+      document.getElementById('valGap').innerText = gap + ' px';
+      document.getElementById('valDotSize').innerText = dotSize + ' px';
+      document.getElementById('valOpacity').innerText = Math.round(opacity * 100) + '%';
+
+      const totalSize = 200;
+      const center = totalSize / 2;
+      
+      let innerSVG = '';
+
+      if (style === 'standard') {
+        // Top line
+        innerSVG += `<line x1="${center}" y1="${center - gap}" x2="${center}" y2="${center - gap - length}" stroke="${color}" stroke-width="${thickness}" stroke-linecap="round" />`;
+        // Bottom line
+        innerSVG += `<line x1="${center}" y1="${center + gap}" x2="${center}" y2="${center + gap + length}" stroke="${color}" stroke-width="${thickness}" stroke-linecap="round" />`;
+        // Left line
+        innerSVG += `<line x1="${center - gap}" y1="${center}" x2="${center - gap - length}" y2="${center}" stroke="${color}" stroke-width="${thickness}" stroke-linecap="round" />`;
+        // Right line
+        innerSVG += `<line x1="${center + gap}" y1="${center}" x2="${center + gap + length}" y2="${center}" stroke="${color}" stroke-width="${thickness}" stroke-linecap="round" />`;
+        
+        if (dotSize > 0) {
+          innerSVG += `<circle cx="${center}" cy="${center}" r="${dotSize}" fill="${color}" />`;
+        }
+      } else if (style === 'circle') {
+        const radius = Math.min(length, 60);
+        innerSVG += `<circle cx="${center}" cy="${center}" r="${radius}" fill="none" stroke="${color}" stroke-width="${thickness}" />`;
+        innerSVG += `<line x1="${center}" y1="${center - radius}" x2="${center}" y2="${center - radius - 15}" stroke="${color}" stroke-width="${thickness}" />`;
+        innerSVG += `<line x1="${center}" y1="${center + radius}" x2="${center}" y2="${center + radius + 15}" stroke="${color}" stroke-width="${thickness}" />`;
+        innerSVG += `<line x1="${center - radius}" y1="${center}" x2="${center - radius - 15}" y2="${center}" stroke="${color}" stroke-width="${thickness}" />`;
+        innerSVG += `<line x1="${center + radius}" y1="${center}" x2="${center + radius + 15}" y2="${center}" stroke="${color}" stroke-width="${thickness}" />`;
+        
+        if (dotSize > 0) {
+          innerSVG += `<circle cx="${center}" cy="${center}" r="${dotSize}" fill="${color}" />`;
+        }
+      } else if (style === 'chevron') {
+        const sz = length * 0.5;
+        innerSVG += `<polyline points="${center - sz},${center + sz} ${center},${center - gap} ${center + sz},${center + sz}" fill="none" stroke="${color}" stroke-width="${thickness}" stroke-linecap="round" stroke-linejoin="round" />`;
+        innerSVG += `<line x1="${center}" y1="${center + gap}" x2="${center}" y2="${center + gap + length}" stroke="${color}" stroke-width="${thickness}" stroke-dasharray="4,4" />`;
+      } else if (style === 'dots') {
+        innerSVG += `<circle cx="${center}" cy="${center}" r="${dotSize}" fill="${color}" />`;
+        for (let i = 1; i <= 4; i++) {
+          const dist = gap + (i * 12);
+          const dSize = Math.max(1, dotSize - i * 0.5);
+          innerSVG += `<circle cx="${center}" cy="${center - dist}" r="${dSize}" fill="${color}" />`;
+          innerSVG += `<circle cx="${center}" cy="${center + dist}" r="${dSize}" fill="${color}" />`;
+          innerSVG += `<circle cx="${center - dist}" cy="${center}" r="${dSize}" fill="${color}" />`;
+          innerSVG += `<circle cx="${center + dist}" cy="${center}" r="${dSize}" fill="${color}" />`;
+        }
+      }
+
+      const fullSvgCode = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalSize} ${totalSize}" width="180px" height="180px" opacity="${opacity}">
+  ${innerSVG}
+</svg>`;
+
+      document.getElementById('svgPreviewContainer').innerHTML = fullSvgCode;
+      document.getElementById('svgCodeOutput').value = fullSvgCode;
+    }
+
+    function copySvgToClipboard() {
+      const codeBox = document.getElementById('svgCodeOutput');
+      codeBox.select();
+      navigator.clipboard.writeText(codeBox.value).then(() => {
+        const btn = document.getElementById('copySvgBtn');
+        const origText = btn.innerText;
+        btn.innerText = '✨ Copied to Clipboard!';
+        btn.style.background = '#dcfce7';
+        btn.style.color = '#166534';
+        setTimeout(() => {
+          btn.innerText = origText;
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 2000);
+      });
+    }
+
+    function downloadSvgFile() {
+      const code = document.getElementById('svgCodeOutput').value;
+      const blob = new Blob([code], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'crosshair-reticle.svg';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Initialize on load
+    window.onload = function() {
+      updateReticle();
+    };
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
