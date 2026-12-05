@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CSV Header Renamer Tool | Rename Column Names Online</title>
+  <meta name="description" content="Quickly rename, clean, and standardize CSV headers online. Upload or paste your CSV data, edit column titles, and download your updated spreadsheet instantly." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/csv-header-renamer-tool/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSV Header Renamer Tool",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced client-side utility to instantly parse, edit, clean, and re-export CSV column headers without uploading files to external servers.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* DOUBLE BOX INTERACTIVE GRID SYSTEM */
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-textarea-field { width: 100%; height: 200px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .mono-font-panel { font-family: 'Courier New', Courier, monospace; font-size: 0.95rem; color: #0f172a; background: #f1f5f9; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* CSV RENAMER SPECIFIC UI ENHANCEMENTS */
+    .csv-tools-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; align-items: center; justify-content: space-between; background: #f8fafc; padding: 16px; border-radius: 16px; border: 1px solid #e2e8f0; }
+    .csv-tool-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .csv-mini-btn { background: #ffffff; border: 1px solid #cbd5e1; color: #334155; font-weight: 600; font-size: 0.85rem; padding: 8px 14px; border-radius: 8px; cursor: pointer; transition: all 0.15s; }
+    .csv-mini-btn:hover { background: #e2e8f0; color: #0f172a; }
+    
+    .headers-mapping-container { margin-top: 25px; border-top: 2px solid #e2e8f0; padding-top: 25px; }
+    .headers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 15px; max-height: 350px; overflow-y: auto; padding-right: 4px; }
+    .header-mapping-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .header-mapping-card label { font-size: 0.75rem; color: #64748b; font-weight: 700; text-transform: uppercase; }
+    .header-mapping-card .original-name { font-size: 0.85rem; color: #0f172a; font-weight: 600; word-break: break-all; background: #e2e8f0; padding: 4px 8px; border-radius: 6px; }
+    .header-mapping-card input { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; outline: none; font-family: inherit; box-sizing: border-box; }
+    .header-mapping-card input:focus { border-color: #2563eb; background: #fff; }
+
+    .file-upload-box { border: 2px dashed #cbd5e1; padding: 20px; border-radius: 16px; text-align: center; background: #f8fafc; cursor: pointer; transition: all 0.2s; margin-bottom: 20px; }
+    .file-upload-box:hover { border-color: #2563eb; background: #f1f5f9; }
+    .file-upload-box input { display: none; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      .f-textarea-field { height: 150px; font-size: 1rem; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>📊</span> CSV Header Renamer Tool</div>
+    
+    <div class="f-card">
+      
+      <!-- File Upload Box -->
+      
+        <div style="font-size: 0.85rem; color: #64748b;">Supports standard comma-separated values (.csv) and tab-delimited text logs</div>
+      </div>
+
+      <div class="csv-tools-toolbar">
+        <div class="csv-tool-group">
+          <span style="font-size: 0.85rem; font-weight: 700; color: #475569; text-transform: uppercase;">Quick Transformations:</span>
+          <button class="csv-mini-btn" onclick="applyHeaderPreset('snake')">snake_case</button>
+          <button class="csv-mini-btn" onclick="applyHeaderPreset('camel')">camelCase</button>
+          <button class="csv-mini-btn" onclick="applyHeaderPreset('title')">Title Case</button>
+          <button class="csv-mini-btn" onclick="applyHeaderPreset('upper')">UPPERCASE</button>
+          <button class="csv-mini-btn" onclick="applyHeaderPreset('lower')">lowercase</button>
+        </div>
+        <div class="csv-tool-group">
+          <button class="csv-mini-btn" onclick="loadSampleCsv()" style="background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe;">⚡ Load Sample CSV</button>
+        </div>
+      </div>
+
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="inputCsvText">Input CSV Data Raw Source</label>
+          <textarea id="inputCsvText" class="f-textarea-field mono-font-panel" placeholder="Paste CSV raw strings here or upload a file above...
+id,first name,LAST_NAME,Email Address
+1,John,Doe,john@example.com
+2,Jane,Smith,jane@example.com" oninput="parseCsvInput()"></textarea>
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="outputCsvText">Updated CSV Data Output</label>
+          <textarea id="outputCsvText" class="f-textarea-field mono-font-panel" placeholder="Your modified CSV payload with updated column headers will appear here..." readonly></textarea>
+        </div>
+      </div>
+
+      <!-- Dynamic Header Mapping Grid -->
+      <div class="headers-mapping-container" id="mappingSection" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <label style="font-size: 0.9rem; color: #0f172a; font-weight: 700; text-transform: uppercase;">Interactive Column Header Mapping</label>
+          <span id="columnCountBadge" style="font-size: 0.8rem; background: #e2e8f0; color: #334155; padding: 2px 8px; border-radius: 6px; font-weight: 600;">0 Columns Detected</span>
+        </div>
+        <div class="headers-grid" id="headersGridContainer">
+          <!-- Dynamically injected mapping cards -->
+        </div>
+      </div>
+
+      <div class="f-action-strip" style="margin-top: 25px;">
+        <button class="f-btn f-btn-convert" onclick="generateUpdatedCsv()">Apply Changes & Regenerate CSV</button>
+        <button class="f-btn f-btn-copy" id="copyCsvBtn" onclick="copyCsvResult()">📋 Copy CSV Result</button>
+        <button class="f-btn f-btn-convert" style="background: #059669; border-color: #059669;" onclick="downloadCsvFile()">💾 Download .CSV File</button>
+        <button class="f-btn f-btn-clear" onclick="clearCsvWorkspace()">Clear</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ 100% Client-Side Privacy Guarantee:</span>
+        Your spreadsheet files and database exports never leave your device. All parsing, header manipulation, and re-exporting occur instantly within your local browser memory sandbox.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Engineering of Spreadsheet Normalization: Mastering CSV Header Renaming, Data Pipeline Hygiene, and ETL Schema Alignment</h2>
+      <p class="seo-p">Data integration workflows, automated CRM migrations, and machine learning model training routines frequently encounter fragmented datasets originating from disparate legacy systems. A recurring bottleneck in these Extract, Transform, Load (ETL) pipelines is inconsistent column nomenclature. One data export labels a unique customer identifier as `cust_id`, while another labels the identical data point as `Customer ID` or `ID_Number`. Ingesting these files directly into relational databases or analytical dashboards invariably triggers schema mismatch errors, broken reports, and silent data corruption.</p>
+      <p class="seo-p">This comprehensive technical manual explores the structural parsing mechanisms of Comma-Separated Values (CSV) text streams, reviews casing conventions for enterprise databases, analyzes comma and quote escaping edge cases under RFC 4180 standards, and outlines clean strategies for standardizing file headers securely inside client-side execution environments.</p>
+
+      <div class="seo-callout">
+        <strong>The Header Integrity Axiom:</strong> The first row of any standard CSV file defines the relational contract between raw data points and database schema columns. Standardizing these headers before ingestion eliminates runtime parsing exceptions and ensures flawless relational mapping.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Lexical CSV Tokenization and Header Remapping</h3>
+      <p class="seo-p">When raw CSV streams pass through a high-performance browser transformation utility, the script executes precise algorithmic steps to isolate headers without altering data cell contents:</p>
+
+      <h4 class="seo-h3">1. RFC 4180 Compliant Row Splitting</h4>
+      <p class="seo-p">Simple string splitting on newline characters often fails when text cells contain multi-line addresses wrapped in double quotes. Robust CSV parsers scan character by character, tracking quote enclosure states to accurately isolate the primary header row from nested data rows.</p>
+
+      <h4 class="seo-h3">2. Dynamic UI Mapping Generation</h4>
+      <p class="seo-p">Once the header array is extracted, the utility generates interactive input cards for every column. This dual-view interface allows developers and data analysts to inspect original legacy names alongside editable target fields in real time.</p>
+
+      <h4 class="seo-h3">3. Automated Case Transformation Pipelines</h4>
+      <p class="seo-p">For large spreadsheets containing dozens of messy columns, manual retyping is inefficient. Built-in string transformation routines allow users to instantly convert all header titles into standard programming conventions like `snake_case`, `camelCase`, or `UPPERCASE` with a single click.</p>
+
+      <h3>The Statutory Reference Matrix: Common CSV Header Conventions and Use Cases</h3>
+      <p class="seo-p">Selecting the correct header casing convention depends on the target destination system where the CSV file will be stored or analyzed:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Casing Convention</th>
+              <th>Example Header Format</th>
+              <th>Primary Target System / Environment</th>
+              <th>Key Engineering Advantage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Snake Case</td>
+              <td>`customer_account_id`</td>
+              <td>PostgreSQL, MySQL, Python Pandas</td>
+              <td>Eliminates spaces and punctuation, preventing SQL syntax collision errors.</td>
+            </tr>
+            <tr>
+              <td>Camel Case</td>
+              <td>`customerAccountId`</td>
+              <td>JSON REST APIs, JavaScript Frontend apps</td>
+              <td>Aligns cleanly with standard object-oriented programming property naming rules.</td>
+            </tr>
+            <tr>
+              <td>Title Case</td>
+              <td>`Customer Account ID`</td>
+              <td>Executive Excel Reports, Google Sheets</td>
+              <td>Provides maximum human readability for non-technical stakeholders and business users.</td>
+            </tr>
+            <tr>
+              <td>Uppercase</td>
+              <td>`CUSTOMER_ACCOUNT_ID`</td>
+              <td>Legacy Enterprise Mainframes, COBOL systems</td>
+              <td>Complies with strict historical database schema allocation standards.</td>
+            </tr>
+            <tr>
+              <td>Lowercase</td>
+              <td>`customer account id`</td>
+              <td>Elasticsearch indices, Log analysis tools</td>
+              <td>Ensures case-insensitive search matching and full-text indexing compatibility.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>Can this tool handle CSV files with commas inside quoted text cells?</h3>
+      <p class="seo-p">Yes! Our advanced CSV parsing engine correctly identifies commas enclosed within double quotes (e.g., `"Doe, John"`), ensuring that cell delimiters are never mistaken for column separators during header isolation and re-exporting.</p>
+
+      <h3>Will my row data and numerical records be modified when I rename headers?</h3>
+      <p class="seo-p">Never. The tool strictly isolates the first row (the header schema) for modification. All subsequent data rows remain entirely untouched, preserving the integrity of your underlying dataset.</p>
+
+      <h3>Is there a file size limit when uploading spreadsheets?</h3>
+      <p class="seo-p">Because all processing runs entirely inside your browser's local JavaScript execution engine, capacity is determined by your device's available RAM. Standard spreadsheets containing tens of thousands of rows process instantaneously without latency.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Spreadsheet Data Hygiene</h3>
+      <p class="seo-p">Maintaining clean, uniform CSV headers is essential for modern data infrastructure. By eliminating spaces, special characters, and inconsistent casing before database ingestion, data engineers prevent pipeline failures and reduce debugging overhead.</p>
+      <p class="seo-p">Our CSV Header Renamer Tool automates this entire sanitization workflow directly within your browser, offering a secure, lightning-fast solution for all your spreadsheet reformatting requirements.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+
+    // --- CSV HEADER RENAMER TOOL CORE LOGIC ---
+    let csvRowsData = [];
+    let originalHeaders = [];
+
+    function loadSampleCsv() {
+      const sample = `id,first name,LAST_NAME,Email Address,Phone-Number,Signup Date
+1,John,Doe,john.doe@example.com,555-0192,2026-01-15
+2,Jane,Smith,jane.smith@example.com,555-0183,2026-01-18
+3,Robert,Johnson,robert.j@example.com,555-0144,2026-01-22`;
+      document.getElementById('inputCsvText').value = sample;
+      parseCsvInput();
+    }
+
+    function parseCsvInput() {
+      const text = document.getElementById('inputCsvText').value.trim();
+      const mappingSection = document.getElementById('mappingSection');
+      const gridContainer = document.getElementById('headersGridContainer');
+      const badge = document.getElementById('columnCountBadge');
+
+      if (!text) {
+        mappingSection.style.display = 'none';
+        document.getElementById('outputCsvText').value = '';
+        csvRowsData = [];
+        originalHeaders = [];
+        return;
+      }
+
+      csvRowsData = parseCsvLines(text);
+      if (csvRowsData.length === 0) return;
+
+      originalHeaders = csvRowsData[0];
+      badge.textContent = `${originalHeaders.length} Columns Detected`;
+      mappingSection.style.display = 'block';
+
+      gridContainer.innerHTML = '';
+      originalHeaders.forEach((header, index) => {
+        const card = document.createElement('div');
+        card.className = 'header-mapping-card';
+        card.innerHTML = `
+          <label>Column #${index + 1}</label>
+          <div class="original-name" title="${escapeHtml(header)}">${escapeHtml(header)}</div>
+          <label style="margin-top: 4px;">New Header Name</label>
+          <input type="text" class="new-header-input" data-index="${index}" value="${escapeHtml(header)}" oninput="generateUpdatedCsv()">
+        `;
+        gridContainer.appendChild(card);
+      });
+
+      generateUpdatedCsv();
+    }
+
+    function parseCsvLines(text) {
+      const lines = [];
+      let row = [];
+      let inQuotes = false;
+      let field = '';
+      let i = 0;
+
+      while (i < text.length) {
+        let c = text[i];
+        let next = text[i + 1];
+
+        if (c === '"') {
+          if (inQuotes && next === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (c === ',' && !inQuotes) {
+          row.push(field);
+          field = '';
+        } else if ((c === '\r' || c === '\n') && !inQuotes) {
+          if (c === '\r' && next === '\n') {
+            i++;
+          }
+          row.push(field);
+          lines.push(row);
+          row = [];
+          field = '';
+        } else {
+          field += c;
+        }
+        i++;
+      }
+      row.push(field);
+      lines.push(row);
+      return lines.filter(r => r.length > 0 && !(r.length === 1 && r[0] === ''));
+    }
+
+    function generateUpdatedCsv() {
+      if (csvRowsData.length === 0) return;
+
+      const inputs = document.querySelectorAll('.new-header-input');
+      const newHeaders = Array.from(inputs).map(input => input.value);
+
+      const updatedRows = [newHeaders, ...csvRowsData.slice(1)];
+      const csvString = updatedRows.map(row => {
+        return row.map(cell => {
+          if (cell === undefined || cell === null) cell = '';
+          cell = String(cell);
+          if (cell.includes(',') || cell.includes('"') || cell.includes('\n') || cell.includes('\r')) {
+            return '"' + cell.replace(/"/g, '""') + '"';
+          }
+          return cell;
+        }).join(',');
+      }).join('\n');
+
+      document.getElementById('outputCsvText').value = csvString;
+    }
+
+    function applyHeaderPreset(mode) {
+      const inputs = document.querySelectorAll('.new-header-input');
+      inputs.forEach(input => {
+        let val = input.value.trim();
+        if (!val) return;
+
+        if (mode === 'snake') {
+          val = val.replace(/([a-z])([A-Z])/g, '$1_$2')
+                   .toLowerCase()
+                   .replace(/[^a-z0-9]+/g, '_')
+                   .replace(/^_+|_+$/g, '');
+        } else if (mode === 'camel') {
+          val = val.replace(/[^a-zA-Z0-9]+(.)/g, (m, chr) => chr.toUpperCase())
+                   .replace(/[^a-zA-Z0-9]/g, '');
+          val = val.charAt(0).toLowerCase() + val.slice(1);
+        } else if (mode === 'title') {
+          val = val.replace(/([a-z])([A-Z])/g, '$1 $2')
+                   .replace(/[^a-zA-Z0-9]+/g, ' ')
+                   .toLowerCase()
+                   .replace(/\b\w/g, c => c.toUpperCase())
+                   .trim();
+        } else if (mode === 'upper') {
+          val = val.toUpperCase();
+        } else if (mode === 'lower') {
+          val = val.toLowerCase();
+        }
+
+        input.value = val;
+      });
+      generateUpdatedCsv();
+    }
+
+    function handleCsvFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('inputCsvText').value = e.target.result;
+        parseCsvInput();
+      };
+      reader.readAsText(file);
+    }
+
+    function copyCsvResult() {
+      const output = document.getElementById('outputCsvText');
+      if (!output.value) return;
+      output.select();
+      navigator.clipboard.writeText(output.value).then(() => {
+        const btn = document.getElementById('copyCsvBtn');
+        const origText = btn.textContent;
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => { btn.textContent = origText; }, 2000);
+      });
+    }
+
+    function downloadCsvFile() {
+      const output = document.getElementById('outputCsvText');
+      if (!output.value) {
+        alert('No CSV output available to download.');
+        return;
+      }
+      const blob = new Blob([output.value], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', 'renamed_headers_export.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function clearCsvWorkspace() {
+      document.getElementById('inputCsvText').value = '';
+      document.getElementById('outputCsvText').value = '';
+      document.getElementById('csvFileInput').value = '';
+      document.getElementById('mappingSection').style.display = 'none';
+      document.getElementById('headersGridContainer').innerHTML = '';
+      csvRowsData = [];
+      originalHeaders = [];
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer
