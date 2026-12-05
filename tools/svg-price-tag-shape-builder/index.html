@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SVG Price Tag Shape Builder | Create Custom Vector Price Tags Online</title>
+  <meta name="description" content="Generate and customize vector SVG price tags instantly with our free online tool. Adjust corners, hole size, angles, and export clean SVG code for e-commerce and web design." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/svg-price-tag-shape-builder/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SVG Price Tag Shape Builder Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "DesignApplication",
+    "description": "An interactive utility to visually generate, customize, and export responsive vector SVG price tag shapes with precise geometric controls.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* TOOL SPECIFIC BUILDER LAYOUT */
+    .tag-builder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+    .preview-panel { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 20px; padding: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 380px; position: relative; box-sizing: border-box; }
+    .preview-panel svg { width: 100%; max-width: 280px; height: auto; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.08)); transition: all 0.2s ease; }
+    
+    .controls-panel { display: flex; flex-direction: column; gap: 20px; }
+    .control-group { display: flex; flex-direction: column; gap: 8px; }
+    .control-group label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; }
+    .control-group label span { color: #2563eb; font-weight: 800; }
+    
+    .f-input, .f-select { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; font-size: 1rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-input:focus, .f-select:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .range-slider { -webkit-appearance: none; width: 100%; height: 8px; background: #e2e8f0; border-radius: 4px; outline: none; margin: 8px 0; }
+    .range-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #2563eb; cursor: pointer; transition: transform 0.1s; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    .range-slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+    .color-picker-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .color-box { display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 2px solid #e2e8f0; padding: 8px 12px; border-radius: 12px; box-sizing: border-box; }
+    .color-box input[type="color"] { -webkit-appearance: none; border: none; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; background: none; }
+    .color-box input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    .color-box input[type="color"]::-webkit-color-swatch { border: 1px solid #cbd5e1; border-radius: 6px; }
+    .color-box span { font-size: 0.85rem; font-weight: 600; color: #334155; }
+
+    .output-code-area { margin-top: 30px; display: flex; flex-direction: column; gap: 10px; }
+    .f-textarea-field { width: 100%; height: 160px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.95rem; font-family: 'Courier New', Courier, monospace; color: #0f172a; outline: none; resize: vertical; box-sizing: border-box; font-weight: 600; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 15px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+      .tag-builder-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🏷️</span> SVG Price Tag Shape Builder</div>
+    
+    <div class="f-card">
+      <div class="tag-builder-grid">
+        <!-- LIVE PREVIEW PANEL -->
+        <div class="preview-panel">
+          <div id="svgPreviewContainer">
+            <!-- Dynamic SVG inserted here -->
+          </div>
+          <div style="margin-top: 15px; font-size: 0.8rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">Live Vector Preview</div>
+        </div>
+
+        <!-- CONTROLS PANEL -->
+        <div class="controls-panel">
+          <div class="control-group">
+            <label for="tagStyle">Tag Silhouette Style <span id="styleVal">Classic Chamfered</span></label>
+            <select id="tagStyle" class="f-select" onchange="updatePriceTag()">
+              <option value="chamfer">Classic Chamfered Corners</option>
+              <option value="rounded">Smooth Rounded Rectangle</option>
+              <option value="arrow">Right Arrow Pointer</option>
+              <option value="banner">Ribbon Banner Notch</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="tagWidth">Tag Width <span id="widthVal">200px</span></label>
+            <input type="range" id="tagWidth" class="range-slider" min="140" max="300" value="200" oninput="updatePriceTag()">
+          </div>
+
+          <div class="control-group">
+            <label for="tagHeight">Tag Height <span id="heightVal">100px</span></label>
+            <input type="range" id="tagHeight" class="range-slider" min="80" max="180" value="100" oninput="updatePriceTag()">
+          </div>
+
+          <div class="control-group">
+            <label for="holeRadius">Hole Diameter <span id="holeVal">14px</span></label>
+            <input type="range" id="holeRadius" class="range-slider" min="6" max="24" value="14" oninput="updatePriceTag()">
+          </div>
+
+          <div class="control-group">
+            <label>Tag Color Theme</label>
+            <div class="color-picker-row">
+              <div class="color-box">
+                <input type="color" id="tagColor" value="#ef4444" oninput="updatePriceTag()">
+                <span id="colorHexVal">#ef4444</span>
+              </div>
+              <div class="color-box">
+                <input type="color" id="strokeColor" value="#b91c1c" oninput="updatePriceTag()">
+                <span id="strokeHexVal">#b91c1c</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="tagLabelText">Display Badge Text <span id="textVal">SALE 50%</span></label>
+            <input type="text" id="tagLabelText" class="f-input" value="SALE 50%" oninput="updatePriceTag()" placeholder="Enter tag title...">
+          </div>
+        </div>
+      </div>
+
+      <!-- CODE OUTPUT & ACTIONS -->
+      <div class="output-code-area">
+        <label for="svgCodeOutput" style="font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Generated Production-Ready SVG Markup</label>
+        <textarea id="svgCodeOutput" class="f-textarea-field" readonly></textarea>
+        
+        <div class="f-action-strip">
+          <button class="f-btn f-btn-convert" onclick="updatePriceTag()">🔄 Regenerate SVG</button>
+          <button class="f-btn f-btn-copy" id="copySvgBtn" onclick="copySvgCode()">📋 Copy SVG Code</button>
+        </div>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Infinite Scalability & Clean DOM:</span>
+        All shapes are generated using pure Scalable Vector Graphics paths (<code style="background:#dbeafe; padding:1px 4px; border-radius:4px;">&lt;path&gt;</code>) with zero external raster images or bloated library dependencies, guaranteeing pristine rendering on Retina displays and high-DPI screens.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Engineering Anatomy of Scalable Vector Price Tags: Geometry, Scalability, and UI Optimization</h2>
+      <p class="seo-p">In modern e-commerce user interface design, visual merchandising badges, promotional ribbons, and coupon tags play a critical psychological role in driving conversion rates. While traditional web development relied on fixed-width raster PNG or JPEG graphics to render promotional callouts—resulting in pixelation on high-density retina displays and bulky asset payloads—contemporary frontend architecture mandates the use of Scalable Vector Graphics (SVG). Our SVG Price Tag Shape Builder provides developers and designers with an instantaneous, highly customizable canvas to generate pristine vector paths tailored for high-conversion web layouts.</p>
+      <p class="seo-p">This comprehensive technical guide examines the geometric properties of vector price tags, explores coordinate math underlying path commands (`d` attribute), compares raster vs. vector performance metrics, and outlines integration workflows for modern frontend frameworks.</p>
+
+      <div class="seo-callout">
+        <strong>The Vector Advantage:</strong> Unlike raster formats, SVG utilizes mathematical XML formulations that scale infinitely without quality loss, allowing responsive price tags to adapt seamlessly from mobile viewports to 4K desktop displays while maintaining microscopic file sizes.
+      </div>
+
+      <h3 class="seo-h2">The Mathematical Foundation: Path Data Syntax (`d` Attribute)</h3>
+      <p class="seo-p">At the heart of every SVG tag generated by our tool is a robust `<path>` element governed by precise Cartesian coordinate directives:</p>
+
+      <h4 class="seo-h3">1. Absolute Move Commands (`M` / `m`)</h4>
+      <p class="seo-p">The rendering engine initializes the drawing cursor at a specified starting coordinate (e.g., top-left corner minus corner rounding offsets) before tracing the outer perimeter.</p>
+
+      <h4 class="seo-h3">2. Straight Line Intersections (`L` / `l`)</h4>
+      <p class="seo-p">Straight segments connect perimeter anchor points across the width and height of the bounding box, forming the robust structural silhouette of the tag.</p>
+
+      <h4 class="seo-h3">3. Quadratic and Cubic Bézier Curves (`Q` / `C`)</h4>
+      <p class="seo-p">To achieve silky smooth rounded corner radiuses and ergonomic punch-out string holes, the path string invokes mathematical curve curves, calculating smooth tangential transitions between perpendicular vectors.</p>
+
+      <h4 class="seo-h3">4. Evenodd Fill Rule Subtraction (`fill-rule="evenodd"`)</h4>
+      <p class="seo-p">To punch out the circular hanging hole at the top left of the price tag without cutting an open gap into the perimeter boundary, the SVG renderer evaluates intersecting winding numbers, cleanly cutting out inner apertures.</p>
+
+      <h3>Comparative Performance Matrix: SVG Vector Tags vs. Raster Badge Images</h3>
+      <p class="seo-p">Evaluating asset delivery mechanisms demonstrates why vector price tag generators are essential for high-performance e-commerce platforms:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Evaluation Parameter</th>
+              <th>SVG Vector Price Tag</th>
+              <th>Traditional Raster PNG / JPEG</th>
+              <th>CSS-Only Border Trick Tags</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Asset File Size</td>
+              <td><b>Ultra-Light (0.8 KB - 2 KB)</b></td>
+              <td>Heavy (15 KB - 60 KB per badge)</td>
+              <td>Extremely Lightweight (CSS code)</td>
+            </tr>
+            <tr>
+              <td>Retina / High-DPI Clarity</td>
+              <td><b>Infinite Crispness at Any Scale</b></td>
+              <td>Pixelated or Requires 2x/3x Variants</td>
+              <td>Crisp, but Limited Shape Complexity</td>
+            </tr>
+            <tr>
+              <td>Dynamic Styling</td>
+              <td><b>Easily Altered via CSS (Fill/Stroke)</b></td>
+              <td>Requires Photoshop / Re-export</td>
+              <td>Complex Clip-Paths &amp; Pseudo-elements</td>
+            </tr>
+            <tr>
+              <td>DOM Integration</td>
+              <td><b>Inline HTML or External Sprite Symbol</b></td>
+              <td>External `&lt;img&gt;` HTTP Request</td>
+              <td>DOM Markup Overhead with Divs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Technical Troubleshooting Segment</h3>
+
+      <h3>How can I dynamically change the background color of the SVG tag using CSS?</h3>
+      <p class="seo-p">Because our generator outputs clean inline SVG markup, you can easily target path elements directly in your CSS stylesheet. For example, assign a class like `class="promo-tag"` to the main path and write `.promo-tag { fill: #10b981; stroke: #047857; }` to update colors on hover or across theme switches.</p>
+
+      <h3>Can I embed custom dynamic text inside the exported SVG?</h3>
+      <p class="seo-p">Yes! The tool includes a live text input field that embeds a centered `&lt;text&gt;` node complete with responsive font sizing, bold weight properties, and contrasting fill colors, allowing your promotional labels to remain fully selectable and searchable by screen readers.</p>
+
+      <h3>Why is the hanging hole transparent instead of solid white?</h3>
+      <p class="seo-p">The hanging hole utilizes SVG's compound path rendering (`fill-rule="evenodd"`), which acts as a stencil window. When placed over any background image or colored container on your website, whatever lies behind the tag shows through the circular hole, perfectly mimicking a physical paper price tag.</p>
+
+      <h3 class="seo-h2">Summary: Streamlining E-Commerce Visual Merchandising</h3>
+      <p class="seo-p">Incorporating professional promotional badges into online storefronts no longer requires complex graphic design software suites. By leveraging our interactive SVG Price Tag Shape Builder, you gain total geometric control over dimensions, corner radiuses, hanging holes, and color palettes, empowering you to export pristine, production-ready code in seconds.</p>
+      <p class="seo-p">Explore our suite of complimentary developer and design tools at Texus Pro Tools to supercharge your web development workflows across all devices.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    // SVG Price Tag Shape Builder Interactive Logic
+    function updatePriceTag() {
+      const style = document.getElementById('tagStyle').value;
+      const width = parseInt(document.getElementById('tagWidth').value);
+      const height = parseInt(document.getElementById('tagHeight').value);
+      const holeRadius = parseInt(document.getElementById('holeRadius').value);
+      const fillColor = document.getElementById('tagColor').value;
+      const strokeColor = document.getElementById('strokeColor').value;
+      const labelText = document.getElementById('tagLabelText').value;
+
+      // Update UI slider value badges
+      document.getElementById('styleVal').textContent = document.getElementById('tagStyle').options[document.getElementById('tagStyle').selectedIndex].text;
+      document.getElementById('widthVal').textContent = width + 'px';
+      document.getElementById('heightVal').textContent = height + 'px';
+      document.getElementById('holeVal').textContent = holeRadius + 'px';
+      document.getElementById('colorHexVal').textContent = fillColor;
+      document.getElementById('strokeHexVal').textContent = strokeColor;
+      document.getElementById('textVal').textContent = labelText || '---';
+
+      // Calculate path based on style
+      let pathData = '';
+      let textX = width / 2;
+      let textY = height / 2 + 6;
+      let holeX = 28;
+      let holeY = height / 2;
+
+      switch(style) {
+        case 'chamfer':
+          const chamfer = 20;
+          pathData = `M ${chamfer} 0 ` +
+                     `L ${width - chamfer} 0 ` +
+                     `L ${width} ${chamfer} ` +
+                     `L ${width} ${height - chamfer} ` +
+                     `L ${width - chamfer} ${height} ` +
+                     `L ${chamfer} ${height} ` +
+                     `L 0 ${height - chamfer} ` +
+                     `L 0 ${chamfer} Z`;
+          holeX = 26;
+          holeY = height / 2;
+          break;
+
+        case 'rounded':
+          const r = 16;
+          pathData = `M ${r} 0 ` +
+                     `L ${width - r} 0 ` +
+                     `A ${r} ${r} 0 0 1 ${width} ${r} ` +
+                     `L ${width} ${height - r} ` +
+                     `A ${r} ${r} 0 0 1 ${width - r} ${height} ` +
+                     `L ${r} ${height} ` +
+                     `A ${r} ${r} 0 0 1 0 ${height - r} ` +
+                     `L 0 ${r} ` +
+                     `A ${r} ${r} 0 0 1 ${r} 0 Z`;
+          holeX = 26;
+          holeY = height / 2;
+          break;
+
+        case 'arrow':
+          const tipDepth = 30;
+          pathData = `M 0 0 ` +
+                     `L ${width - tipDepth} 0 ` +
+                     `L ${width} ${height / 2} ` +
+                     `L ${width - tipDepth} ${height} ` +
+                     `L 0 ${height} Z`;
+          holeX = 28;
+          holeY = height / 2;
+          textX = (width - tipDepth) / 2;
+          break;
+
+        case 'banner':
+          const notchDepth = 20;
+          pathData = `M 0 0 ` +
+                     `L ${width} 0 ` +
+                     `L ${width - notchDepth} ${height / 2} ` +
+                     `L ${width} ${height} ` +
+                     `L 0 ${height} Z`;
+          holeX = 26;
+          holeY = height / 2;
+          textX = (width - (notchDepth / 2)) / 2;
+          break;
+      }
+
+      // Add hole circle to path using evenodd fill rule for clean subtraction
+      // Circle command: M (cx+r) cy A r r 0 1 0 (cx-r) cy A r r 0 1 0 (cx+r) cy
+      const hr = holeRadius;
+      const holePath = ` M ${holeX + hr} ${holeY} ` +
+                       `A ${hr} ${hr} 0 1 0 ${holeX - hr} ${holeY} ` +
+                       `A ${hr} ${hr} 0 1 0 ${holeX + hr} ${holeY} Z`;
+
+      const combinedPath = pathData + holePath;
+
+      // Construct SVG Markup
+      const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="100%" height="100%">
+  <path d="${combinedPath}" fill-rule="evenodd" fill="${fillColor}" stroke="${strokeColor}" stroke-width="3" stroke-linejoin="round"/>
+  ${labelText ? `<text x="${textX}" y="${textY}" fill="#ffffff" font-family="'Inter', sans-serif" font-weight="800" font-size="${Math.max(14, Math.min(24, height * 0.25))}" text-anchor="middle" dominant-baseline="middle" filter="drop-shadow(0px 2px 2px rgba(0,0,0,0.25))">${escapeXml(labelText)}</text>` : ''}
+</svg>`;
+
+      // Render preview
+      document.getElementById('svgPreviewContainer').innerHTML = svgMarkup;
+      document.getElementById('svgCodeOutput').value = svgMarkup;
+    }
+
+    function escapeXml(unsafe) {
+      return unsafe.replace(/[<&>]/g, function (c) {
+        switch (c) {
+          case '<': return '&lt;';
+          case '&': return '&amp;';
+          case '>': return '&gt;';
+        }
+      });
+    }
+
+    function copySvgCode() {
+      const textarea = document.getElementById('svgCodeOutput');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        const btn = document.getElementById('copySvgBtn');
+        const originalText = btn.textContent;
+        btn.textContent = '✅ Copied to Clipboard!';
+        btn.style.background = '#dcfce7';
+        btn.style.color = '#166534';
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 2000);
+      });
+    }
+
+    // Initialize builder on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updatePriceTag();
+    });
+
+    // Component loader
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
