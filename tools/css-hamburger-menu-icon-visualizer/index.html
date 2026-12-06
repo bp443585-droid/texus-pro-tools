@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CSS Hamburger Menu Icon Visualizer | Interactive CSS Toggle Generator</title>
+  <meta name="description" content="Design, animate, and export custom CSS hamburger menu toggle icons instantly. Customize line thickness, spacing, color, and transition effects with live preview and production-ready code." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/css-hamburger-menu-icon-visualizer/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSS Hamburger Menu Icon Visualizer Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced interactive CSS generator for designing and exporting animated hamburger menu toggle icons for responsive web development.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* TOOL SPECIFIC LAYOUT: CONTROLS & PREVIEW */
+    .hamburger-workspace { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start; }
+    
+    .controls-stack { display: flex; flex-direction: column; gap: 18px; }
+    .control-group { display: flex; flex-direction: column; gap: 6px; }
+    .control-group label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center; }
+    .control-group label span.val-badge { background: #eff6ff; color: #2563eb; padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
+    
+    .control-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    
+    input[type="range"] { width: 100%; accent-color: #2563eb; cursor: pointer; height: 6px; border-radius: 3px; background: #e2e8f0; outline: none; }
+    input[type="color"] { -webkit-appearance: none; border: 2px solid #e2e8f0; border-radius: 10px; width: 100%; height: 42px; background: #f8fafc; cursor: pointer; padding: 4px; }
+    input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type="color"]::-webkit-color-swatch { border: none; border-radius: 6px; }
+    
+    select.f-select { width: 100%; height: 44px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 0 14px; font-size: 0.95rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; cursor: pointer; }
+    select.f-select:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* PREVIEW & CODE OUTPUT PANEL */
+    .preview-output-panel { display: flex; flex-direction: column; gap: 24px; }
+    
+    .preview-box { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 20px; padding: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 240px; position: relative; box-sizing: border-box; overflow: hidden; }
+    .preview-box-label { position: absolute; top: 14px; left: 16px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #94a3b8; font-weight: 700; }
+    
+    /* HAMBURGER ICON CORE RENDERER */
+    .ham-icon {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.3s ease;
+    }
+    
+    .ham-line {
+      display: block;
+      border-radius: 4px;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, background-color 0.2s;
+      position: absolute;
+      left: 0;
+      right: 0;
+    }
+
+    /* CODE OUTPUT AREA */
+    .code-output-container { display: flex; flex-direction: column; gap: 8px; }
+    .f-textarea-field { width: 100%; height: 180px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.9rem; font-family: 'Courier New', Courier, monospace; font-weight: 600; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 900px) {
+      .hamburger-workspace { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .control-row { grid-template-columns: 1fr; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🍔</span> CSS Hamburger Menu Icon Visualizer</div>
+    
+    <div class="f-card">
+      <div class="hamburger-workspace">
+        
+        <!-- CONTROLS COLUMN -->
+        <div class="controls-stack">
+          
+          <div class="control-group">
+            <label for="animStyle">Animation Style</label>
+            <select id="animStyle" class="f-select" onchange="updateHamburger()">
+              <option value="spin">Spin Transform (Classic Cross)</option>
+              <option value="squeeze">Squeeze & Collapse</option>
+              <option value="arrow">Arrow Left Morph</option>
+              <option value="slide">Diagonal Slide Shift</option>
+              <option value="fade">Middle Fade Out</option>
+            </select>
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label for="hamWidth">Icon Width <span class="val-badge" id="valWidth">36px</span></label>
+              <input type="range" id="hamWidth" min="24" max="64" value="36" oninput="updateHamburger()">
+            </div>
+            <div class="control-group">
+              <label for="hamHeight">Icon Height <span class="val-badge" id="valHeight">28px</span></label>
+              <input type="range" id="hamHeight" min="20" max="50" value="28" oninput="updateHamburger()">
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label for="lineHeight">Line Thickness <span class="val-badge" id="valLineHeight">4px</span></label>
+              <input type="range" id="lineHeight" min="2" max="8" value="4" oninput="updateHamburger()">
+            </div>
+            <div class="control-group">
+              <label for="borderRadius">Border Radius <span class="val-badge" id="valRadius">4px</span></label>
+              <input type="range" id="borderRadius" min="0" max="20" value="4" oninput="updateHamburger()">
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label for="hamColor">Line Color</label>
+              <input type="color" id="hamColor" value="#0f172a" oninput="updateHamburger()">
+            </div>
+            <div class="control-group">
+              <label for="hamBgColor">Background Color</label>
+              <input type="color" id="hamBgColor" value="#ffffff" oninput="updateHamburger()">
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label for="transDuration">Transition Speed <span class="val-badge" id="valDuration">0.3s</span></label>
+              <input type="range" id="transDuration" min="0.1" max="0.8" step="0.05" value="0.3" oninput="updateHamburger()">
+            </div>
+            <div class="control-group">
+              <label for="shadowToggle">Drop Shadow Effect</label>
+              <select id="shadowToggle" class="f-select" onchange="updateHamburger()">
+                <option value="none">Disabled</option>
+                <option value="subtle">Subtle Elevation</option>
+                <option value="pronounced">Pronounced Glow</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- PREVIEW & CODE OUTPUT COLUMN -->
+        <div class="preview-output-panel">
+          
+          <div class="preview-box" id="previewContainer" onclick="toggleActiveState()">
+            <div class="preview-box-label">Live Interactive Preview (Click to Toggle)</div>
+            
+            <div class="ham-icon" id="liveHamburger" style="width: 36px; height: 28px;">
+              <span class="ham-line" id="line1" style="height: 4px; top: 0px; background-color: #0f172a; border-radius: 4px;"></span>
+              <span class="ham-line" id="line2" style="height: 4px; top: 12px; background-color: #0f172a; border-radius: 4px;"></span>
+              <span class="ham-line" id="line3" style="height: 4px; top: 24px; background-color: #0f172a; border-radius: 4px;"></span>
+            </div>
+
+            <div style="position: absolute; bottom: 12px; font-size: 0.75rem; color: #64748b; font-weight: 500;">
+              State: <strong id="stateLabel" style="color: #2563eb;">Normal (Click to Test)</strong>
+            </div>
+          </div>
+
+          <div class="code-output-container">
+            <label for="cssOutputCode" style="font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Generated Production CSS</label>
+            <textarea id="cssOutputCode" class="f-textarea-field" readonly></textarea>
+            
+            <div class="f-action-strip">
+              <button class="f-btn f-btn-convert" onclick="updateHamburger()">🔄 Refresh Code</button>
+              <button class="f-btn f-btn-copy" id="copyCodeBtn" onclick="copyCssToClipboard()">📋 Copy CSS Code</button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+      
+      <div style="margin-top: 25px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 12px 16px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Zero-Dependency Pure CSS Architecture:</span>
+        The code generated above requires zero JavaScript libraries or external SVGs. Simply add the markup and stylesheet classes to your responsive navigation bar for robust cross-browser performance.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Art and Engineering of Responsive Navigation: Designing Accessible, Animated CSS Hamburger Menus</h2>
+      <p class="seo-p">Navigational architecture forms the foundation of modern web usability. As screen estate shifts dynamically from ultra-wide desktop displays to compact mobile viewports, the standard navigation menu must adapt efficiently without overwhelming the user interface. Enter the hamburger menu icon—a deceptively simple three-bar toggle that has become the ubiquitous global standard for hidden navigation drawers.</p>
+      <p class="seo-p">However, implementing a performant, accessible, and fluidly animated hamburger menu can often involve cumbersome SVG assets or heavy JavaScript animation libraries. This comprehensive guide explores the structural anatomy of pure CSS toggle icons, dissects cross-browser transition states, examines ARIA accessibility requirements for touch targets, and reviews best practices for deploying lightweight navigation controls in enterprise front-end engineering.</p>
+
+      <div class="seo-callout">
+        <strong>The Pure CSS Advantage:</strong> By constructing hamburger icons entirely out of semantic HTML span elements and CSS transform matrices, developers eliminate external HTTP requests, reduce layout thrashing, and ensure crisp rendering across high-DPI Retina displays regardless of zoom level.
+      </div>
+
+      <h3 class="seo-h2">Anatomical Breakdown of CSS Hamburger Transformations</h3>
+      <p class="seo-p">Creating a butter-smooth morphing animation between an unclicked menu state and an active "close" (X) or "arrow" state requires precise coordination of CSS properties:</p>
+
+      <h4 class="seo-h3">1. Positioning and Coordinate Geometry</h4>
+      <p class="seo-p">The parent container acts as a relative positioning context with fixed width and height dimensions. Individual lines are absolutely positioned inside this container (`top: 0`, `top: 50%`, `bottom: 0`) with explicit height, border-radius, and background colors. This prevents layout reflows during animation sequences.</p>
+
+      <h4 class="seo-h3">2. Transform Origin and Rotation Mathematics</h4>
+      <p class="seo-p">When a user triggers the toggle state (typically by toggling an `.is-active` CSS class), the top and bottom lines rotate around their center or endpoints by 45 degrees, while the middle line scales down to zero opacity. Using hardware-accelerated transforms (`transform: translateY(...) rotate(...)`) ensures buttery smooth 60fps performance on mobile devices.</p>
+
+      <h4 class="seo-h3">3. Cubic-Bezier Timing Functions</h4>
+      <p class="seo-p">Default linear transitions feel robotic. Modern UI design relies on custom cubic-bezier curves (e.g., `cubic-bezier(0.4, 0, 0.2, 1)`) to give the toggle icon a natural, spring-like momentum as it morphs between states.</p>
+
+      <h3>Comparative Analysis: CSS-Based Toggles vs. SVG and Icon Fonts</h3>
+      <p class="seo-p">Selecting the right technology stack for navigation controls impacts loading times, maintenance workflows, and styling flexibility. The matrix below contrasts popular hamburger implementation methods:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Implementation Metric</th>
+              <th>Pure CSS Generator Tool</th>
+              <th>External SVG File Asset</th>
+              <th>Icon Font (FontAwesome / Material)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>HTTP Request Overhead</td>
+              <td><b>Zero (Embedded Styles)</b></td>
+              <td>Requires separate GET request or inline bloat</td>
+              <td>Loads entire icon font library stylesheet</td>
+            </tr>
+            <tr>
+              <td>Color &amp; Size Customization</td>
+              <td><b>Instant via CSS Variables / Rules</b></td>
+              <td>Requires SVG fill edits or CSS masking</td>
+              <td>Controlled via `font-size` and `color`</td>
+            </tr>
+            <tr>
+              <td>Smooth Morphing Animations</td>
+              <td><b>Native CSS Transforms &amp; Transitions</b></td>
+              <td>Requires complex SMIL or JS path interpolation</td>
+              <td>Difficult to morph between distinct symbols</td>
+            </tr>
+            <tr>
+              <td>Accessibility &amp; SEO</td>
+              <td><b>Fully semantic with ARIA attributes</b></td>
+              <td>Needs explicit `&lt;title&gt;` and `aria-label`</td>
+              <td>Prone to FOUT (Flash of Unstyled Text)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Technical Troubleshooting</h3>
+
+      <h3>How do I make the hamburger icon touch-accessible on mobile devices?</h3>
+      <p class="seo-p">Apple Human Interface Guidelines and Google Material Design recommend a minimum touch target size of 48x48 pixels. Even if your visual hamburger icon lines occupy a smaller area (e.g., 36x28px), wrap the icon inside a button or clickable container with generous padding to prevent mis-taps on mobile touchscreens.</p>
+
+      <h3>How do I integrate the generated CSS with JavaScript event listeners?</h3>
+      <p class="seo-p">To wire up your navigation drawer, simply select your hamburger element in JavaScript and toggle an active class on click:</p>
+      <pre style="background: #f1f5f9; padding: 14px; border-radius: 10px; font-size: 0.85rem; overflow-x: auto; margin: 15px 0; color: #0f172a;"><code>const hamburger = document.querySelector('.ham-icon');
+const navDrawer = document.querySelector('.nav-drawer');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('is-active');
+  navDrawer.classList.toggle('open');
+});</code></pre>
+
+      <h3>Why does my hamburger icon appear blurry on retina screens?</h3>
+      <p class="seo-p">Blurriness typically happens when pixel dimensions use fractional values or when icons rely on raster image formats. Because this tool generates pure CSS markup using hardware-accelerated vectors, lines remain razor-sharp across 4K displays, mobile viewports, and browser zoom levels.</p>
+
+      <h3 class="seo-h2">Summary: Best Practices for Production-Ready Navigation UI</h3>
+      <p class="seo-p">Designing clean, responsive navigation is essential for lowering bounce rates and delivering exceptional user experiences. By leveraging our CSS Hamburger Menu Icon Visualizer, front-end developers can rapidly prototype, customize, and export production-ready CSS code in seconds.</p>
+      <p class="seo-p">Always remember to test your interactive toggle across multiple mobile browsers, verify screen reader accessibility with appropriate `aria-expanded` attributes, and keep transition durations snappy (between 0.25s and 0.35s) for optimal perceived performance.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    let isActive = false;
+
+    function updateHamburger() {
+      const animStyle = document.getElementById('animStyle').value;
+      const width = parseInt(document.getElementById('hamWidth').value);
+      const height = parseInt(document.getElementById('hamHeight').value);
+      const lineHeight = parseInt(document.getElementById('lineHeight').value);
+      const radius = parseInt(document.getElementById('borderRadius').value);
+      const color = document.getElementById('hamColor').value;
+      const bgColor = document.getElementById('hamBgColor').value;
+      const duration = parseFloat(document.getElementById('transDuration').value);
+      const shadow = document.getElementById('shadowToggle').value;
+
+      // Update badge displays
+      document.getElementById('valWidth').textContent = width + 'px';
+      document.getElementById('valHeight').textContent = height + 'px';
+      document.getElementById('valLineHeight').textContent = lineHeight + 'px';
+      document.getElementById('valRadius').textContent = radius + 'px';
+      document.getElementById('valDuration').textContent = duration + 's';
+
+      // Update preview container background
+      const previewBox = document.getElementById('previewContainer');
+      previewBox.style.backgroundColor = bgColor;
+
+      // Calculate vertical spacing for 3 lines
+      const spacing = (height - (lineHeight * 3)) / 2;
+      const topPos1 = 0;
+      const topPos2 = lineHeight + spacing;
+      const topPos3 = (lineHeight * 2) + (spacing * 2);
+
+      // Apply styles to live preview element
+      const icon = document.getElementById('liveHamburger');
+      icon.style.width = width + 'px';
+      icon.style.height = height + 'px';
+
+      const l1 = document.getElementById('line1');
+      const l2 = document.getElementById('line2');
+      const l3 = document.getElementById('line3');
+
+      [l1, l2, l3].forEach(l => {
+        l.style.height = lineHeight + 'px';
+        l.style.backgroundColor = color;
+        l.style.borderRadius = radius + 'px';
+        l.style.transition = `all ${duration}s cubic-bezier(0.4, 0, 0.2, 1)`;
+      });
+
+      l1.style.top = topPos1 + 'px';
+      l2.style.top = topPos2 + 'px';
+      l3.style.top = topPos3 + 'px';
+
+      // Box shadow styles
+      let shadowCss = 'none';
+      if (shadow === 'subtle') shadowCss = '0 4px 6px -1px rgba(0,0,0,0.05)';
+      if (shadow === 'pronounced') shadowCss = '0 10px 15px -3px rgba(37,99,235,0.2)';
+      icon.style.boxShadow = shadowCss;
+
+      // Apply transforms based on active state & animation style
+      applyTransforms(animStyle, isActive);
+
+      // Generate CSS Code
+      generateCssCode(animStyle, width, height, lineHeight, radius, color, bgColor, duration, shadowCss);
+    }
+
+    function toggleActiveState() {
+      isActive = !isActive;
+      const animStyle = document.getElementById('animStyle').value;
+      const stateLabel = document.getElementById('stateLabel');
+      
+      if (isActive) {
+        stateLabel.textContent = 'Active / Open (Click to Reset)';
+        stateLabel.style.color = '#dc2626';
+      } else {
+        stateLabel.textContent = 'Normal (Click to Test)';
+        stateLabel.style.color = '#2563eb';
+      }
+
+      applyTransforms(animStyle, isActive);
+    }
+
+    function applyTransforms(style, active) {
+      const l1 = document.getElementById('line1');
+      const l2 = document.getElementById('line2');
+      const l3 = document.getElementById('line3');
+      const height = parseInt(document.getElementById('hamHeight').value);
+      const lineHeight = parseInt(document.getElementById('lineHeight').value);
+      const spacing = (height - (lineHeight * 3)) / 2;
+      const centerOffset = topPos2 = lineHeight + spacing;
+
+      // Reset transforms
+      [l1, l2, l3].forEach(l => {
+        l.style.transform = 'none';
+        l.style.opacity = '1';
+      });
+
+      if (!active) return;
+
+      if (style === 'spin') {
+        l1.style.transform = `translateY(${centerOffset}px) rotate(45deg)`;
+        l2.style.opacity = '0';
+        l3.style.transform = `translateY(-${centerOffset}px) rotate(-45deg)`;
+      } else if (style === 'squeeze') {
+        l1.style.transform = `translateY(${centerOffset}px) rotate(45deg) scaleX(0.9)`;
+        l2.style.opacity = '0';
+        l2.style.transform = 'scaleX(0)';
+        l3.style.transform = `translateY(-${centerOffset}px) rotate(-45deg) scaleX(0.9)`;
+      } else if (style === 'arrow') {
+        l1.style.transform = `translateY(${centerOffset/2}px) rotate(-45deg) scaleX(0.5)`;
+        l3.style.transform = `translateY(-${centerOffset/2}px) rotate(45deg) scaleX(0.5)`;
+      } else if (style === 'slide') {
+        l1.style.transform = `translateY(${centerOffset}px) rotate(135deg)`;
+        l2.style.opacity = '0';
+        l3.style.transform = `translateY(-${centerOffset}px) rotate(45deg)`;
+      } else if (style === 'fade') {
+        l2.style.opacity = '0';
+        l1.style.transform = `translateY(${centerOffset}px)`;
+        l3.style.transform = `translateY(-${centerOffset}px)`;
+      }
+    }
+
+    function generateCssCode(style, w, h, lh, rad, col, bg, dur, shadow) {
+      const spacing = (h - (lh * 3)) / 2;
+      const t1 = 0;
+      const t2 = lh + spacing;
+      const t3 = (lh * 2) + (spacing * 2);
+      const centerOffset = t2;
+
+      let activeTransforms = '';
+      if (style === 'spin') {
+        activeTransforms = `  .ham-icon.is-active #line1 { transform: translateY(${centerOffset}px) rotate(45deg); }
+  .ham-icon.is-active #line2 { opacity: 0; }
+  .ham-icon.is-active #line3 { transform: translateY(-${centerOffset}px) rotate(-45deg); }`;
+      } else if (style === 'squeeze') {
+        activeTransforms =
