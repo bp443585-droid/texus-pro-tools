@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HSV to RGB Color Converter | Online Color Space Utility</title>
+  <meta name="description" content="Convert HSV (Hue, Saturation, Value) color values to RGB, Hex, and HSL formats instantly with our free online color space conversion utility." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/hsv-to-rgb-color-converter/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "HSV to RGB Color Converter Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced color space transformation tool to seamlessly translate HSV color coordinates into RGB channels, Hexadecimal codes, and HSL variables.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* COLOR CONVERTER SPECIFIC STYLES */
+    .color-tool-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: start; }
+    .inputs-stack { display: flex; flex-direction: column; gap: 16px; }
+    .input-group { display: flex; flex-direction: column; gap: 6px; }
+    .input-group label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; }
+    .input-group label span { color: #2563eb; font-weight: 800; }
+    
+    .range-input { width: 100%; -webkit-appearance: none; appearance: none; height: 8px; border-radius: 4px; background: #e2e8f0; outline: none; transition: background 0.2s; }
+    .range-input::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #2563eb; cursor: pointer; border: 3px solid #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    .range-input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #2563eb; cursor: pointer; border: 3px solid #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+
+    .number-input-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 5px; }
+    .num-field { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 10px; font-size: 1rem; font-family: inherit; color: #1e293b; outline: none; text-align: center; font-weight: 700; box-sizing: border-box; }
+    .num-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    .preview-panel { display: flex; flex-direction: column; gap: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 20px; padding: 24px; box-sizing: border-box; }
+    .color-swatch { width: 100%; height: 140px; border-radius: 16px; border: 2px solid #e2e8f0; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); transition: background-color 0.2s ease; }
+    
+    .output-stats { display: flex; flex-direction: column; gap: 12px; }
+    .stat-row { display: flex; justify-content: space-between; align-items: center; background: #ffffff; border: 1px solid #e2e8f0; padding: 12px 16px; border-radius: 12px; font-family: 'Courier New', Courier, monospace; font-weight: 700; font-size: 0.95rem; color: #0f172a; }
+    .stat-row span:first-child { font-family: 'Inter', sans-serif; font-size: 0.8rem; text-transform: uppercase; color: #64748b; font-weight: 600; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 25px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+      .color-tool-grid { grid-template-columns: 1fr; gap: 20px; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🎨</span> HSV to RGB Color Converter</div>
+    
+    <div class="f-card">
+      <div class="color-tool-grid">
+        <div class="inputs-stack">
+          <div class="input-group">
+            <label for="hueRange">Hue (H): <span id="hueVal">0</span>°</label>
+            <input type="range" id="hueRange" class="range-input" min="0" max="360" value="0" oninput="updateColorFromControls()">
+            <div class="number-input-row">
+              <input type="number" id="hueNum" class="num-field" min="0" max="360" value="0" oninput="updateColorFromNum()">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="satRange">Saturation (S): <span id="satVal">100</span>%</label>
+            <input type="range" id="satRange" class="range-input" min="0" max="100" value="100" oninput="updateColorFromControls()">
+            <div class="number-input-row">
+              <input type="number" id="satNum" class="num-field" min="0" max="100" value="100" oninput="updateColorFromNum()">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="valRange">Value / Brightness (V): <span id="valVal">100</span>%</label>
+            <input type="range" id="valRange" class="range-input" min="0" max="100" value="100" oninput="updateColorFromControls()">
+            <div class="number-input-row">
+              <input type="number" id="valNum" class="num-field" min="0" max="100" value="100" oninput="updateColorFromNum()">
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-panel">
+          <div id="colorSwatch" class="color-swatch" style="background-color: rgb(255, 0, 0);"></div>
+          
+          <div class="output-stats">
+            <div class="stat-row">
+              <span>RGB Value</span>
+              <span id="rgbOutput">rgb(255, 0, 0)</span>
+            </div>
+            <div class="stat-row">
+              <span>Hex Code</span>
+              <span id="hexOutput">#ff0000</span>
+            </div>
+            <div class="stat-row">
+              <span>HSL Value</span>
+              <span id="hslOutput">hsl(0, 100%, 50%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="randomizeColor()">🎲 Randomize Color</button>
+        <button class="f-btn f-btn-copy" id="copyResultBtn" onclick="copyColorCode()">📋 Copy RGB Result</button>
+        <button class="f-btn f-btn-clear" onclick="resetColorWorkspace()">Reset</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Live Mathematical Translation Engine:</span>
+        Adjusting any slider or entering explicit numerical coordinates instantly computes standard 8-bit RGB channels, hexadecimal strings, and equivalent HSL values in real-time.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Mathematics of Color Space Transformation: Decoding HSV to RGB, Hexadecimal Formats, and Digital Display Standards</h2>
+      <p class="seo-p">Navigating digital design pipelines, front-end web development, and graphic rendering engines requires a precise technical grasp of color models and their mathematical transformations. While modern monitors rely on additive Red, Green, and Blue (RGB) light channels to illuminate pixels, human perception naturally categorizes colors by Hue, Saturation, and Value (HSV). Bridging this cognitive gap requires robust algorithmic conversion routines that translate cylindrical coordinate models into Cartesian display values seamlessly.</p>
+      <p class="seo-p">This extensive technical guide explores the mathematical foundations of the HSV color space, compares it with RGB and HSL architectures, analyzes chroma computation formulas, and provides best practices for integrating color values into production software environments.</p>
+
+      <div class="seo-callout">
+        <strong>The Cylindrical Geometry Principle:</strong> HSV models color space as a geometrical cone or cylinder where the central vertical axis represents value (brightness), radial distance from the center denotes saturation, and the angular rotation around the central axis specifies the hue angle from 0 to 360 degrees.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Algorithmic Conversion from HSV to RGB</h3>
+      <p class="seo-p">Converting cylindrical HSV coordinates (H in degrees, S and V as percentages) into standard 8-bit RGB integer channels (0 to 255) involves trigonometric sector mapping and scaling operations:</p>
+
+      <h4 class="seo-h3">1. Normalization and Chroma Calculation</h4>
+      <p class="seo-p">First, saturation and value are normalized into decimal fractions between 0 and 1. The chroma ($C$), which represents the color's colorfulness relative to its brightness, is calculated as:</p>
+      <p class="seo-p" style="font-family: monospace; background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;">C = V × S</p>
+
+      <h4 class="seo-h3">2. Sector Mapping (Hue Sextants)</h4>
+      <p class="seo-p">The hue angle is divided into six 60-degree sectors ($H' = H / 60$). An intermediate value ($X$) is computed based on the fractional distance within the current sector:</p>
+      <p class="seo-p" style="font-family: monospace; background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;">X = C × (1 - |(H' mod 2) - 1|)</p>
+
+      <h4 class="seo-h3">3. RGB Primaries Assignment</h4>
+      <p class="seo-p">Depending on which sextant $H'$ falls into, preliminary RGB components $(R_1, G_1, B_1)$ are assigned permutations of $(0, C, X)$. Finally, a matching adjustment value $(m = V - C)$ is added to all three channels before scaling up to the 0–255 integer range:</p>
+      <p class="seo-p" style="font-family: monospace; background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;">R = (R₁ + m) × 255, &nbsp; G = (G₁ + m) × 255, &nbsp; B = (B₁ + m) × 255</p>
+
+      <h3>The Statutory Reference Matrix: Comparative Color Space Reference Table</h3>
+      <p class="seo-p">Understanding how primary color coordinates translate across HSV, RGB, Hexadecimal, and HSL spaces ensures accuracy when auditing design systems and transferring theme assets:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Color Descriptor</th>
+              <th>HSV Coordinates (H°, S%, V%)</th>
+              <th>RGB Channels (0-255)</th>
+              <th>Hexadecimal Code</th>
+              <th>HSL Equivalent (H°, S%, L%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pure Red</td>
+              <td>0°, 100%, 100%</td>
+              <td>rgb(255, 0, 0)</td>
+              <td>`#ff0000`</td>
+              <td>hsl(0, 100%, 50%)</td>
+            </tr>
+            <tr>
+              <td>Pure Green</td>
+              <td>120°, 100%, 100%</td>
+              <td>rgb(0, 255, 0)</td>
+              <td>`#00ff00`</td>
+              <td>hsl(120, 100%, 50%)</td>
+            </tr>
+            <tr>
+              <td>Pure Blue</td>
+              <td>240°, 100%, 100%</td>
+              <td>rgb(0, 0, 255)</td>
+              <td>`#0000ff`</td>
+              <td>hsl(240, 100%, 50%)</td>
+            </tr>
+            <tr>
+              <td>Cyan</td>
+              <td>180°, 100%, 100%</td>
+              <td>rgb(0, 255, 255)</td>
+              <td>`#00ffff`</td>
+              <td>hsl(180, 100%, 50%)</td>
+            </tr>
+            <tr>
+              <td>Magenta</td>
+              <td>300°, 100%, 100%</td>
+              <td>rgb(255, 0, 255)</td>
+              <td>`#ff00ff`</td>
+              <td>hsl(300, 100%, 50%)</td>
+            </tr>
+            <tr>
+              <td>Yellow</td>
+              <td>60°, 100%, 100%</td>
+              <td>rgb(255, 255, 0)</td>
+              <td>`#ffff00`</td>
+              <td>hsl(60, 100%, 50%)</td>
+            </tr>
+            <tr>
+              <td>Pure White</td>
+              <td>0°, 0%, 100%</td>
+              <td>rgb(255, 255, 255)</td>
+              <td>`#ffffff`</td>
+              <td>hsl(0, 0%, 100%)</td>
+            </tr>
+            <tr>
+              <td>Absolute Black</td>
+              <td>0°, 0%, 0%</td>
+              <td>rgb(0, 0, 0)</td>
+              <td>`#000000`</td>
+              <td>hsl(0, 0%, 0%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>What is the primary difference between HSV and HSL color models?</h3>
+      <p class="seo-p">While both models use cylindrical coordinates based on Hue, HSL stands for Hue, Saturation, and Lightness, whereas HSV stands for Hue, Saturation, and Value (or Brightness). In HSL, a lightness value of 50% yields pure color, and 100% yields pure white. In HSV, a value of 100% yields pure color, while value represents brightness relative to maximum intensity without forcing white at the upper bound.</p>
+
+      <h3>Why do web developers prefer converting HSV values to RGB or Hex?</h3>
+      <p class="seo-p">Web browsers and CSS rendering engines natively interpret RGB, RGBA, Hexadecimal strings, and HSL formats. While graphic design software like Photoshop and Illustrator heavily rely on HSV color pickers for intuitive color selection, developers must translate those coordinates into standard web-compatible formats to apply styling across HTML stylesheets.</p>
+
+      <h3>Is color conversion data processed securely within my browser?</h3>
+      <p class="seo-p">Yes! All color calculations and conversions execute entirely within your client-side browser runtime. No color codes, session parameters, or project variables are transmitted to external servers, ensuring absolute privacy for your development workflows.</p>
+
+      <h3 class="seo-h2">Summary: Best Practices for Digital Color Management</h3>
+      <p class="seo-p">Mastering color space transformations empowers developers and designers to build cohesive palettes, ensure accessibility contrast compliance, and maintain consistent visual branding across diverse device screens.</p>
+      <p class="seo-p">Our Advanced HSV to RGB Color Converter automates mathematical sector mapping instantly, providing accurate RGB channels, Hex strings, and HSL equivalents with zero latency across any desktop or mobile viewport.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    // --- COLOR CONVERTER LOGIC ---
+    function hsvToRgb(h, s, v) {
+      s /= 100;
+      v /= 100;
+      let c = v * s;
+      let hp = h / 60;
+      let x = c * (1 - Math.abs((hp % 2) - 1));
+      let r = 0, g = 0, b = 0;
+
+      if (0 <= hp && hp < 1) { r = c; g = x; b = 0; }
+      else if (1 <= hp && hp < 2) { r = x; g = c; b = 0; }
+      else if (2 <= hp && hp < 3) { r = 0; g = c; b = x; }
+      else if (3 <= hp && hp < 4) { r = 0; g = x; b = c; }
+      else if (4 <= hp && hp < 5) { r = x; g = 0; b = c; }
+      else if (5 <= hp && hp <= 6) { r = c; g = 0; b = x; }
+
+      let m = v - c;
+      return [
+        Math.round((r + m) * 255),
+        Math.round((g + m) * 255),
+        Math.round((b + m) * 255)
+      ];
+    }
+
+    function rgbToHex(r, g, b) {
+      return "#" + [r, g, b].map(x => {
+        const hex = x.toString(16);
+        return hex.length === 1 ? "0" + hex : hex;
+      }).join('');
+    }
+
+    function hsvToHsl(h, s, v) {
+      s /= 100;
+      v /= 100;
+      let l = (2 - s) * v / 2;
+      let sl = 0;
+      if (l !== 0 && l !== 1) {
+        sl = (s * v) / (l < 0.5 ? (2 * l) : (2 - 2 * l));
+      }
+      sl = Math.round(sl * 100);
+      l = Math.round(l * 100);
+      return [h, sl, l];
+    }
+
+    function updateColor(h, s, v) {
+      // Clamp values
+      h = Math.max(0, Math.min(360, h));
+      s = Math.max(0, Math.min(100, s));
+      v = Math.max(0, Math.min(100, v));
+
+      // Sync ranges and numbers
+      document.getElementById('hueRange').value = h;
+      document.getElementById('hueNum').value = h;
+      document.getElementById('hueVal').textContent = h;
+
+      document.getElementById('satRange').value = s;
+      document.getElementById('satNum').value = s;
+      document.getElementById('satVal').textContent = s;
+
+      document.getElementById('valRange').value = v;
+      document.getElementById('valNum').value = v;
+      document.getElementById('valVal').textContent = v;
+
+      // Compute RGB, Hex, HSL
+      const [r, g, b] = hsvToRgb(h, s, v);
+      const hex = rgbToHex(r, g, b);
+      const [hslH, hslS, hslL] = hsvToHsl(h, s, v);
+
+      const rgbStr = `rgb(${r}, ${g}, ${b})`;
+      const hexStr = hex;
+      const hslStr = `hsl(${hslH}, ${hslS}%, ${hslL}%)`;
+
+      // Update UI outputs
+      document.getElementById('colorSwatch').style.backgroundColor = rgbStr;
+      document.getElementById('rgbOutput').textContent = rgbStr;
+      document.getElementById('hexOutput').textContent = hexStr;
+      document.getElementById('hslOutput').textContent = hslStr;
+    }
+
+    function updateColorFromControls() {
+      const h = parseInt(document.getElementById('hueRange').value);
+      const s = parseInt(document.getElementById('satRange').value);
+      const v = parseInt(document.getElementById('valRange').value);
+      updateColor(h, s, v);
+    }
+
+    function updateColorFromNum() {
+      const h = parseInt(document.getElementById('hueNum').value) || 0;
+      const s = parseInt(document.getElementById('satNum').value) || 0;
+      const v = parseInt(document.getElementById('valNum').value) || 0;
+      updateColor(h, s, v);
+    }
+
+    function randomizeColor() {
+      const h = Math.floor(Math.random() * 361);
+      const s = Math.floor(Math.random() * 51) + 50; // 50-100% for vivid colors
+      const v = Math.floor(Math.random() * 51) + 50; // 50-100% for brightness
+      updateColor(h, s, v);
+    }
+
+    function resetColorWorkspace() {
+      updateColor(0, 100, 100);
+    }
+
+    function copyColorCode() {
+      const rgbText = document.getElementById('rgbOutput').textContent;
+      navigator.clipboard.writeText(rgbText).then(() => {
+        const btn = document.getElementById('copyResultBtn');
+        const originalText = btn.textContent;
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 1500);
+      }).catch(err => {
+        console.error('Failed to copy text: ', err);
+      });
+    }
+
+    // --- COMPONENT LOADER ---
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
