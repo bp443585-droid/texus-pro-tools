@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hex Color Lighten and Darken Tool | Tint and Shade Generator</title>
+  <meta name="description" content="Generate tints and shades of any Hex color instantly with our free online Hex Color Lighten and Darken Tool. Adjust color brightness precisely for UI design." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/hex-color-lighten-and-darken-tool/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Hex Color Lighten and Darken Tool",
+    "operatingSystem": "Web",
+    "applicationCategory": "DeveloperApplication",
+    "description": "An advanced color utility to calculate exact tints (lighter) and shades (darker) of hexadecimal color codes for web design and UI development.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* TOOL SPECIFIC UI */
+    .color-picker-row { display: flex; gap: 16px; align-items: center; margin-bottom: 24px; }
+    .color-input-box { display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 8px 16px; flex: 1; }
+    .color-input-box input[type="color"] { -webkit-appearance: none; border: none; width: 40px; height: 40px; border-radius: 8px; cursor: pointer; background: none; }
+    .color-input-box input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    .color-input-box input[type="color"]::-webkit-color-swatch { border: 1px solid #cbd5e1; border-radius: 8px; }
+    .color-text-input { font-size: 1.1rem; font-family: 'Courier New', Courier, monospace; font-weight: 700; color: #0f172a; border: none; background: transparent; outline: none; width: 100%; text-transform: uppercase; }
+
+    .slider-group { margin-bottom: 24px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; }
+    .slider-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 700; color: #1e293b; font-size: 0.95rem; }
+    .slider-range { width: 100%; accent-color: #2563eb; cursor: pointer; height: 6px; border-radius: 3px; background: #e2e8f0; outline: none; }
+
+    .palette-section { margin-top: 30px; }
+    .palette-title { font-size: 0.9rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+    .palette-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 12px; }
+    .palette-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; text-align: center; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+    .palette-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .palette-swatch { width: 100%; height: 55px; border-radius: 8px; margin-bottom: 8px; border: 1px solid rgba(0,0,0,0.08); }
+    .palette-hex { font-family: 'Courier New', Courier, monospace; font-size: 0.8rem; font-weight: 700; color: #0f172a; }
+    .palette-label { font-size: 0.7rem; color: #64748b; margin-top: 2px; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 25px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .color-picker-row { flex-direction: column; align-items: stretch; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🎨</span> Hex Color Lighten and Darken Tool</div>
+    
+    <div class="f-card">
+      <div class="color-picker-row">
+        <div class="color-input-box">
+          <input type="color" id="nativeColorPicker" value="#2563eb" oninput="syncColorPicker(this.value)">
+          <input type="text" id="hexTextInput" class="color-text-input" value="#2563eb" maxlength="7" placeholder="#2563eb" oninput="validateAndRenderHex(this.value)">
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-header">
+          <span>Adjustment Percentage Intensity</span>
+          <span id="intensityVal">15%</span>
+        </div>
+        <input type="range" id="intensitySlider" class="slider-range" min="1" max="50" value="15" oninput="updateIntensity(this.value)">
+      </div>
+
+      <div class="palette-section">
+        <div class="palette-title">Generated Shades (Darker Variations)</div>
+        <div class="palette-grid" id="shadesGrid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <div class="palette-section" style="margin-top: 25px;">
+        <div class="palette-title">Generated Tints (Lighter Variations)</div>
+        <div class="palette-grid" id="tintsGrid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="randomizeColor()">🎲 Randomize Base Color</button>
+        <button class="f-btn f-btn-copy" onclick="copyActiveHex()">📋 Copy Base Hex</button>
+        <button class="f-btn f-btn-clear" onclick="resetColorTool()">Reset</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Interactive Palette Engine Active:</span>
+        Click any generated tint or shade card to instantly copy its exact hexadecimal code to your clipboard for quick UI development.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Science of Color Harmony: Master Tints, Shades, and Hexadecimal Color Manipulation for Modern Web Architecture</h2>
+      <p class="seo-p">Designing coherent, accessible, and aesthetically pleasing digital interfaces requires an absolute understanding of color theory and mathematical color manipulation. Whether you are crafting a comprehensive design system, establishing state-driven hover feedback for buttons, or ensuring optimal contrast ratios for WCAG compliance, your workflow depends heavily on generating precise tints and shades from a foundational brand color.</p>
+      <p class="seo-p">This extensive technical manual explores the mathematical foundations of hexadecimal color systems, analyzes the differences between tints, shades, and tones, reviews RGB and HSL color space conversions, and outlines best practices for deploying custom color palettes natively in cascading stylesheets.</p>
+
+      <div class="seo-callout">
+        <strong>The Color Transformation Rule:</strong> Adding white to a base color creates a <i>tint</i> (increasing brightness and lowering saturation perception), while mixing black yields a <i>shade</i> (decreasing luminance). Conversely, adding gray creates a muted <i>tone</i>.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Hexadecimal Computation and RGB Clamping Algorithms</h3>
+      <p class="seo-p">When raw hexadecimal color tokens pass through our client-side conversion pipeline, the script executes precise mathematical operations across individual color channels:</p>
+
+      <h4 class="seo-h3">1. String Parsing and Normalization</h4>
+      <p class="seo-p">The input string is sanitized and normalized. Whether a user inputs a 3-character shorthand (`#f0a`) or a full 6-character hexadecimal code (`#ff00aa`), the engine extracts individual red, green, and blue base-16 values and converts them into standard base-10 integers ranging from 0 to 255.</p>
+
+      <h4 class="seo-h3">2. Linear Interpolation and Clamping</h4>
+      <p class="seo-p">To generate darker shades, each channel is scaled down toward 0 based on the selected percentage intensity. To produce lighter tints, channels are scaled upward toward 255. Strict mathematical clamping ensures that computed values never overflow the valid RGB boundaries (`[0, 255]`).</p>
+
+      <h4 class="seo-h3">3. Hex Conversion and String Formatting</h4>
+      <p class="seo-p">Calculated integer channels are converted back into hexadecimal strings using `toString(16)`, padded with leading zeros when necessary, and concatenated with a leading hash (`#`) to produce production-ready CSS color tokens instantly.</p>
+
+      <h3>The Statutory Reference Matrix: Core Color Transformation Map</h3>
+      <p class="seo-p">Understanding how basic color modifications alter hexadecimal values and influence UI element states is vital for frontend developers and UI designers:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Color Modification Type</th>
+              <th>Mathematical Operation</th>
+              <th>Visual Effect on UI</th>
+              <th>Common Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Base Color</td>
+              <td>Original Hex Value</td>
+              <td>Standard appearance</td>
+              <td>Primary brand color for headers, main buttons, and key interactive elements.</td>
+            </tr>
+            <tr>
+              <td>Light Tint (10-20%)</td>
+              <td>Linear interpolation toward white (`#FFFFFF`)</td>
+              <td>Softer, pastel appearance</td>
+              <td>Subtle card backgrounds, hover state highlights, and alert banners.</td>
+            </tr>
+            <tr>
+              <td>Deep Tint (30-50%)</td>
+              <td>Aggressive interpolation toward white</td>
+              <td>High luminance, low saturation</td>
+              <td>Disabled state fills, light mode borders, and section dividers.</td>
+            </tr>
+            <tr>
+              <td>Subtle Shade (10-20%)</td>
+              <td>Linear interpolation toward black (`#000000`)</td>
+              <td>Slightly deeper contrast</td>
+              <td>Button hover states, drop shadows, and active navigation indicators.</td>
+            </tr>
+            <tr>
+              <td>Deep Shade (30-50%)</td>
+              <td>Aggressive interpolation toward black</td>
+              <td>High contrast, dark tone</td>
+              <td>Dark mode text, footer backgrounds, and high-emphasis borders.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>What is the difference between a tint, a shade, and a tone?</h3>
+      <p class="seo-p">In traditional color theory, a <em>tint</em> is created by mixing any pure color with white. A <em>shade</em> is produced by adding black to the base color. A <em>tone</em> is formed by mixing the color with neutral gray. Our tool specializes in generating precise mathematical tints and shades for web development.</p>
+
+      <h3>Why do 3-character hex codes work in CSS?</h3>
+      <p class="seo-p">Three-character hex codes (such as `#abc`) are shorthand representations of six-character codes (like `#aabbcc`). Browsers automatically duplicate each character to calculate the full 24-bit color value. Our tool automatically handles both formats seamlessly.</p>
+
+      <h3>Is my color data secure when using this online tool?</h3>
+      <p class="seo-p">Yes, absolutely. All color calculations and palette generation routines execute entirely within your browser's local JavaScript environment. No color inputs, telemetry data, or design parameters are ever transmitted to external servers.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Color System Management</h3>
+      <p class="seo-p">To build scalable and maintainable design systems, establish a robust palette of consistent tints and shades derived from your core brand colors. Use automated generators to maintain uniform contrast scaling across UI states, test your color combinations against WCAG accessibility standards, and document your token variables clearly.</p>
+      <p class="seo-p">Our Hex Color Lighten and Darken Tool automates these calculations instantly, giving you precise control over your project's color palette across any mobile or desktop device.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    let currentHex = '#2563eb';
+    let intensityStep = 15;
+
+    function syncColorPicker(val) {
+      currentHex = val.toUpperCase();
+      document.getElementById('hexTextInput').value = currentHex;
+      document.getElementById('nativeColorPicker').value = currentHex;
+      generatePalettes();
+    }
+
+    function validateAndRenderHex(val) {
+      let clean = val.trim();
+      if (!clean.startsWith('#')) {
+        clean = '#' + clean;
+      }
+      if (/^#[0-9A-Fa-f]{3}$/.test(clean)) {
+        // Expand shorthand hex
+        clean = '#' + clean[1] + clean[1] + clean[2] + clean[2] + clean[3] + clean[3];
+      }
+      if (/^#[0-9A-Fa-f]{6}$/.test(clean)) {
+        currentHex = clean.toUpperCase();
+        document.getElementById('nativeColorPicker').value = currentHex;
+        generatePalettes();
+      }
+    }
+
+    function updateIntensity(val) {
+      intensityStep = parseInt(val, 10);
+      document.getElementById('intensityVal').innerText = intensityStep + '%';
+      generatePalettes();
+    }
+
+    function hexToRgb(hex) {
+      let c = hex.replace('#', '');
+      if (c.length === 3) {
+        c = c.split('').map(x => x + x).join('');
+      }
+      let num = parseInt(c, 16);
+      return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+    }
+
+    function rgbToHex(r, g, b) {
+      return '#' + [r, g, b].map(x => {
+        const hex = Math.round(Math.max(0, Math.min(255, x))).toString(16);
+        return hex.length === 1 ? '0' + hex : hex;
+      }).join('').toUpperCase();
+    }
+
+    function lightenHex(hex, percent) {
+      let [r, g, b] = hexToRgb(hex);
+      r += (255 - r) * (percent / 100);
+      g += (255 - g) * (percent / 100);
+      b += (255 - b) * (percent / 100);
+      return rgbToHex(r, g, b);
+    }
+
+    function darkenHex(hex, percent) {
+      let [r, g, b] = hexToRgb(hex);
+      r -= r * (percent / 100);
+      g -= g * (percent / 100);
+      b -= b * (percent / 100);
+      return rgbToHex(r, g, b);
+    }
+
+    function generatePalettes() {
+      const shadesGrid = document.getElementById('shadesGrid');
+      const tintsGrid = document.getElementById('tintsGrid');
+      shadesGrid.innerHTML = '';
+      tintsGrid.innerHTML = '';
+
+      // Generate 4 Shades (Darker)
+      for (let i = 4; i >= 1; i--) {
+        let factor = i * intensityStep;
+        if (factor > 95) factor = 95;
+        let shaded = darkenHex(currentHex, factor);
+        shadesGrid.appendChild(createPaletteCard(shaded, `-${factor}%`));
+      }
+
+      // Add Base Color card in between or as reference
+      shadesGrid.appendChild(createPaletteCard(currentHex, 'Base (0%)'));
+
+      // Generate 4 Tints (Lighter)
+      for (let i = 1; i <= 4; i++) {
+        let factor = i * intensityStep;
+        if (factor > 95) factor = 95;
+        let tinted = lightenHex(currentHex, factor);
+        tintsGrid.appendChild(createPaletteCard(tinted, `+${factor}%`));
+      }
+    }
+
+    function createPaletteCard(hex, label) {
+      const card = document.createElement('div');
+      card.className = 'palette-card';
+      card.onclick = () => {
+        navigator.clipboard.writeText(hex);
+        card.style.borderColor = '#2563eb';
+        setTimeout(() => { card.style.borderColor = '#e2e8f0'; }, 500);
+      };
+
+      const swatch = document.createElement('div');
+      swatch.className = 'palette-swatch';
+      swatch.style.backgroundColor = hex;
+
+      const hexText = document.createElement('div');
+      hexText.className = 'palette-hex';
+      hexText.innerText = hex;
+
+      const lbl = document.createElement('div');
+      lbl.className = 'palette-label';
+      lbl.innerText = label;
+
+      card.appendChild(swatch);
+      card.appendChild(hexText);
+      card.appendChild(lbl);
+      return card;
+    }
+
+    function randomizeColor() {
+      const randomHex = '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0').toUpperCase();
+      syncColorPicker(randomHex);
+    }
+
+    function copyActiveHex() {
+      navigator.clipboard.writeText(currentHex);
+      alert('Copied base hex to clipboard: ' + currentHex);
+    }
+
+    function resetColorTool() {
+      syncColorPicker('#2563eb');
+      document.getElementById('intensitySlider').value = 15;
+      updateIntensity(15);
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      generatePalettes();
+    });
+
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
