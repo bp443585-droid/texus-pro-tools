@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SVG Half Donut Meter Generator | Free Online Arc Gauge Creator</title>
+  <meta name="description" content="Generate responsive, customizable SVG half donut charts, semi-circle meters, and gauge dials instantly. Copy clean SVG code or CSS variables for dashboards." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/svg-half-donut-meter-generator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SVG Half Donut Meter Generator Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced vector graphics generator for half donut meters, semi-circular gauges, and dashboard progress dials with live customization.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* GENERATOR APP GRID SYSTEM */
+    .meter-generator-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; align-items: start; }
+    .controls-panel { display: flex; flex-direction: column; gap: 20px; }
+    .preview-panel { display: flex; flex-direction: column; align-items: center; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 20px; padding: 30px; box-sizing: border-box; position: sticky; top: 20px; }
+    
+    .control-group { display: flex; flex-direction: column; gap: 6px; }
+    .control-group label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center; }
+    .control-group label span.val-badge { background: #eff6ff; color: #2563eb; padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; }
+    
+    .f-input-field, .f-select-field { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; font-size: 1rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-input-field:focus, .f-select-field:focus { border-color: #2563eb; background: #ffffff; }
+    
+    input[type="range"] { -webkit-appearance: none; width: 100%; height: 8px; background: #e2e8f0; border-radius: 4px; outline: none; margin: 8px 0; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #2563eb; cursor: pointer; transition: transform 0.1s; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+    
+    .color-picker-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .color-box { display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 2px solid #e2e8f0; padding: 8px 12px; border-radius: 12px; }
+    .color-box input[type="color"] { -webkit-appearance: none; border: none; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; background: none; }
+    .color-box input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    .color-box input[type="color"]::-webkit-color-swatch { border: 1px solid #cbd5e1; border-radius: 8px; }
+    .color-box span { font-size: 0.9rem; font-weight: 600; color: #334155; }
+
+    .svg-preview-box { width: 100%; min-height: 240px; display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 20px; }
+    .svg-preview-box svg { max-width: 100%; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.03)); }
+
+    /* DOUBLE BOX CODE OUTPUT */
+    .f-io-grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 25px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-textarea-field { width: 100%; height: 160px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.95rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .mono-font-panel { font-family: 'Courier New', Courier, monospace; font-weight: 600; font-size: 0.95rem; color: #0f172a; background: #f1f5f9; word-break: break-all; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 15px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 900px) {
+      .meter-generator-grid { grid-template-columns: 1fr; gap: 30px; }
+      .preview-panel { position: static; }
+    }
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🛠️</span> SVG Half Donut Meter Generator</div>
+    
+    <div class="f-card">
+      <div class="meter-generator-grid">
+        <!-- CONTROLS PANEL -->
+        <div class="controls-panel">
+          <div class="control-group">
+            <label for="meterValue">Current Value <span class="val-badge" id="valBadge">75</span></label>
+            <input type="range" id="meterValue" min="0" max="100" value="75" oninput="updateMeterGenerator()">
+          </div>
+
+          <div class="control-group">
+            <label for="maxValue">Maximum Scale Limit</label>
+            <input type="number" id="maxValue" class="f-input-field" value="100" min="1" max="10000" oninput="updateMeterGenerator()">
+          </div>
+
+          <div class="control-group">
+            <label for="meterLabel">Center Display Label</label>
+            <input type="text" id="meterLabel" class="f-input-field" value="Performance" oninput="updateMeterGenerator()">
+          </div>
+
+          <div class="control-group">
+            <label for="strokeWidth">Donut Thickness (Stroke Width) <span class="val-badge" id="strokeBadge">24</span>px</label>
+            <input type="range" id="strokeWidth" min="8" max="60" value="24" oninput="updateMeterGenerator()">
+          </div>
+
+          <div class="color-picker-row">
+            <div class="control-group">
+              <label>Progress Color</label>
+              <div class="color-box">
+                <input type="color" id="primaryColor" value="#2563eb" oninput="updateMeterGenerator()">
+                <span id="primaryColorHex">#2563eb</span>
+              </div>
+            </div>
+            <div class="control-group">
+              <label>Track Background</label>
+              <div class="color-box">
+                <input type="color" id="trackColor" value="#e2e8f0" oninput="updateMeterGenerator()">
+                <span id="trackColorHex">#e2e8f0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="capStyle">Arc Cap Style</label>
+            <select id="capStyle" class="f-select-field" onchange="updateMeterGenerator()">
+              <option value="round">Rounded Caps</option>
+              <option value="butt">Flat (Butt) Caps</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- PREVIEW PANEL -->
+        <div class="preview-panel">
+          <div class="svg-preview-box" id="svgPreviewContainer">
+            <!-- Dynamically Rendered SVG -->
+          </div>
+          <div style="font-size: 0.82rem; color: #64748b; font-weight: 500; text-align: center;">
+            Live Vector Preview (Scales losslessly to any container dimension)
+          </div>
+        </div>
+      </div>
+
+      <!-- OUTPUT CODE BOXES -->
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="svgCodeOutput">Generated Clean SVG Markup Code</label>
+          <textarea id="svgCodeOutput" class="f-textarea-field mono-font-panel" readonly placeholder="SVG markup code will appear here..."></textarea>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="updateMeterGenerator()">🔄 Refresh Vector</button>
+        <button class="f-btn f-btn-copy" id="copySvgBtn" onclick="copySvgCodeToClipboard()">📋 Copy SVG Code</button>
+      </div>
+      
+      <div style="margin-top: 18px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Production-Ready Vector Output:</span>
+        The generated SVG uses standard mathematical arc paths (`d="M ... A ..."`) optimized for dashboard widgets, KPI cards, analytics panels, and embedded HTML email templates.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Engineering Anatomy of SVG Half Donut Meters, Semi-Circular Arc Gauges, and Dashboard Data Visualization Protocols</h2>
+      <p class="seo-p">Designing intuitive web dashboards, SaaS administrative panels, IoT sensor monitoring portals, and financial analytics displays requires precise, lightweight graphical indicators. Traditional PNG or JPEG raster badge icons struggle with high-DPI retina displays, scale poorly across responsive layouts, and inflate page payload weights. Scalable Vector Graphics (SVG), combined with mathematical arc path calculations (`&lt;path d="M..." /&gt;`), provide the ultimate solution for rendering crisp, resolution-independent half donut meters and semi-circular gauges instantly.</p>
+      <p class="seo-p">This comprehensive technical guide examines the geometric principles of semi-circular arc rendering, explores trigonometric SVG path commands, reviews performance optimization for live-updating dashboard widgets, and outlines structured integration patterns for modern web applications.</p>
+
+      <div class="seo-callout">
+        <strong>The Semi-Circle Arc Mathematical Formula: Unlike full circular donuts that use standard circumference stroke-dasharray properties, half donut meters (180-degree semi-circles) require specialized Cartesian coordinate calculations and SVG arc command flags (`A rx ry x-axis-rotation large-arc-flag sweep-flag x y`) to clip and render precise partial arcs cleanly.</strong>
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Trigonometry, Coordinate Mapping, and SVG Path Rendering</h3>
+      <p class="seo-p">When generating a half donut meter, the rendering engine calculates precise coordinate vectors across a defined viewBox (typically 300x180 pixels for a semi-circle):</p>
+
+      <h4 class="seo-h3">1. Radius and Center Point Calculation</h4>
+      <p class="seo-p">The viewport centers the gauge horizontally while anchoring the baseline along the bottom edge. Given a width of 300px, the center X coordinate sits at 150px, and the baseline Y coordinate sits at 150px, allowing ample room for stroke thickness and drop shadows.</p>
+
+      <h4 class="seo-h3">2. Arc Command Specifications</h4>
+      <p class="seo-p">The SVG path command `A` requires seven specific parameters: horizontal radius, vertical radius, rotation angle, large-arc flag, sweep flag, target X coordinate, and target Y coordinate. By dynamically scaling the target angle from 0 to 180 degrees based on the input value percentage, the path accurately tracks progress across the semi-circle.</p>
+
+      <h4 class="seo-h3">3. Accessibility and Semantic Typography</h4>
+      <p class="seo-p">Professional SVG meters incorporate `&lt;title&gt;` and `&lt;desc&gt;` tags alongside screen-reader attributes (`aria-hidden`, `role="meter"`), ensuring absolute WCAG compliance for visually impaired users browsing complex data dashboards.</p>
+
+      <h3>The Statutory Reference Matrix: Gauge Configuration and Parameter Index</h3>
+      <p class="seo-p">Review the following parameter reference guide to understand how input values map to SVG layout coordinates and presentation styles:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Meter Parameter</th>
+              <th>Default Config</th>
+              <th>Acceptable Range</th>
+              <th>Dashboard Engineering Application</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Current Value</td>
+              <td>`75`</td>
+              <td>`0` to `Max`</td>
+              <td>Represents the active metric state, live KPI score, or sensor reading.</td>
+            </tr>
+            <tr>
+              <td>Maximum Limit</td>
+              <td>`100`</td>
+              <td>`1` to `10000`</td>
+              <td>Defines the 100% saturation threshold for arc angle calculation.</td>
+            </tr>
+            <tr>
+              <td>Stroke Width</td>
+              <td>`24` px</td>
+              <td>`8` to `60` px</td>
+              <td>Controls the donut thickness of the semi-circular track and progress path.</td>
+            </tr>
+            <tr>
+              <td>Arc Cap Style</td>
+              <td>`round`</td>
+              <td>`round` / `butt`</td>
+              <td>Determines whether stroke endpoints feature circular rounded caps or flat edges.</td>
+            </tr>
+            <tr>
+              <td>Center Label</td>
+              <td>`Performance`</td>
+              <td>String text</td>
+              <td>Identifies the metric category directly inside the gauge focal center.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>How do I make the generated SVG half donut meter fully responsive?</h3>
+      <p class="seo-p">The generated SVG code includes a standard `viewBox="0 0 300 180"` attribute paired with `width="100%"` and `height="100%"` styles. This allows the vector graphic to scale fluidly inside CSS grid containers, flexbox wrappers, or bootstrap card elements without losing visual fidelity or introducing pixelation.</p>
+
+      <h3>Can I animate the progress arc when data values update dynamically?</h3>
+      <p class="seo-p">Yes! Because the SVG is rendered using clean path elements, you can easily attach CSS transitions or keyframe animations to the `stroke-dashoffset` or directly update the `d` attribute path string via JavaScript when fetching live telemetry data from an API endpoint.</p>
+
+      <h3>Is my dashboard data secure when using this generator?</h3>
+      <p class="seo-p">Absolutely. All vector calculations, SVG string formatting, and DOM updates execute 100% client-side inside your browser's local JavaScript execution sandbox. No configuration values, labels, or telemetry parameters are ever transmitted to external servers.</p>
+
+      <h3 class="seo-h2">Summary: Best Practices for Dashboard Data Visualization</h3>
+      <p class="seo-p">Effective dashboard design relies on clear visual hierarchy, high-contrast color palettes, and lightweight code structures. Utilizing SVG half donut meters reduces DOM overhead compared to heavy HTML5 canvas or JavaScript chart libraries, ensuring lightning-fast page load speeds across all mobile and desktop viewports.</p>
+      <p class="seo-p">Our SVG Half Donut Meter Generator automates complex trigonometry and arc path calculations instantly, providing clean, production-ready vector markup for your next web development project.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+
+    // SVG Half Donut Meter Generator Core Script
+    function polarToCartesian(centerX, centerY, radius, angleInDegrees) {
+      var angleInRadians = (angleInDegrees - 180) * Math.PI / 180.0;
+      return {
+        x: centerX + (radius * Math.cos(angleInRadians)),
+        y: centerY + (radius * Math.sin(angleInRadians))
+      };
+    }
+
+    function describeArc(x, y, radius, startAngle, endAngle) {
+      var start = polarToCartesian(x, y, radius, endAngle);
+      var end = polarToCartesian(x, y, radius, startAngle);
+      var arcSweep = endAngle - startAngle <= 180 ? "0" : "1";
+      var d = [
+        "M", start.x, start.y,
+        "A", radius, radius, 0, arcSweep, 0, end.x, end.y
+      ].join(" ");
+      return d;
+    }
+
+    function updateMeterGenerator() {
+      const valInput = document.getElementById('meterValue');
+      const maxInput = document.getElementById('maxValue');
+      const labelInput = document.getElementById('meterLabel');
+      const strokeInput = document.getElementById('strokeWidth');
+      const primaryColorInput = document.getElementById('primaryColor');
+      const trackColorInput = document.getElementById('trackColor');
+      const capStyleInput = document.getElementById('capStyle');
+
+      let val = parseFloat(valInput.value) || 0;
+      let max = parseFloat(maxInput.value) || 100;
+      if (max <= 0) max = 100;
+      if (val > max) val = max;
+      if (val < 0) val = 0;
+
+      const label = labelInput.value || '';
+      const strokeWidth = parseInt(strokeInput.value) || 24;
+      const primaryColor = primaryColorInput.value;
+      const trackColor = trackColorInput.value;
+      const capStyle = capStyleInput.value;
+
+      document.getElementById('valBadge').innerText = val;
+      document.getElementById('strokeBadge').innerText = strokeWidth;
+      document.getElementById('primaryColorHex').innerText = primaryColor;
+      document.getElementById('trackColorHex').innerText = trackColor;
+
+      // SVG Dimensions
+      const width = 300;
+      const height = 180;
+      const cx = 150;
+      const cy = 150;
+      const radius = 110;
+
+      // Background Track Arc (0 to 180 deg)
+      const trackPathD = describeArc(cx, cy, radius, 0, 180);
+
+      // Progress Arc
+      const percentage = val / max;
+      const progressAngle = percentage * 180;
+      let progressPathD = "";
+      if (progressAngle > 0.5) {
+        progressPathD = describeArc(cx, cy, radius, 0, progressAngle);
+      }
+
+      const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="100%" height="100%">
+  <!-- Background Track Arc -->
+  <path d="${trackPathD}" fill="none" stroke="${trackColor}" stroke-width="${strokeWidth}" stroke-linecap="${capStyle}" />
+  
+  <!-- Progress Active Arc -->
+  ${progressPathD ? `<path d="${progressPathD}" fill="none" stroke="${primaryColor}" stroke-width="${strokeWidth}" stroke-linecap="${capStyle}" />` : ''}
+  
+  <!-- Central Value & Label Group -->
+  <text x="${cx}" y="${cy - 22}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="34" fill="#0f172a">${val}</text>
+  <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="13" fill="#64748b" text-transform="uppercase" letter-spacing="0.5">${escapeXml(label)}</text>
+</svg>`;
+
+      document.getElementById('svgPreviewContainer').innerHTML = svgMarkup;
+      document.getElementById('svgCodeOutput').value = svgMarkup;
+    }
+
+    function escapeXml(unsafe) {
+      return unsafe.replace(/[<>&'"]/g, function (c) {
+        switch (c) {
+          case '<': return '&lt;';
+          case '>': return '&gt;';
+          case '&': return '&amp;';
+          case '\'': return '&apos;';
+          case '"': return '&quot;';
+        }
+      });
+    }
+
+    function copySvgCodeToClipboard() {
+      const textarea = document.getElementById('svgCodeOutput');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        const btn = document.getElementById('copySvgBtn');
+        const originalText = btn.innerText;
+        btn.innerText = '✅ Copied to Clipboard!';
+        btn.style.background = '#dcfce7';
+        btn.style.color = '#166534';
+        btn.style.borderColor = '#bbf7d0';
+        setTimeout(() => {
+          btn.innerText = originalText;
+          btn.style.background = '';
+          btn.style.color = '';
+          btn.style.borderColor = '';
+        }, 2000);
+      }).catch(err => {
+        console.error('Copy failed:', err);
+      });
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateMeterGenerator();
+    });
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
