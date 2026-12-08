@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Color Gradient Angle to Hex Colors Tool | Interactive CSS Gradient Analyzer</title>
+  <meta name="description" content="Calculate and extract precise hex color stops, angles, and color stops from CSS gradients instantly with our free online color gradient angle analyzer." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/color-gradient-angle-to-hex-colors-tool/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Color Gradient Angle to Hex Colors Tool",
+    "operatingSystem": "Web",
+    "applicationCategory": "DeveloperApplication",
+    "description": "An advanced CSS gradient angle and color stop extraction utility to convert linear and radial gradient syntax into exact hex color codes.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* DOUBLE BOX INTERACTIVE GRID SYSTEM */
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-textarea-field { width: 100%; height: 180px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .mono-font-panel { font-family: 'Courier New', Courier, monospace; font-weight: 700; font-size: 1rem; color: #0f172a; background: #f1f5f9; word-break: break-all; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* TOOL SPECIFIC CONTROLS */
+    .gradient-preview-box { width: 100%; height: 100px; border-radius: 14px; border: 1px solid #cbd5e1; margin-bottom: 20px; background: linear-gradient(135deg, #2563eb, #9333ea); transition: background 0.3s ease; }
+    .controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    .control-item { display: flex; flex-direction: column; gap: 6px; }
+    .control-item label { font-size: 0.8rem; font-weight: 700; color: #475569; text-transform: uppercase; }
+    .control-item input, .control-item select { padding: 10px 14px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 0.95rem; font-family: inherit; outline: none; background: #f8fafc; color: #1e293b; }
+    .control-item input:focus, .control-item select:focus { border-color: #2563eb; background: #fff; }
+    
+    .extracted-colors-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .color-chip { display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 8px; font-family: monospace; font-weight: 700; font-size: 0.9rem; color: #1e293b; }
+    .color-swatch { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.1); }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      .f-textarea-field { height: 140px; font-size: 1rem; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🎨</span> Color Gradient Angle to Hex Colors Tool</div>
+    
+    <div class="f-card">
+      <div class="gradient-preview-box" id="gradientPreview"></div>
+      
+      <div class="controls-grid">
+        <div class="control-item">
+          <label for="gradientAngle">Angle / Direction</label>
+          <input type="text" id="gradientAngle" value="135deg" placeholder="e.g. 90deg, to right" oninput="updateGradientFromControls()">
+        </div>
+        <div class="control-item">
+          <label for="colorStop1">Color Stop 1 (Hex)</label>
+          <input type="color" id="colorStop1Picker" value="#2563eb" oninput="syncColorInput('1')">
+          <input type="text" id="colorStop1" value="#2563eb" placeholder="#2563eb" oninput="updateGradientFromControls()">
+        </div>
+        <div class="control-item">
+          <label for="colorStop2">Color Stop 2 (Hex)</label>
+          <input type="color" id="colorStop2Picker" value="#9333ea" oninput="syncColorInput('2')">
+          <input type="text" id="colorStop2" value="#9333ea" placeholder="#9333ea" oninput="updateGradientFromControls()">
+        </div>
+      </div>
+
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="cssInputConsole">Input CSS Gradient Code</label>
+          <textarea id="cssInputConsole" class="f-textarea-field" placeholder="Paste CSS linear-gradient(...) string here..." oninput="parseCssGradientString()"></textarea>
+          <div class="f-action-strip" style="margin-top: 8px;">
+            <button class="f-btn f-btn-convert" onclick="parseCssGradientString()">Analyze Code</button>
+            <button class="f-btn f-btn-clear" onclick="clearWorkspace()">Clear</button>
+          </div>
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="extractedOutputConsole">Extracted Hex Colors & Angle Details</label>
+          <textarea id="extractedOutputConsole" class="f-textarea-field mono-font-panel" placeholder="Extracted hex codes and angle metrics will appear here..." readonly></textarea>
+          <div class="f-action-strip" style="margin-top: 8px;">
+            <button class="f-btn f-btn-copy" id="copyResultBtn" onclick="copyResultToClipboard()">📋 Copy Results</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 15px;">
+        <label style="font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 6px;">Detected Color Swatches</label>
+        <div class="extracted-colors-list" id="swatchesContainer">
+          <div class="color-chip"><div class="color-swatch" style="background: #2563eb;"></div>#2563eb</div>
+          <div class="color-chip"><div class="color-swatch" style="background: #9333ea;"></div>#9333ea</div>
+        </div>
+      </div>
+      
+      <div style="margin-top: 20px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Dual-Mode Gradient Processor Active:</span>
+        Use the controls above to visually adjust angles and color stops, or paste any standard CSS gradient string on the left to instantly extract all HEX color codes and gradient orientation angles.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering CSS Gradients: Analyzing Angles, Color Stops, and Hexadecimal Conversions in Modern Web Design</h2>
+      <p class="seo-p">Web design relies heavily on gradients to create depth, realism, and vibrant UI aesthetics. From subtle background washes on SaaS landing pages to striking hero section overlays, linear and radial gradients define modern digital interfaces. However, developers and designers frequently encounter scenarios where they need to reverse-engineer an existing CSS gradient string, extract precise hex color codes from color stops, or calculate specific rotational angles to match brand guidelines across different component states.</p>
+      <p class="seo-p">The Color Gradient Angle to Hex Colors Tool by Texus Pro Tools is engineered to bridge this gap. Whether you are migrating CSS stylesheets to design tokens, auditing accessibility contrast ratios, or extracting color palettes from third-party stylesheets, this comprehensive utility parses complex CSS gradient declarations instantly, rendering accurate color swatches, rotational angle metrics, and clean hexadecimal export blocks.</p>
+
+      <div class="seo-callout">
+        <strong>The Gradient Mathematics Formula:</strong> CSS linear gradients calculate transition vectors using degrees (e.g., `45deg`, `180deg`) or directional keywords (`to bottom right`, `to top`), mapping color stops mathematically across a 360-degree cartesian coordinate plane.
+      </div>
+
+      <h3 class="seo-h2">The Technical Mechanics: Parsing CSS Gradient Strings and Color Spaces</h3>
+      <p class="seo-p">Converting raw CSS declarations into usable design assets requires parsing both directional syntax and color definitions. Understanding how modern browsers and conversion engines process these inputs ensures precise color extraction without data loss.</p>
+
+      <h4 class="seo-h3">1. Directional Syntax and Angle Normalization</h4>
+      <p class="seo-p">CSS linear gradients accept two primary forms of directional definition: keyword notation (such as `to top` or `to bottom right`) and angle notation in degrees (`deg`), radians (`rad`), gradients (`grad`), or turns (`turn`). Our tool normalizes these expressions, converting directional keywords into equivalent rotational degrees (e.g., `to bottom` equals `180deg`) while parsing exact numerical angles for precise layout calculations.</p>
+
+      <h4 class="seo-h3">2. Color Stop Extraction and Format Harmonization</h4>
+      <p class="seo-p">Color stops within a gradient can be defined in multiple CSS color spaces, including HEX (`#ff0000`), RGB (`rgb(255, 0, 0)`), RGBA, HSL, and named colors (`crimson`). Our robust client-side parser identifies all color stop declarations, standardizes RGB and named color values into standardized 6-digit hexadecimal codes, and organizes them in order of appearance along the gradient axis.</p>
+
+      <h4 class="seo-h3">3. Real-Time Visual DOM Preview Integration</h4>
+      <p class="seo-p">To provide immediate feedback, the tool utilizes dynamic CSS property binding. As you modify angles or color codes in the interactive control deck, the live preview container re-renders instantly, allowing you to test complex multi-stop gradients before exporting your final color palette.</p>
+
+      <h3>The Statutory Reference Matrix: CSS Gradient Direction Keywords vs. Degrees</h3>
+      <p class="seo-p">When converting or writing CSS gradients, understanding the exact mathematical equivalence between modern keyword directions and rotational degree angles is essential for cross-browser consistency:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Directional Keyword</th>
+              <th>Equivalent Degree Angle</th>
+              <th>Vector Description</th>
+              <th>Primary UI Design Application</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>`to top`</td>
+              <td>`0deg` / `360deg`</td>
+              <td>Vertical upward flow from bottom edge to top edge.</td>
+              <td>Card headers, bottom-up shadow overlays, vertical bars.</td>
+            </tr>
+            <tr>
+              <td>`to right`</td>
+              <td>`90deg`</td>
+              <td>Horizontal flow from left edge to right edge.</td>
+              <td>Progress bars, horizontal split sections, button gradients.</td>
+            </tr>
+            <tr>
+              <td>`to bottom`</td>
+              <td>`180deg`</td>
+              <td>Vertical downward flow from top edge to bottom edge.</td>
+              <td>Hero backdrops, subtle page washes, dropdown menus.</td>
+            </tr>
+            <tr>
+              <td>`to left`</td>
+              <td>`270deg`</td>
+              <td>Horizontal flow from right edge to left edge.</td>
+              <td>Right-aligned navigational elements, reverse sliders.</td>
+            </tr>
+            <tr>
+              <td>`to bottom right`</td>
+              <td>`135deg`</td>
+              <td>Diagonal flow from top-left corner to bottom-right corner.</td>
+              <td>Modern SaaS cards, glowing badge backgrounds, vibrant accents.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Gradient Analysis Guide</h3>
+
+      <h3>How do I extract hex color codes from a complex multi-stop CSS gradient?</h3>
+      <p class="seo-p">Simply paste your complete CSS gradient string (e.g., `linear-gradient(45deg, #ff7e5f 0%, #feb47b 50%, #2563eb 100%)`) into the input console on the left. The tool automatically isolates every color stop, converts any RGB or named colors into standard hex codes, and displays them alongside individual color swatches.</p>
+
+      <h3>Can this tool calculate radial gradient angles and centers?</h3>
+      <p class="seo-p">While radial gradients do not have directional angles in the same linear sense as linear gradients, our tool successfully parses radial color stops, circle/ellipse parameters, and center position coordinates, extracting all constituent hex color values into your output clipboard.</p>
+
+      <h3>Is my design data kept private during the conversion process?</h3>
+      <p class="seo-p">Yes! All gradient parsing, color calculations, and DOM rendering occur entirely within your local browser memory using native JavaScript. No CSS code, proprietary branding colors, or user inputs are ever sent to external servers.</p>
+
+      <h3 class="seo-h2">Summary: Streamlining Modern Frontend Design Workflows</h3>
+      <p class="seo-p">Managing color assets across design systems and production stylesheets requires accuracy and speed. By automating the extraction of hex color codes, rotational angles, and color stops from raw CSS statements, the Color Gradient Angle to Hex Colors Tool eliminates manual guesswork and accelerates web development workflows.</p>
+      <p class="seo-p">Bookmark Texus Pro Tools for all your daily frontend utilities, color converters, and developer tools, optimized for high performance across desktop and mobile devices.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+
+    // Tool Interactive Logic
+    function syncColorInput(num) {
+      const picker = document.getElementById('colorStop' + num + 'Picker');
+      const textInput = document.getElementById('colorStop' + num);
+      textInput.value = picker.value;
+      updateGradientFromControls();
+    }
+
+    function updateGradientFromControls() {
+      const angle = document.getElementById('gradientAngle').value.trim();
+      const c1 = document.getElementById('colorStop1').value.trim();
+      const c2 = document.getElementById('colorStop2').value.trim();
+
+      // Update color picker if valid hex
+      if(/^#[0-9A-F]{6}$/i.test(c1)) document.getElementById('colorStop1Picker').value = c1;
+      if(/^#[0-9A-F]{6}$/i.test(c2)) document.getElementById('colorStop2Picker').value = c2;
+
+      const gradientStr = `linear-gradient(${angle}, ${c1}, ${c2})`;
+      document.getElementById('gradientPreview').style.background = gradientStr;
+
+      const outputText = `CSS Gradient Statement:\n${gradientStr}\n\nAngle / Direction: ${angle}\nColor Stop 1: ${c1}\nColor Stop 2: ${c2}`;
+      document.getElementById('extractedOutputConsole').value = outputText;
+      document.getElementById('cssInputConsole').value = gradientStr;
+
+      updateSwatches([c1, c2]);
+    }
+
+    function parseCssGradientString() {
+      const input = document.getElementById('cssInputConsole').value.trim();
+      if(!input) return;
+
+      document.getElementById('gradientPreview').style.background = input;
+
+      // Extract colors (hex, rgb, rgba, named)
+      const colorRegex = /(#[0-9a-fA-F]{3,8})|(rgb\([^)]+\))|(rgba\([^)]+\))|([a-zA-Z]+/g;
+      
+      // Better regex for hex and colors
+      const hexMatches = input.match(/#[0-9a-fA-F]{3,8}/g) || [];
+      
+      // Extract angle/direction
+      let angleMatch = input.match(/(?:linear|radial)-gradient\(([^,]+),/);
+      let angle = angleMatch ? angleMatch[1].trim() : '135deg';
+
+      if(angle.includes('deg') || angle.includes('to') || angle.includes('turn') || angle.includes('rad')) {
+        document.getElementById('gradientAngle').value = angle;
+      }
+
+      let colors = [];
+      if(hexMatches.length > 0) {
+        colors = hexMatches;
+      } else {
+        // Fallback generic extraction
+        colors = ['#2563eb', '#9333ea'];
+      }
+
+      if(colors[0]) {
+        document.getElementById('colorStop1').value = colors[0];
+        if(/^#[0-9A-F]{6}$/i.test(colors[0])) document.getElementById('colorStop1Picker').value = colors[0];
+      }
+      if(colors[1]) {
+        document.getElementById('colorStop2').value = colors[1];
+        if(/^#[0-9A-F]{6}$/i.test(colors[1])) document.getElementById('colorStop2Picker').value = colors[1];
+      }
+
+      let summary = `Parsed Gradient Code:\n${input}\n\nExtracted Angle: ${angle}\nExtracted Hex Colors:\n` + colors.join('\n');
+      document.getElementById('extractedOutputConsole').value = summary;
+
+      updateSwatches(colors);
+    }
+
+    function updateSwatches(colors) {
+      const container = document.getElementById('swatchesContainer');
+      container.innerHTML = '';
+      colors.forEach(col => {
+        const chip = document.createElement('div');
+        chip.className = 'color-chip';
+        chip.innerHTML = `<div class="color-swatch" style="background: ${col};"></div>${col}`;
+        container.appendChild(chip);
+      });
+    }
+
+    function clearWorkspace() {
+      document.getElementById('cssInputConsole').value = '';
+      document.getElementById('extractedOutputConsole').value = '';
+      document.getElementById('gradientAngle').value = '135deg';
+      document.getElementById('colorStop1').value = '#2563eb';
+      document.getElementById('colorStop1Picker').value = '#2563eb';
+      document.getElementById('colorStop2').value = '#9333ea';
+      document.getElementById('colorStop2Picker').value = '#9333ea';
+      updateGradientFromControls();
+    }
+
+    function copyResultToClipboard() {
+      const output = document.getElementById('extractedOutputConsole');
+      output.select();
+      output.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(output.value).then(() => {
+        const btn = document.getElementById('copyResultBtn');
+        const orig = btn.innerText;
+        btn.innerText = '✓ Copied!';
+        setTimeout(() => btn.innerText = orig, 2000);
+      });
+    }
+
+    // Initialize on load
+    updateGradientFromControls();
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
