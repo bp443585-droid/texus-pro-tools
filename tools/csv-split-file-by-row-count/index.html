@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CSV Split File by Row Count | Online CSV Divider Tool</title>
+  <meta name="description" content="Split large CSV files into smaller parts by custom row counts instantly in your browser. Secure, client-side, and free CSV divider utility." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/csv-split-file-by-row-count/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSV Split File by Row Count Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced client-side browser tool to split massive CSV datasets into distinct, numbered part files by custom row count limits safely.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* TOOL SPECIFIC UI CONTROLS */
+    .f-control-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 24px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-input-field, .f-select-field { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-input-field:focus, .f-select-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    .f-dropzone { border: 2px dashed #cbd5e1; border-radius: 16px; padding: 30px; text-align: center; background: #f8fafc; cursor: pointer; transition: all 0.2s; margin-bottom: 20px; }
+    .f-dropzone:hover { border-color: #2563eb; background: #f1f5f9; }
+    .f-dropzone p { margin: 0; color: #475569; font-size: 1rem; font-weight: 500; }
+    .f-dropzone input { display: none; }
+
+    .f-options-row { display: flex; gap: 20px; align-items: center; margin-bottom: 24px; background: #f8fafc; padding: 16px; border-radius: 14px; border: 1px solid #e2e8f0; }
+    .f-checkbox-label { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; color: #334155; font-weight: 600; cursor: pointer; user-select: none; }
+    .f-checkbox-label input { width: 18px; height: 18px; accent-color: #2563eb; cursor: pointer; }
+
+    .f-textarea-field { width: 100%; height: 150px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.95rem; font-family: 'Courier New', Courier, monospace; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 15px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* RESULTS LIST CONTAINER */
+    .results-container { margin-top: 25px; display: none; }
+    .results-header { font-size: 1.1rem; font-weight: 700; color: #0f172a; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+    .part-file-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .part-file-info { font-size: 0.95rem; font-weight: 600; color: #334155; }
+    .part-file-meta { font-size: 0.85rem; color: #64748b; margin-top: 2px; }
+    .part-download-btn { background: #2563eb; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .part-download-btn:hover { background: #1d4ed8; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px file solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-control-grid { grid-template-columns: 1fr; gap: 15px; }
+      .f-options-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>✂️</span> CSV Split File by Row Count</div>
+    
+    <div class="f-card">
+      <div class="f-dropzone" onclick="document.getElementById('csvFileInput').click()">
+        <p id="dropzoneText">📁 Drag & Drop your CSV file here, or <span style="color: #2563eb; font-weight: 700;">browse device</span></p>
+        <input type="file" id="csvFileInput" accept=".csv,.txt" onchange="handleFileSelect(this)">
+      </div>
+
+      <div class="f-control-grid">
+        <div class="f-panel-box">
+          <label for="rowCountInput">Maximum Rows Per Split File (Excluding Header)</label>
+          <input type="number" id="rowCountInput" class="f-input-field" value="1000" min="1" placeholder="e.g. 1000">
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="filePrefixInput">Output Filename Prefix</label>
+          <input type="text" id="filePrefixInput" class="f-input-field" value="split_file" placeholder="e.g. output">
+        </div>
+      </div>
+
+      <div class="f-options-row">
+        <label class="f-checkbox-label">
+          <input type="checkbox" id="includeHeaderCheckbox" checked>
+          Include Header Row in Every Split File
+        </label>
+      </div>
+
+      <div class="f-panel-box" style="margin-bottom: 20px;">
+        <label for="csvTextConsole">Or Paste Raw CSV Data Directly</label>
+        <textarea id="csvTextConsole" class="f-textarea-field" placeholder="id,name,email,signup_date&#10;1,John Doe,john@example.com,2026-01-01&#10;2,Jane Smith,jane@example.com,2026-01-02..."></textarea>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="splitCsvData()">⚡ Split CSV File Now</button>
+        <button class="f-btn f-btn-clear" onclick="clearCsvWorkspace()">Clear All</button>
+      </div>
+
+      <div id="resultsContainer" class="results-container">
+        <div class="results-header">
+          <span>Generated Split Files (<span id="fileCountBadge">0</span> parts created)</span>
+          <button class="part-download-btn" onclick="downloadAllZipOrParts()" id="downloadAllBtn" style="display:none;">📥 Download All Parts</button>
+        </div>
+        <div id="partFilesList"></div>
+      </div>
+      
+      <div style="margin-top: 20px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">🔒 100% Client-Side Privacy Guaranteed:</span>
+        Your large CSV datasets are parsed entirely inside your browser memory blocks. No data files are ever uploaded or transmitted to external servers.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Engineering Mechanics of Large Dataset Partitioning: CSV Splitting, Memory Constraints, and Structured Flat-File Management</h2>
+      <p class="seo-p">Managing massive tabular datasets in modern software engineering often runs into strict system limitations. Relational databases, spreadsheet applications like Microsoft Excel, and third-party SaaS import pipelines impose rigid row count caps per file upload—typically choking when incoming CSV streams exceed 50,000 to 1,000,000 records. Attempting to open oversized comma-separated value documents in conventional desktop editors triggers catastrophic out-of-memory crashes, corrupted formatting, or truncated data columns.</p>
+      <p class="seo-p">This extensive computing manual explores the lexical architecture of comma-separated value tables, investigates the mathematical algorithms required to partition data blocks accurately, examines database import thresholds, and outlines clean steps to slice tabular files securely inside browser memory limits.</p>
+
+      <div class="seo-callout">
+        <strong>The Header Preservation Factor:</strong> When partitioning multi-thousand-row spreadsheets into smaller chunks, failing to duplicate the header row across derivative files causes downstream import pipelines to misinterpret column attributes or throw fatal schema mapping exceptions.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Record Tokenization and Chunk Calculations</h3>
+      <p class="seo-p">When a massive CSV payload passes through our high-performance client-side division pipeline, the application executes a rigorous structural algorithm:</p>
+
+      <h4 class="seo-h3">1. Line-by-Line Boundary Detection</h4>
+      <p class="seo-p">The splitting script reads the text input stream while preserving embedded newline characters enclosed within quoted strings (e.g., multiline address fields). This ensures records are never split mid-row due to internal line breaks.</p>
+
+      <h4 class="seo-h3">2. Dynamic Chunk Slicing</h4>
+      <p class="seo-p">Users specify the exact row limit per file. The algorithm calculates total record partitions, automatically segregating rows while optionally prepending the original column header array to every subsequent segment.</p>
+
+      <h4 class="seo-h3">3. Secure Blob Serialization</h4>
+      <p class="seo-p">Once partitioned, each file segment is compiled into a virtual Binary Large Object (Blob) URL in client memory. Users can download individual parts instantly or retrieve them sequentially without blocking system threads.</p>
+
+      <h3>The Statutory Reference Matrix: Common Platform Import Limits &amp; Specifications</h3>
+      <p class="seo-p">Reviewing standard row thresholds across popular enterprise software platforms helps determine optimal split configurations for your data migration projects:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Destination Platform / Tool</th>
+              <th>Maximum Row Limit Per File</th>
+              <th>Maximum File Size Ceiling</th>
+              <th>Header Requirements</th>
+              <th>Recommended Split Row Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Microsoft Excel (Desktop)</td>
+              <td>1,048,576 rows</td>
+              <td>~2 GB virtual RAM</td>
+              <td>Required on row 1</td>
+              <td><b>500,000 rows</b></td>
+            </tr>
+            <tr>
+              <td>Google Sheets</td>
+              <td>10,000,000 total cells</td>
+              <td>50 MB file size limit</td>
+              <td>Required on row 1</td>
+              <td><b>40,000 rows</b></td>
+            </tr>
+            <tr>
+              <td>MySQL Database (LOAD DATA)</td>
+              <td>Unlimited (Disk bound)</td>
+              <td>Configurable packet limit</td>
+              <td>Optional / Stripped</td>
+              <td><b>100,000 rows</b></td>
+            </tr>
+            <tr>
+              <td>Salesforce Data Import Wizard</td>
+              <td>50,000 records</td>
+              <td>50 MB CSV size max</td>
+              <td>Mandatory headers</td>
+              <td><b>45,000 rows</b></td>
+            </tr>
+            <tr>
+              <td>Mailchimp Subscriber Import</td>
+              <td>Unlimited streams</td>
+              <td>100 MB max payload</td>
+              <td>Mandatory tags</td>
+              <td><b>25,000 rows</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>How are quoted multiline fields handled during the splitting process?</h3>
+      <p class="seo-p">Our advanced parsing engine inspects quote enclosures (<code>"</code>) across lines. If a line break occurs within double quotes, the parser treats it as part of the same data cell rather than starting a new record, preventing split errors common in basic script splitters.</p>
+
+      <h3>Will my original CSV file be modified or uploaded to a cloud server?</h3>
+      <p class="seo-p">No. Your original file remains untouched on your local disk. All parsing, slicing, and blob generation operations occur entirely inside your browser's local memory sandbox, ensuring absolute privacy for sensitive business data.</p>
+
+      <h3>What is the recommended row count when splitting files for Excel?</h3>
+      <p class="seo-p">While Excel supports up to 1,048,576 rows, heavy formulas and formatting can cause performance lag on large sheets. Splitting files into blocks of 50,000 to 100,000 rows ensures snappy performance and stable calculations.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for CSV Data Management</h3>
+      <p class="seo-p">To streamline data migrations and database imports, always verify your header configurations before splitting files. Use clean file prefixes to organize output parts logically, and leverage client-side utilities to ensure complete confidentiality when processing sensitive records.</p>
+      <p class="seo-p">Our CSV Split File by Row Count tool automates all these computational slicing routines instantly, providing high-performance file partitioning across any desktop or mobile browser.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+
+    // Tool Logic
+    let loadedCsvText = '';
+    let generatedParts = [];
+
+    function handleFileSelect(input) {
+      if (input.files && input.files[0]) {
+        const file = input.files[0];
+        document.getElementById('dropzoneText').innerHTML = `Selected File: <span style="color: #2563eb; font-weight: 700;">${file.name}</span> (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+        
+        // Auto-fill prefix
+        const baseName = file.name.substring(0, file.name.lastIndexOf('.')) || 'split_file';
+        document.getElementById('filePrefixInput').value = baseName;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          loadedCsvText = e.target.result;
+          document.getElementById('csvTextConsole').value = loadedCsvText.length > 50000 ? loadedCsvText.substring(0, 50000) + '\n... [Preview truncated for performance, full file loaded]' : loadedCsvText;
+        };
+        reader.readAsText(file);
+      }
+    }
+
+    function parseCsvLines(text) {
+      let lines = [];
+      let row = [''];
+      let inQuotes = false;
+      
+      for (let i = 0; i < text.length; i++) {
+        let c = text[i];
+        let nextC = text[i+1];
+        
+        if (c === '"') {
+          if (inQuotes && nextC === '"') {
+            row[row.length - 1] += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (c === ',' && !inQuotes) {
+          row.push('');
+        } else if ((c === '\r' && nextC === '\n') || c === '\n') {
+          if (c === '\r') i++;
+          if (inQuotes) {
+            row[row.length - 1] += '\n';
+          } else {
+            lines.push(row);
+            row = [''];
+          }
+        } else {
+          row[row.length - 1] += c;
+        }
+      }
+      if (row.length > 1 || row[0] !== '') {
+        lines.push(row);
+      }
+      return lines;
+    }
+
+    function splitCsvData() {
+      const rawText = loadedCsvText || document.getElementById('csvTextConsole').value;
+      if (!rawText.trim()) {
+        alert('Please select a CSV file or paste CSV data into the console.');
+        return;
+      }
+
+      const rowLimit = parseInt(document.getElementById('rowCountInput').value);
+      if (isNaN(rowLimit) || rowLimit < 1) {
+        alert('Please enter a valid row count greater than 0.');
+        return;
+      }
+
+      const prefix = document.getElementById('filePrefixInput').value.trim() || 'split_file';
+      const includeHeader = document.getElementById('includeHeaderCheckbox').checked;
+
+      const lines = parseCsvLines(rawText);
+      if (lines.length === 0) {
+        alert('No valid rows found in the CSV data.');
+        return;
+      }
+
+      let header = null;
+      let dataRows = lines;
+
+      if (includeHeader && lines.length > 0) {
+        header = lines[0];
+        dataRows = lines.slice(1);
+      }
+
+      generatedParts = [];
+      let partIndex = 1;
+
+      for (let i = 0; i < dataRows.length; i += rowLimit) {
+        let chunk = dataRows.slice(i, i + rowLimit);
+        let partLines = [];
+        if (header && includeHeader) {
+          partLines.push(header);
+        }
+        partLines = partLines.concat(chunk);
+
+        let csvString = partLines.map(r => r.map(val => {
+          if (val.includes(',') || val.includes('"') || val.includes('\n')) {
+            return '"' + val.replace(/"/g, '""') + '"';
+          }
+          return val;
+        }).join(',')).join('\n');
+
+        let blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+        let url = URL.createObjectURL(blob);
+        let fileName = `${prefix}_part${partIndex}.csv`;
+        
+        generatedParts.push({
+          name: fileName,
+          rows: chunk.length,
+          size: (blob.size / 1024).toFixed(1) + ' KB',
+          url: url
+        });
+        partIndex++;
+      }
+
+      renderResults();
+    }
+
+    function renderResults() {
+      const container = document.getElementById('resultsContainer');
+      const list = document.getElementById('partFilesList');
+      const badge = document.getElementById('fileCountBadge');
+      
+      list.innerHTML = '';
+      badge.textContent = generatedParts.length;
+
+      generatedParts.forEach((part, idx) => {
+        const item = document.createElement('div');
+        item.className = 'part-file-card';
+        item.innerHTML = `
+          <div>
+            <div class="part-file-info">📄 ${part.name}</div>
+            <div class="part-file-meta">${part.rows} data rows • ${part.size}</div>
+          </div>
+          <a class="part-download-btn" href="${part.url}" download="${part.name}">📥 Download Part ${idx + 1}</a>
+        `;
+        list.appendChild(item);
+      });
+
+      container.style.display = 'block';
+      container.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function clearCsvWorkspace() {
+      loadedCsvText = '';
+      generatedParts = [];
+      document.getElementById('csvFileInput').value = '';
+      document.getElementById('dropzoneText').innerHTML = `📁 Drag & Drop your CSV file here, or <span style="color: #2563eb; font-weight: 700;">browse device</span>`;
+      document.getElementById('csvTextConsole').value = '';
+      document.getElementById('rowCountInput').value = '1000';
+      document.getElementById('filePrefixInput').value = 'split_file';
+      document.getElementById('resultsContainer').style.display = 'none';
+    }
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
