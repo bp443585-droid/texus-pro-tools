@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SVG Hexagon Grid Coordinate Mapper | Online SVG Hex Generator</title>
+  <meta name="description" content="Generate customizable SVG hexagon grids with instant coordinate mapping. Calculate axial, cube, and offset grid vectors, customize styles, and export clean SVG code." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/svg-hexagon-grid-coordinate-mapper/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SVG Hexagon Grid Coordinate Mapper",
+    "operatingSystem": "Web",
+    "applicationCategory": "DeveloperApplication",
+    "description": "A developer tool for generating responsive SVG hexagon grids with accurate axial, cube, and offset coordinate mapping and instant SVG code export.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* DOUBLE BOX INTERACTIVE GRID SYSTEM */
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-textarea-field { width: 100%; height: 220px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.95rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .mono-font-panel { font-family: 'Courier New', Courier, monospace; font-weight: 600; font-size: 0.9rem; color: #0f172a; background: #f1f5f9; word-break: break-all; }
+
+    /* CONTROLS FORM LAYOUT */
+    .hex-controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 20px; border-radius: 16px; margin-bottom: 24px; }
+    .hex-control-group { display: flex; flex-direction: column; gap: 6px; }
+    .hex-control-group label { font-size: 0.78rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; }
+    .hex-input, .hex-select { width: 100%; padding: 10px 12px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 0.9rem; font-family: inherit; color: #0f172a; outline: none; transition: border-color 0.2s; box-sizing: border-box; }
+    .hex-input:focus, .hex-select:focus { border-color: #2563eb; }
+    .hex-input-color { height: 40px; padding: 4px; cursor: pointer; }
+    
+    /* PREVIEW CONTAINER */
+    .svg-preview-stage { width: 100%; height: 360px; background: #f1f5f9; border: 2px dashed #cbd5e1; border-radius: 16px; display: flex; align-items: center; justify-content: center; overflow: auto; padding: 20px; box-sizing: border-box; position: relative; }
+    .svg-preview-stage svg { max-width: 100%; max-height: 100%; height: auto; width: auto; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); background: #ffffff; border-radius: 8px; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      .f-textarea-field { height: 180px; font-size: 0.9rem; }
+      .hex-controls-grid { grid-template-columns: 1fr 1fr; gap: 12px; padding: 15px; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .hex-controls-grid { grid-template-columns: 1fr; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>⬢</span> SVG Hexagon Grid Coordinate Mapper</div>
+    
+    <div class="f-card">
+      
+      <!-- CONTROLS FORM GRID -->
+      <div class="hex-controls-grid">
+        <div class="hex-control-group">
+          <label for="hexOrientation">Orientation</label>
+          <select id="hexOrientation" class="hex-select" onchange="renderHexGrid()">
+            <option value="pointy">Pointy-Topped</option>
+            <option value="flat">Flat-Topped</option>
+          </select>
+        </div>
+
+        <div class="hex-control-group">
+          <label for="coordSystem">Coordinate System</label>
+          <select id="coordSystem" class="hex-select" onchange="renderHexGrid()">
+            <option value="axial">Axial (q, r)</option>
+            <option value="cube">Cube (x, y, z)</option>
+            <option value="offset">Offset (col, row)</option>
+            <option value="none">None (Clean Grid)</option>
+          </select>
+        </div>
+
+        <div class="hex-control-group">
+          <label for="hexCols">Columns</label>
+          <input type="number" id="hexCols" class="hex-input" value="6" min="1" max="50" oninput="renderHexGrid()" />
+        </div>
+
+        <div class="hex-control-group">
+          <label for="hexRows">Rows</label>
+          <input type="number" id="hexRows" class="hex-input" value="5" min="1" max="50" oninput="renderHexGrid()" />
+        </div>
+
+        <div class="hex-control-group">
+          <label for="hexRadius">Radius (px)</label>
+          <input type="number" id="hexRadius" class="hex-input" value="38" min="10" max="200" oninput="renderHexGrid()" />
+        </div>
+
+        <div class="hex-control-group">
+          <label for="hexGap">Gap Space (px)</label>
+          <input type="number" id="hexGap" class="hex-input" value="2" min="0" max="50" oninput="renderHexGrid()" />
+        </div>
+
+        <div class="hex-control-group">
+          <label for="strokeWidth">Stroke Width (px)</label>
+          <input type="number" id="strokeWidth" class="hex-input" value="2" min="1" max="20" oninput="renderHexGrid()" />
+        </div>
+
+        <div class="hex-control-group">
+          <label for="fontSize">Text Size (px)</label>
+          <input type="number" id="fontSize" class="hex-input" value="11" min="6" max="36" oninput="renderHexGrid()" />
+        </div>
+
+        <div class="hex-control-group">
+          <label for="fillColor">Fill Color</label>
+          <input type="color" id="fillColor" class="hex-input hex-input-color" value="#f8fafc" oninput="renderHexGrid()" />
+        </div>
+
+        <div class="hex-control-group">
+          <label for="strokeColor">Stroke Color</label>
+          <input type="color" id="strokeColor" class="hex-input hex-input-color" value="#2563eb" oninput="renderHexGrid()" />
+        </div>
+
+        <div class="hex-control-group">
+          <label for="textColor">Text Color</label>
+          <input type="color" id="textColor" class="hex-input hex-input-color" value="#0f172a" oninput="renderHexGrid()" />
+        </div>
+      </div>
+
+      <!-- WORKSPACE DISPLAY & CODE OUTPUT GRID -->
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label>Interactive Viewport Preview</label>
+          <div class="svg-preview-stage" id="svgPreviewStage">
+            <!-- SVG injected here dynamically -->
+          </div>
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="svgCodeConsole">Generated SVG Markup Code</label>
+          <textarea id="svgCodeConsole" class="f-textarea-field mono-font-panel" readonly placeholder="Awaiting SVG generation..."></textarea>
+        </div>
+      </div>
+
+      <!-- ACTION BUTTONS STRIP -->
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="renderHexGrid()">⚡ Re-Render Grid</button>
+        <button class="f-btn f-btn-copy" id="copySvgBtn" onclick="copySvgCode()">📋 Copy SVG Code</button>
+        <button class="f-btn f-btn-copy" onclick="downloadSvgFile()">💾 Download .SVG</button>
+        <button class="f-btn f-btn-clear" onclick="resetHexWorkspace()">Reset</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Precision SVG Vector Mapper Engine:</span>
+        Calculates exact geometric vertices for pointy-topped and flat-topped hexagonal grids. Tightly embeds coordinate vectors (Axial, Cube, or Offset) directly into clean, lightweight SVG markup without dependencies.
+      </div>
+    </div>
+
+    <!-- EDITORIAL TECHNICAL SEO SECTION -->
+    <div class="seo-container">
+      <h2 class="seo-title">The Geometry of Modular Hexagonal Tiling: SVG Vector Grid Math, Coordinate Systems, and Spatial Graphics Architectures</h2>
+      <p class="seo-p">Hexagonal grids form the structural backbone of modern visual mapping software, procedural strategy game engines, spatial indexing systems like Uber's H3, and architectural CAD frameworks. Unlike standard square grids, hexagonal tessellation provides uniform distance to all six adjacent neighbors. This isotropic property eliminates diagonal movement artifacts and simplifies spatial proximity calculations across continuous 2D viewports.</p>
+      <p class="seo-p">This engineering handbook examines the mathematical foundations of vector-based hexagonal rendering in Scalable Vector Graphics (SVG), compares axial, cube, and offset coordinate mapping models, presents layout matrix transformations, and provides best practices for exporting performant, production-ready vector assets.</p>
+
+      <div class="seo-callout">
+        <strong>The Hexagonal Isotropy Factor:</strong> Hexagonal grids maintain a constant center-to-center distance across all six contiguous cell faces. This geometric symmetry ensures equal cost metrics across adjacent nodes, making it the preferred spatial structure for pathfinding algorithms like A* and Dijkstra.
+      </div>
+
+      <h3 class="seo-h2">1. Mathematical Fundamentals of Hexagon Geometry</h3>
+      <p class="seo-p">A regular hexagon consists of six equal sides and six internal angles of 120 degrees (2π/3 radians). In vector graphics, a hexagon's geometry is defined by its outer radius <i>R</i> (the distance from the center to any vertex) and its inner radius <i>r</i> (the distance from the center to the midpoint of any side).</p>
+
+      <h4 class="seo-h3">Pointy-Topped vs. Flat-Topped Configurations</h4>
+      <p class="seo-p">Hexagons are configured in two primary orientations within a Cartesian canvas:</p>
+      <ul class="seo-list">
+        <li><b>Pointy-Topped:</b> Vertices point vertically (0° is at top or top-right). The width is <i>W = √3 × R</i>, and the height is <i>H = 2 × R</i>. Horizontal spacing between adjacent cell centers is <i>√3 × R</i>, while vertical row-to-row spacing is <i>1.5 × R</i>.</li>
+        <li><b>Flat-Topped:</b> Edges run vertically (0° is at right). The width is <i>W = 2 × R</i>, and the height is <i>H = √3 × R</i>. Horizontal column-to-column spacing is <i>1.5 × R</i>, while vertical spacing between adjacent cell centers is <i>√3 × R</i>.</li>
+      </ul>
+
+      <h3 class="seo-h2">2. Coordinate Systems for Hexagonal Mapping</h3>
+      <p class="seo-p">Mapping locations on a 2D square matrix uses standard <i>(x, y)</i> Cartesian indices. However, hexagonal grids require specialized coordinate architectures to handle 3-axis symmetry cleanly.</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Coordinate System</th>
+              <th>Axes Used</th>
+              <th>Constraint / Formula</th>
+              <th>Primary Technical Use Cases</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Axial Coordinates</b></td>
+              <td><i>(q, r)</i></td>
+              <td>Vector basis angled at 60°</td>
+              <td>Compact array storage, simple map data structures, fast hash lookups.</td>
+            </tr>
+            <tr>
+              <td><b>Cube Coordinates</b></td>
+              <td><i>(x, y, z)</i></td>
+              <td><i>x + y + z = 0</i></td>
+              <td>Vector arithmetic, line drawing, distance algorithms, rotational transformations.</td>
+            </tr>
+            <tr>
+              <td><b>Offset Coordinates</b></td>
+              <td><i>(col, row)</i></td>
+              <td>Odd/Even row/col offsets</td>
+              <td>Rectangular grid mapping, traditional database table exports, legacy UI layouts.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">3. Converting Between Coordinate Spaces</h3>
+      <p class="seo-p">Because axial coordinates are simply a projection of 3D cube coordinates onto a 2D plane where <i>z = -x - y</i>, converting between them is trivial and computationally lightweight:</p>
+
+      <h4 class="seo-h3">Axial to Cube Conversion</h4>
+      <p class="seo-p">Given axial vectors <i>q</i> and <i>r</i>:</p>
+      <div class="seo-callout" style="border-left-color: #10b981; background: #f0fdf4;">
+        <b>x = q</b><br>
+        <b>z = r</b><br>
+        <b>y = -x - z = -q - r</b>
+      </div>
+
+      <h4 class="seo-h3">Calculating Pixel Position from Axial Coordinates</h4>
+      <p class="seo-p">To calculate the exact SVG center <i>(cx, cy)</i> for a cell at axial coordinate <i>(q, r)</i> with radius <i>R</i> and gap <i>g</i>:</p>
+      <p class="seo-p"><b>For Pointy-Topped Orientation:</b><br>
+      <i>cx = (R + g/2) × √3 × (q + r / 2)</i><br>
+      <i>cy = (R + g/2) × 3/2 × r</i></p>
+      <p class="seo-p"><b>For Flat-Topped Orientation:</b><br>
+      <i>cx = (R + g/2) × 3/2 × q</i><br>
+      <i>cy = (R + g/2) × √3 × (r + q / 2)</i></p>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ)</h3>
+
+      <h3>How do I calculate the exact geometric distance between two hexagon cells?</h3>
+      <p class="seo-p">Using cube coordinates <i>A(x1, y1, z1)</i> and <i>B(x2, y2, z2)</i>, the Manhattan distance on a hexagonal grid is:<br>
+      <b>Distance = (|x1 - x2| + |y1 - y2| + |z1 - z2|) / 2</b><br>
+      This single formula calculates distances across any map size without complex square root routines.</p>
+
+      <h3>Why use SVG `<polygon>` elements instead of
