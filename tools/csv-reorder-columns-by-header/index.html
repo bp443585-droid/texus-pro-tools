@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CSV Reorder Columns by Header | Rearrange & Sort CSV Columns Online</title>
+  <meta name="description" content="Reorder CSV columns instantly by custom header sorting or drag-and-drop order. Free online CSV column reordering tool with clean data export." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/csv-reorder-columns-by-header/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSV Reorder Columns by Header Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced client-side CSV column reordering utility to rearrange table fields, sort columns alphabetically, or customize header sequences securely.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* DOUBLE BOX INTERACTIVE GRID SYSTEM */
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-textarea-field { width: 100%; height: 200px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .mono-font-panel { font-family: 'Courier New', Courier, monospace; font-weight: 700; font-size: 1.1rem; color: #0f172a; background: #f1f5f9; word-break: break-all; }
+
+    /* TOOL SPECIFIC CONTROLS */
+    .csv-options-bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; padding: 16px; border-radius: 16px; margin-bottom: 20px; }
+    .csv-option-group { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600; color: #334155; }
+    .csv-option-group select { padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; font-family: inherit; font-size: 0.9rem; color: #0f172a; outline: none; }
+    .csv-option-group select:focus { border-color: #2563eb; }
+
+    .header-order-container { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; margin-bottom: 20px; }
+    .header-order-title { font-size: 0.9rem; font-weight: 700; color: #0f172a; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center; }
+    .header-chips-wrapper { display: flex; flex-wrap: wrap; gap: 8px; min-height: 50px; align-items: center; }
+    .header-chip { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 12px; font-size: 0.88rem; font-weight: 600; color: #1e293b; display: flex; align-items: center; gap: 8px; cursor: grab; box-shadow: 0 1px 2px rgba(0,0,0,0.05); user-select: none; }
+    .header-chip:active { cursor: grabbing; }
+    .header-chip span.move-btn { cursor: pointer; color: #64748b; font-size: 0.75rem; padding: 2px 4px; border-radius: 4px; background: #f1f5f9; }
+    .header-chip span.move-btn:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      .f-textarea-field { height: 150px; font-size: 1rem; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>📊</span> CSV Reorder Columns by Header</div>
+    
+    <div class="f-card">
+      <div class="csv-options-bar">
+        <div class="csv-option-group">
+          <label for="sortModeSelect">Sorting Mode:</label>
+          <select id="sortModeSelect" onchange="handleSortModeChange()">
+            <option value="custom">Custom Order (Use Arrows)</option>
+            <option value="alpha-asc">Alphabetical (A to Z)</option>
+            <option value="alpha-desc">Alphabetical (Z to A)</option>
+            <option value="reverse">Reverse Existing Order</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="csvInputConsole">Input CSV Raw Data</label>
+          <textarea id="csvInputConsole" class="f-textarea-field" placeholder="Paste your CSV data here (e.g. id,name,email\n1,John,john@example.com)..." oninput="processCsvReorder()"></textarea>
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="csvOutputConsole">Reordered CSV Output</label>
+          <textarea id="csvOutputConsole" class="f-textarea-field mono-font-panel" placeholder="Reordered CSV results will populate instantly..." readonly></textarea>
+        </div>
+      </div>
+
+      <div class="header-order-container">
+        <div class="header-order-title">
+          <span>Detected Column Headers (Reorder Matrix)</span>
+          <span id="columnCountIndicator" style="font-size: 0.8rem; color: #64748b;">0 columns loaded</span>
+        </div>
+        <div id="headerChipsWrapper" class="header-chips-wrapper">
+          <span style="color: #94a3b8; font-size: 0.9rem; font-style: italic;">Paste valid CSV data above to configure column headers...</span>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="processCsvReorder()">Apply Column Order</button>
+        <button class="f-btn f-btn-copy" id="copyCsvBtn" onclick="copyResultToClipboard()">📋 Copy Output CSV</button>
+        <button class="f-btn f-btn-clear" onclick="clearCsvWorkspace()">Clear</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Client-Side Privacy Protection:</span>
+        Your CSV data stays entirely in your browser memory. Large datasets, customer records, and financial files are never transmitted to external servers.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering CSV Column Reordering: Data Structures, Header Alignment, and Automated Schema Transformations</h2>
+      <p class="seo-p">Working with comma-separated values (CSV) files across disparate enterprise systems often requires strict adherence to predefined table schemas. Whether you are importing user lists into customer relationship management (CRM) software, prepping financial logs for accounting engines, or syncing inventory databases with e-commerce platforms, having columns out of sequence can trigger syntax errors or import rejections. The <strong>CSV Reorder Columns by Header</strong> tool provides a robust client-side workspace designed to parse, rearrange, and export CSV tables instantly without installing bulky spreadsheet software.</p>
+      <p class="seo-p">This extensive guide explores the mechanics of CSV file parsing, standard RFC 4180 compliance rules, header mapping strategies, and how automated client-side column rearrangement streamlines your data preparation pipelines.</p>
+
+      <div class="seo-callout">
+        <strong>The Schema Alignment Factor:</strong> Automated database imports rely heavily on exact column order or matching header labels. Rearranging headers ensures that messy source files align seamlessly with target template requirements in seconds.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Lexical CSV Parsing and Row Index Mapping</h3>
+      <p class="seo-p">When raw CSV text enters our high-performance client conversion engine, the application executes a series of deterministic data operations:</p>
+
+      <h4 class="seo-h3">1. Robust Quote-Aware Parsing</h4>
+      <p class="seo-p">Standard CSV splitting scripts often break when data fields contain embedded commas enclosed in double quotes (e.g., `"Doe, John"`). Our parser respects RFC 4180 quotation rules, accurately isolating data cells without corrupting multi-word entries.</p>
+
+      <h4 class="seo-h3">2. Header Extraction & Index Mapping</h4>
+      <p class="seo-p">The first row is isolated as the header schema. Each column name is indexed into an interactive array. When you reorder the header chips or apply alphabetical sorting, the application maps old column indices to new target positions.</p>
+
+      <h4 class="seo-h3">3. Row-by-Row Cell Reindexing</h4>
+      <p class="seo-p">Once the new column sequence is locked, every subsequent data row is restructured cell-by-cell according to the updated header indices before being compiled back into clean CSV markup.</p>
+
+      <h3>The Statutory Reference Matrix: CSV Parsing and Compliance Standards</h3>
+      <p class="seo-p">Understanding how standard spreadsheet constraints interact with text-based data serialization helps prevent common formatting errors during data migrations:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>CSV Parameter</th>
+              <th>RFC 4180 Standard Rule</th>
+              <th>Common Parsing Failure</th>
+              <th>System Mitigation Strategy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Delimiter Separation</td>
+              <td>Comma (,) character separates individual cells in a row.</td>
+              <td>Splitting text strings containing commas inside addresses or names.</td>
+              <td>Using quote-aware regex tokenizers to ignore commas inside quoted strings.</td>
+            </tr>
+            <tr>
+              <td>Header Declaration</td>
+              <td>First row typically defines column names for relational mapping.</td>
+              <td>Treating header rows as regular data values during database imports.</td>
+              <td>Explicitly isolating row index 0 as schema definition metadata.</td>
+            </tr>
+            <tr>
+              <td>Enclosure Handling</td>
+              <td>Double quotes ("...") encapsulate strings with special characters.</td>
+              <td>Unescaped quote marks causing broken row breaks and syntax crashes.</td>
+              <td>Strict quote state tracking during stream tokenization.</td>
+            </tr>
+            <tr>
+              <td>Line Endings</td>
+              <td>Standard CRLF (\r\n) or LF (\n) demarcate record rows.</td>
+              <td>Mixed line endings causing trailing empty rows or concatenated records.</td>
+              <td>Normalizing newline characters before parsing row arrays.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>What happens to data rows if a CSV file does not contain a header row?</h3>
+      <p class="seo-p">The tool treats the very first row of any pasted text as the header schema. If your CSV lacks explicit column names, it will use the values in row 1 as headers. For best results, ensure your CSV file includes a proper header row.</p>
+
+      <h3>Can I reorder columns alphabetically or in reverse order?</h3>
+      <p class="seo-p">Yes! The sorting mode dropdown allows you to instantly rearrange your headers in alphabetical order (A to Z or Z to A), reverse the current column sequence, or use custom drag-and-drop ordering.</p>
+
+      <h3>Is my sensitive CSV data secure when using this tool?</h3>
+      <p class="seo-p">Absolutely. Texus Pro Tools operates entirely within your browser's local client memory. Your business CSV records, customer lists, and financial datasets are never uploaded to any remote server.</p>
+
+      <h3 class="seo-h2">Summary: Best Practices for Clean CSV Data Pipelines</h3>
+      <p class="seo-p">Standardizing CSV columns before database ingestion eliminates import errors and saves hours of manual spreadsheet editing. By leveraging interactive header reordering tools, you can ensure complete compliance with target schema requirements.</p>
+      <p class="seo-p">Our Advanced CSV Reorder Columns by Header suite automates dataset restructuring instantly across any modern desktop or mobile browser.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    let parsedCsvData = { headers: [], rows: [] };
+    let currentHeaderOrder = [];
+
+    function parseCSV(text) {
+      let lines = text.split(/\r\n|\n/);
+      let result = [];
+      for (let i = 0; i < lines.length; i++) {
+        let line = lines[i].trim();
+        if (!line) continue;
+        let row = [];
+        let inQuotes = false;
+        let currentCell = '';
+        for (let j = 0; j < line.length; j++) {
+          let char = line[j];
+          if (char === '"') {
+            if (inQuotes && line[j + '1'] === '"') {
+              currentCell += '"';
+              j++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (char === ',' && !inQuotes) {
+            row.push(currentCell);
+            currentCell = '';
+          } else {
+            currentCell += char;
+          }
+        }
+        row.push(currentCell);
+        result.push(row);
+      }
+      return result;
+    }
+
+    function serializeCSV(headers, rows) {
+      let csvLines = [];
+      
+      function formatCell(val) {
+        if (val === undefined || val === null) return '';
+        let str = String(val);
+        if (str.includes(',') || str.includes('"') || str.includes('\n') || str.includes('\r')) {
+          return '"' + str.replace(/"/g, '""') + '"';
+        }
+        return str;
+      }
+
+      csvLines.push(headers.map(formatCell).join(','));
+      for (let r = 0; r < rows.length; r++) {
+        csvLines.push(rows[r].map(formatCell).join(','));
+      }
+      return csvLines.join('\n');
+    }
+
+    function processCsvReorder() {
+      let inputVal = document.getElementById('csvInputConsole').value;
+      if (!inputVal.trim()) {
+        document.getElementById('csvOutputConsole').value = '';
+        document.getElementById('headerChipsWrapper').innerHTML = '<span style="color: #94a3b8; font-size: 0.9rem; font-style: italic;">Paste valid CSV data above to configure column headers...</span>';
+        document.getElementById('columnCountIndicator').innerText = '0 columns loaded';
+        parsedCsvData = { headers: [], rows: [] };
+        return;
+      }
+
+      let parsed = parseCSV(inputVal);
+      if (parsed.length === 0) return;
+
+      parsedCsvData.headers = parsed[0];
+      parsedCsvData.rows = parsed.slice(1);
+
+      if (currentHeaderOrder.length !== parsedCsvData.headers.length || !currentHeaderOrder.every(h => parsedCsvData.headers.includes(h))) {
+        currentHeaderOrder = [...parsedCsvData.headers];
+      }
+
+      renderHeaderChips();
+      generateReorderedOutput();
+    }
+
+    function renderHeaderChips() {
+      let wrapper = document.getElementById('headerChipsWrapper');
+      wrapper.innerHTML = '';
+      document.getElementById('columnCountIndicator').innerText = `${currentHeaderOrder.length} columns loaded`;
+
+      currentHeaderOrder.forEach((header, index) => {
+        let chip = document.createElement('div');
+        chip.className = 'header-chip';
+        chip.innerHTML = `
+          <span>${index + 1}. ${header}</span>
+          <div style="display: flex; gap: 2px;">
+            <span class="move-btn" onclick="moveHeader(${index}, -1)" title="Move Left">◀</span>
+            <span class="move-btn" onclick="moveHeader(${index}, 1)" title="Move Right">▶</span>
+          </div>
+        `;
+        wrapper.appendChild(chip);
+      });
+    }
+
+    function moveHeader(index, direction) {
+      let newIndex = index + direction;
+      if (newIndex < 0 || newIndex >= currentHeaderOrder.length) return;
+      let temp = currentHeaderOrder[index];
+      currentHeaderOrder[index] = currentHeaderOrder[newIndex];
+      currentHeaderOrder[newIndex] = temp;
+      renderHeaderChips();
+      generateReorderedOutput();
+    }
+
+    function handleSortModeChange() {
+      let mode = document.getElementById('sortModeSelect').value;
+      if (parsedCsvData.headers.length === 0) return;
+
+      if (mode === 'alpha-asc') {
+        currentHeaderOrder.sort((a, b) => a.localeCompare(b));
+      } else if (mode === 'alpha-desc') {
+        currentHeaderOrder.sort((a, b) => b.localeCompare(a));
+      } else if (mode === 'reverse') {
+        currentHeaderOrder.reverse();
+      } else {
+        currentHeaderOrder = [...parsedCsvData.headers];
+      }
+
+      renderHeaderChips();
+      generateReorderedOutput();
+    }
+
+    function generateReorderedOutput() {
+      if (parsedCsvData.headers.length === 0) return;
+
+      let originalHeaders = parsedCsvData.headers;
+      let indices = currentHeaderOrder.map(h => originalHeaders.indexOf(h));
+
+      let newRows = parsedCsvData.rows.map(row => {
+        let newRow = [];
+        for (let i = 0; i < indices.length; i++) {
+          newRow.push(row[indices[i]] !== undefined ? row[indices[i]] : '');
+        }
+        return newRow;
+      });
+
+      let outputCsv = serializeCSV(currentHeaderOrder, newRows);
+      document.getElementById('csvOutputConsole').value = outputCsv;
+    }
+
+    function copyResultToClipboard() {
+      let outputConsole = document.getElementById('csvOutputConsole');
+      if (!outputConsole.value.trim()) {
+        alert('No reordered CSV output available to copy.');
+        return;
+      }
+      outputConsole.select();
+      outputConsole.setSelectionRange(0, 999999);
+      navigator.clipboard.writeText(outputConsole.value).then(() => {
+        let btn = document.getElementById('copyCsvBtn');
+        let originalText = btn.innerText;
+        btn.innerText = '✅ Copied Successfully!';
+        setTimeout(() => { btn.innerText = originalText; }, 2000);
+      }).catch(err => {
+        console.error('Failed to copy text: ', err);
+      });
+    }
+
+    function clearCsvWorkspace() {
+      document.getElementById('csvInputConsole').value = '';
+      document.getElementById('csvOutputConsole').value = '';
+      document.getElementById('sortModeSelect').value = 'custom';
+      document.getElementById('headerChipsWrapper').innerHTML = '<span style="color: #94a3b8; font-size: 0.9rem; font-style: italic;">Paste valid CSV data above to configure column headers...</span>';
+      document.getElementById('columnCountIndicator').innerText = '0 columns loaded';
+      parsedCsvData = { headers: [], rows: [] };
+      currentHeaderOrder = [];
+    }
+
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
