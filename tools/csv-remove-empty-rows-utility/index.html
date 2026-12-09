@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CSV Remove Empty Rows Utility | Clean Blank CSV Lines Free</title>
+  <meta name="description" content="Effortlessly strip empty rows, blank lines, and whitespace-only delimiter records from CSV files online. Fast, secure, and client-side processing." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/csv-remove-empty-rows-utility/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSV Remove Empty Rows Utility",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "A high-performance CSV data cleansing tool that strips blank rows, empty delimiter sequences, and trailing whitespace from delimited data safely in-browser.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* DOUBLE BOX INTERACTIVE GRID SYSTEM */
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center; }
+    .panel-meta { font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: none; }
+    
+    .f-textarea-field { width: 100%; height: 260px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.95rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .mono-font-panel { font-family: 'Courier New', Courier, monospace; font-weight: 600; font-size: 0.92rem; color: #0f172a; background: #f8fafc; word-break: break-all; white-space: pre; overflow-x: auto; }
+
+    /* CONTROLS BAR */
+    .f-options-bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 14px 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; margin-bottom: 20px; }
+    .f-option-label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; color: #334155; font-weight: 600; cursor: pointer; user-select: none; }
+    .f-option-label input[type="checkbox"] { width: 16px; height: 16px; accent-color: #2563eb; cursor: pointer; }
+    .f-select-delimiter { padding: 4px 8px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; font-size: 0.85rem; color: #1e293b; font-weight: 600; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; min-width: 160px; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-download { background: #ecfdf5; border: 1px solid #a7f3d0; color: #059669; }
+    .f-btn-download:hover { background: #d1fae5; color: #047857; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* METRICS BADGE CONTAINER */
+    .f-stats-row { display: flex; gap: 16px; margin-top: 20px; padding: 14px 20px; border-radius: 14px; background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; font-size: 0.88rem; font-weight: 600; flex-wrap: wrap; }
+    .f-stats-item { display: flex; align-items: center; gap: 6px; }
+    .f-stats-value { font-weight: 800; color: #15803d; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      .f-textarea-field { height: 180px; font-size: 0.95rem; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🧹</span> CSV Remove Empty Rows Utility</div>
+    
+    <div class="f-card">
+      <!-- Options Configuration Ribbon -->
+      <div class="f-options-bar">
+        <label class="f-option-label">
+          <input type="checkbox" id="optRemoveBlankLines" checked onchange="processCsvData()">
+          Strip Pure Blank Lines
+        </label>
+        <label class="f-option-label">
+          <input type="checkbox" id="optRemoveEmptyDelimiters" checked onchange="processCsvData()">
+          Strip Empty Columns (e.g. ",,,")
+        </label>
+        <label class="f-option-label">
+          <input type="checkbox" id="optTrimWhitespace" checked onchange="processCsvData()">
+          Trim Whitespace In Fields
+        </label>
+        <label class="f-option-label">
+          Delimiter:
+          <select id="optDelimiter" class="f-select-delimiter" onchange="processCsvData()">
+            <option value=",">Comma (,)</option>
+            <option value=";">Semicolon (;)</option>
+            <option value="&#9;">Tab (\t)</option>
+            <option value="|">Pipe (|)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="rawCsvInput">
+            Input CSV Payload
+            <span class="panel-meta" id="inputMeta">0 rows</span>
+          </label>
+          <textarea id="rawCsvInput" class="f-textarea-field mono-font-panel" placeholder="Paste dirty CSV content here...&#10;id,name,email&#10;1,Jane Doe,jane@example.com&#10;&#10;2,John Smith,john@example.com&#10;,,&#10;3,Alice Roe,alice@example.com" oninput="processCsvData()"></textarea>
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="cleanedCsvOutput">
+            Sanitized CSV Result
+            <span class="panel-meta" id="outputMeta">0 rows</span>
+          </label>
+          <textarea id="cleanedCsvOutput" class="f-textarea-field mono-font-panel" placeholder="Cleaned CSV rows will appear here instantly..." readonly></textarea>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="processCsvData()">Clean CSV Rows</button>
+        <button class="f-btn f-btn-copy" id="copyResultBtn" onclick="copyCsvResult()">📋 Copy Cleaned CSV</button>
+        <button class="f-btn f-btn-download" onclick="downloadCsvFile()">💾 Download .CSV</button>
+        <button class="f-btn f-btn-clear" onclick="clearCsvWorkspace()">Clear</button>
+      </div>
+
+      <div class="f-stats-row" id="statsRow" style="display: none;">
+        <div class="f-stats-item">Original Rows: <span class="f-stats-value" id="statOriginal">0</span></div>
+        <div class="f-stats-item">• Cleaned Rows: <span class="f-stats-value" id="statCleaned">0</span></div>
+        <div class="f-stats-item">• Blank / Empty Rows Removed: <span class="f-stats-value" id="statRemoved" style="color:#b91c1c;">0</span></div>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ In-Memory RFC 4180 Parsing Sandbox:</span>
+        Your data never touches external clouds. Multiline quoted fields containing line breaks are handled safely without premature row truncation, preserving structural database record integrity completely.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Engineering Mechanics of Delimited Text Hygiene: Removing Null Rows, Hollow Commas, and Whitespace Gaps in CSV Pipelines</h2>
+      <p class="seo-p">Comma-Separated Values (CSV) remain the undisputed lingua franca of data engineering, transactional billing exports, relational database migrations, and predictive AI training corpora. Despite their global ubiquity, CSV files generated by automated third-party tools, ERP exports, legacy Excel sessions, or web scraping loops are notorious for containing structural defects. Among the most pervasive issues are phantom lines, pure whitespace rows, and orphaned rows composed exclusively of recurring delimiters such as <code>,,,</code>.</p>
+      <p class="seo-p">Ingesting uncleaned CSV files directly into production architectures like Snowflake, AWS Redshift, PostgreSQL, Google BigQuery, or pandas dataframes introduces costly execution exceptions. Pipelines can fail outright on unexpected null primary keys, miscalculate dataset cardinalities, or waste expensive compute bandwidth. This technical manual explores the anatomy of delimited data impurities, RFC 4180 compliance, parsing edge cases, and automated strategies for enterprise-grade sanitization.</p>
+
+      <div class="seo-callout">
+        <strong>The Latent Cost of Ghost Rows:</strong> An unscrubbed batch of 100,000 records containing just 3% ghost delimiter lines can skew downstream machine learning feature normalizations, trigger integrity-constraint violations in relational SQL loads, and waste millions of micro-partition compute cycles.
+      </div>
+
+      <h3 class="seo-h2">Classification of CSV Empty Record Anomalies</h3>
+      <p class="seo-p">To understand why simple newline splitting fails in mission-critical applications, one must dissect how different software environments generate empty rows:</p>
+
+      <h4 class="seo-h3">1. Pure Blank Lines (Consecutive Line Terminators)</h4>
+      <p class="seo-p">Commonly produced by text editors or uncoordinated concatenation scripts (e.g., merging CSV partitions with shell commands like <code>cat *.csv &gt; all.csv</code>). These manifest as immediate consecutive Carriage Return (CR) and Line Feed (LF) byte sequences without any intermediate characters (<code>\r\n\r\n</code>).</p>
+
+      <h4 class="seo-h3">2. Hollow Delimiter Sequences</h4>
+      <p class="seo-p">Generated when spreadsheets (such as Microsoft Excel or Apple Numbers) allocate row boundaries across empty cells to preserve column grids. If an empty row across a five-column table is exported, it renders as <code>,,,,</code>. While syntactically valid CSV, it represents an empty data entity containing zero payload.</p>
+
+      <h4 class="seo-h3">3. Whitespace-Padded Delimiter Rows</h4>
+      <p class="seo-p">Export systems often pad fixed-width records before converting them to CSV, yielding rows like <code>  ,   ,  </code>. Standard regex cleaners looking strictly for consecutive commas overlook these lines, causing them to leak into analytical warehouses as strings of literal blank characters rather than true SQL <code>NULL</code> values.</p>
+
+      <h4 class="seo-h3">4. Trailing End-of-File (EOF) Line Feeds</h4>
+      <p class="seo-p">UNIX text conventions mandate that a valid file terminates with a newline character. However, standard CSV parsers without strict delimiter boundaries frequently interpret that final byte as the initiation of a new, empty record containing null fields.</p>
+
+      <h3 class="seo-h2">Architectural Comparison: Empty Record Profiles & Resolution Matrix</h3>
+      <p class="seo-p">The following matrix details how standard CSV processing systems treat distinct forms of blank entries, along with their associated ingestion hazards and our utility's automated mitigation pattern:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Row Defect Signature</th>
+              <th>Raw Token Byte Representation</th>
+              <th>Downstream Risk (PostgreSQL / Pandas / BigQuery)</th>
+              <th>Cleansing Strategy Applied</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pure Empty Line</td>
+              <td><code>\n</code> or <code>\r\n</code></td>
+              <td>PostgreSQL <code>COPY</code> command throws syntax format mismatch or unexpected end-of-input.</td>
+              <td>Line terminator bypassed immediately via line buffer scanner.</td>
+            </tr>
+            <tr>
+              <td>Empty Commas</td>
+              <td><code>,,,</code></td>
+              <td>Ingested as a row of empty strings (<code>""</code>); distorts average metrics and auto-increment keys.</td>
+              <td>Fields evaluated across active delimiter; purged if all fields contain zero characters.</td>
+            </tr>
+            <tr>
+              <td>Whitespace Commas</td>
+              <td><code>  ,   , </code></td>
+              <td>Prevents SQL foreign key joins by storing dirty space strings instead of database NULLs.</td>
+              <td>Whitespace stripped from fields; entire row pruned if remaining tokens are blank.</td>
+            </tr>
+            <tr>
+              <td>Multiline Quoted String</td>
+              <td><code>"Data\nMore Data",val</code></td>
+              <td>Naive line-by-line regex split destroys the record, splitting it into two corrupted fragments.</td>
+              <td>RFC 4180 quote-state awareness protects internal newlines from deletion.</td>
+            </tr>
+            <tr>
+              <td>Trailing EOF Blank</td>
+              <td><code>val1,val2\n</code></td>
+              <td>Pandas <code>read_csv</code> creates a phantom final record with <code>NaN</code> values across all series.</td>
+              <td>Output normalized with a clean terminal EOF without dangling blank lines.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">The RFC 4180 Challenge: Why Naive Regex Fails</h3>
+      <p class="seo-p">The most frequent mistake in CSV engineering is treating a CSV file as a standard flat text file using a naive regular expression like <code>s/^\s*$,,//g</code>. Under RFC 4180 specifications, a single CSV record can legitimately span multiple lines if a text field is enclosed in double quotation marks:</p>
+      
+      <div class="seo-callout">
+        <code>101,"Warehouse Address<br>&nbsp;&nbsp;&nbsp;&nbsp;Building 4B<br><br>&nbsp;&nbsp;&nbsp;&nbsp;Sector 12",Active</code>
+      </div>
+
+      <p class="seo-p">Notice the blank line inside the quotation marks above. A naive line-by-line cleaner would identify that middle empty space as a blank line and delete it, permanently corrupting the internal address formatting and invalidating the integrity of the closing quote. Our CSV Remove Empty Rows Utility leverages a lexical state machine that tracks quote parity. It distinguishes between a structural row break and a textual newline encased inside an active quotation boundary, ensuring your complex textual data remains completely intact.</p>
+
+      <h3 class="seo-h2">Step-by-Step Guide: Optimizing Delimited Datasets</h3>
+      <ol class="seo-list">
+        <li><strong>Paste or Drag Your Data:</strong> Input your comma-, semicolon-, or tab-delimited text into the primary console.</li>
+        <li><strong>Configure Granular Flags:</strong> Keep <em>Strip Pure Blank Lines</em> and <em>Strip Empty Columns</em> enabled to remove both literal blank breaks and orphaned delimiter sequences.</li>
+        <li><strong>Select Your Delimiter:</strong> Match the internal separator (Comma, Semicolon, Tab, or Pipe) to ensure multi-column empty checks evaluate accurately.</li>
+        <li><strong>Inspect Live Metrics:</strong> Instantly inspect the real-time counters showing your original line volume, verified clean row count, and the exact volume of purged ghost records.</li>
+        <li><strong>Export or Copy:</strong> Use the single-click clipboard copy for fast code injection, or click <em>Download .CSV</em> to save a pristine, production-ready file to your filesystem.</li>
+      </ol>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ)</h3>
+
+      <h4 class="seo-h3">Does this tool alter my column header row?</h4>
+      <p class="seo-p">No. As long as your column header contains at least one non-whitespace character, it is safely preserved. The tool only discards records where every column within the specified delimiter contains zero meaningful payload.</p>
+
+      <h4 class="seo-h3">Will removing empty rows shift my column alignments?</h4>
+      <p class="seo-p">Never. The tool operates exclusively on the row axis (Y-axis). It prunes vertical indices without altering the horizontal delimiter sequence or schema of surviving records.</p>
+
+      <h4 class="seo-h3">Is my confidential corporate or customer data secure?</h4>
+      <p class="seo-p">Yes, 100%. Texus Pro Tools runs this utility client-side directly within your browser's V8 or JavaScriptCore runtime engine. No text, financial records, email addresses, or proprietary tokens are ever uploaded to an external server or third-party API.</p>
+
+      <h4 class="seo-h3">What happens if a field has double quotes with spaces like `""` or `" "`?</h4>
+      <p class="seo-p">When <em>Trim Whitespace In Fields</em> is active, our parser evaluates quoted spaces as empty tokens. If all other fields in that row are similarly empty, the line is classified as a phantom record and safely eliminated.</p>
+
+      <h3 class="seo-h2">Summary: Professional Data Hygiene with Texus Pro Tools</h3>
+      <p class="seo-p">Ensuring high data fidelity before ingestion reduces computational overhead, eliminates pipeline runtime exceptions, and guarantees analytical models operate on valid observations. Whether prepping large datasets for machine learning, cleaning customer CRM exports, or repairing broken spreadsheet outputs, the CSV Remove Empty Rows Utility provides the precision, privacy, and speed required for enterprise workflows.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    /**
+     * RFC 4180 Compliant CSV Lexer & Sanitizer Engine
+     */
+    function parseCsvToRecords(text, delimiter) {
+      const records = [];
+      let currentRecord = [];
+      let currentField = '';
+      let insideQuotes = false;
+      
+      const len = text.length;
+      for (let i = 0; i < len; i++) {
+        const char = text[i];
+        const nextChar = (i + 1 < len) ? text[i + 1] : '';
+
+        if (char === '"') {
+          if (insideQuotes && nextChar === '"') {
+            // Escaped quote: "" -> "
+            currentField += '"';
+            i++; // Skip the second quote
+          } else {
+            // Toggle quote boundary
+            insideQuotes = !insideQuotes;
+            currentField += '"';
+          }
+        } else if (char === delimiter && !insideQuotes) {
+          // Field boundary reached
+          currentRecord.push(currentField);
+          currentField = '';
+        } else if ((char === '\r' || char === '\n') && !insideQuotes) {
+          // Record boundary reached
+          if (char === '\r' && nextChar === '\n') {
+            i++; // Handle CRLF
+          }
+          currentRecord.push(currentField);
+          records.push(currentRecord);
+          currentRecord = [];
+          currentField = '';
+        } else {
+          currentField += char;
+        }
+      }
+
+      // Append terminal residual buffer
+      if (currentField !== '' || currentRecord.length > 0) {
+        currentRecord.push(currentField);
+        records.push(currentRecord);
+      }
+
+      return records;
+    }
+
+    /**
+     * Determines whether a field is considered empty under active settings
+     */
+    function isFieldBlank(field, trimActive) {
+      let val = field;
+      if (trimActive) {
+        val = val.trim();
+        // Check for empty quotes e.g. "" or "   "
+        if (val.startsWith('"') && val.endsWith('"') && val.length >= 2) {
+          val = val.slice(1, -1).trim();
+        }
+      }
+      return val.length === 0;
+    }
+
+    /**
+     * Primary CSV Sanitization Pipeline
+     */
+    function processCsvData() {
+      const rawInput = document.getElementById('rawCsvInput').value;
+      const delimiter = document.getElementById('optDelimiter').value;
+      const removeBlankLines = document.getElementById('optRemoveBlankLines').checked;
+      const removeEmptyDelimiters = document.getElementById('optRemoveEmptyDelimiters').checked;
+      const trimWhitespace = document.getElementById('optTrimWhitespace').checked;
+
+      const outputConsole = document.getElementById('cleanedCsvOutput');
+      const inputMeta = document.getElementById('inputMeta');
+      const outputMeta = document.getElementById('outputMeta');
+      const statsRow = document.getElementById('statsRow');
+
+      if (!rawInput) {
+        outputConsole.value = '';
+        inputMeta.textContent =
