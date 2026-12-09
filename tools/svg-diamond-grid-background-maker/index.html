@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SVG Diamond Grid Background Maker | Generate Custom Geometric Patterns</title>
+  <meta name="description" content="Generate custom SVG diamond grid and isometric background patterns instantly. Customize stroke color, grid scale, line opacity, and copy clean CSS or SVG code." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/svg-diamond-grid-background-maker/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SVG Diamond Grid Background Maker",
+    "operatingSystem": "Web",
+    "applicationCategory": "DeveloperApplication",
+    "description": "An advanced vector background generation tool for creating custom diamond grid, isometric, and geometric patterns with live CSS export.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* TOOL SPECIFIC LAYOUT: PREVIEW + CONTROLS */
+    .grid-workspace { display: grid; grid-template-columns: 1fr 360px; gap: 30px; margin-bottom: 25px; align-items: start; }
+    @media (max-width: 900px) { .grid-workspace { grid-template-columns: 1fr; } }
+
+    .preview-container { display: flex; flex-direction: column; gap: 12px; }
+    .preview-box { width: 100%; height: 400px; border-radius: 16px; border: 2px solid #e2e8f0; position: relative; overflow: hidden; background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 16px 16px; display: flex; align-items: center; justify-content: center; transition: background-color 0.2s; }
+    .preview-inner { width: 100%; height: 100%; position: absolute; top: 0; left: 0; background-repeat: repeat; }
+
+    .controls-panel { display: flex; flex-direction: column; gap: 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; box-sizing: border-box; }
+    .control-group { display: flex; flex-direction: column; gap: 6px; }
+    .control-group label { font-size: 0.8rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center; }
+    .control-group label span { font-size: 0.85rem; color: #2563eb; font-weight: 800; }
+    
+    .f-input, .f-select { width: 100%; padding: 10px 14px; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 0.95rem; font-family: inherit; color: #1e293b; outline: none; transition: border-color 0.2s; box-sizing: border-box; }
+    .f-input:focus, .f-select:focus { border-color: #2563eb; }
+    .f-range { width: 100%; cursor: pointer; accent-color: #2563eb; }
+    .color-picker-wrap { display: flex; gap: 8px; align-items: center; }
+    .color-picker-wrap input[type="color"] { -webkit-appearance: none; border: none; width: 36px; height: 36px; border-radius: 8px; cursor: pointer; background: none; }
+    .color-picker-wrap input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    .color-picker-wrap input[type="color"]::-webkit-color-swatch { border: 2px solid #e2e8f0; border-radius: 8px; }
+
+    /* OUTPUT CODE PANELS */
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    @media (max-width: 768px) { .f-io-grid { grid-template-columns: 1fr; } }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-textarea-field { width: 100%; height: 140px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.9rem; font-family: 'Courier New', Courier, monospace; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.4; word-break: break-all; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .preview-box { height: 280px; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>💠</span> SVG Diamond Grid Background Maker</div>
+    
+    <div class="f-card">
+      <div class="grid-workspace">
+        <!-- Live Preview -->
+        <div class="preview-container">
+          <label style="font-size: 0.8rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Live Viewport Background Preview</label>
+          <div class="preview-box" id="previewBox">
+            <div class="preview-inner" id="previewInner"></div>
+          </div>
+        </div>
+
+        <!-- Controls Sidebar -->
+        <div class="controls-panel">
+          <div class="control-group">
+            <label>Grid Scale / Size <span id="valSize">40px</span></label>
+            <input type="range" id="gridSize" class="f-range" min="16" max="120" value="40" step="4" oninput="updateGenerator()">
+          </div>
+
+          <div class="control-group">
+            <label>Stroke Width <span id="valStroke">1px</span></label>
+            <input type="range" id="strokeWidth" class="f-range" min="0.5" max="5" value="1" step="0.5" oninput="updateGenerator()">
+          </div>
+
+          <div class="control-group">
+            <label>Line Opacity <span id="valOpacity">25%</span></label>
+            <input type="range" id="strokeOpacity" class="f-range" min="5" max="100" value="25" step="5" oninput="updateGenerator()">
+          </div>
+
+          <div class="control-group">
+            <label>Grid Stroke Color</label>
+            <div class="color-picker-wrap">
+              <input type="color" id="strokeColor" value="#2563eb" oninput="updateGenerator()">
+              <input type="text" id="strokeColorText" class="f-input" value="#2563eb" oninput="syncColorInput(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Background Fill</label>
+            <div class="color-picker-wrap">
+              <input type="color" id="bgColor" value="#ffffff" oninput="updateGenerator()">
+              <input type="text" id="bgColorText" class="f-input" value="#ffffff" oninput="syncBgColorInput(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label>Pattern Variant</label>
+            <select id="patternVariant" class="f-select" onchange="updateGenerator()">
+              <option value="diamond">Classic Diamond Grid</option>
+              <option value="isometric">Isometric 3D Grid</option>
+              <option value="rhombus">Dense Rhombus Weave</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Output Code Boxes -->
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="cssOutput">Generated CSS Background Rule</label>
+          <textarea id="cssOutput" class="f-textarea-field" readonly></textarea>
+          <div class="f-action-strip" style="margin-top: 8px;">
+            <button class="f-btn f-btn-copy" onclick="copyCode('cssOutput', this)">📋 Copy CSS</button>
+          </div>
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="svgOutput">Raw SVG Data URI / Code</label>
+          <textarea id="svgOutput" class="f-textarea-field" readonly></textarea>
+          <div class="f-action-strip" style="margin-top: 8px;">
+            <button class="f-btn f-btn-copy" onclick="copyCode('svgOutput', this)">📋 Copy SVG Code</button>
+          </div>
+        </div>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ High-Performance Vector Rendering:</span>
+        All background patterns are generated client-side using scalable vector graphics encoded safely into URIs, ensuring zero runtime latency and crisp retina-display fidelity.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Geometry of Digital Web Design: Mastering SVG Diamond Grid Backgrounds and Isometric Patterns</h2>
+      <p class="seo-p">Creating visually engaging user interfaces often relies on subtle background textures that add depth without distracting from primary content. Among geometric layouts, diamond grids, isometric lattices, and rhombus weaves stand out for their mathematical precision, modern aesthetic, and architectural elegance. Whether you are designing a sleek SaaS landing page, a dark-mode developer dashboard, or a high-converting portfolio, incorporating structured vector backgrounds elevates the perceived quality of your application.</p>
+      <p class="seo-p">This comprehensive technical manual explores the mechanics of Scalable Vector Graphics (SVG) data URI background generation, analyzes the performance advantages of vector textures over raster PNG bitmaps, and provides professional insights into styling modern web applications with geometric precision.</p>
+
+      <div class="seo-callout">
+        <strong>The Vector Advantage:</strong> Unlike static JPEG or PNG textures that blur on high-DPI Retina displays or bloat page weight with heavy file sizes, SVG background patterns scale infinitely while remaining under a few hundred bytes of compressed code.
+      </div>
+
+      <h3 class="seo-h2">The Technical Architecture: SVG Data URIs and CSS Backgrounds</h3>
+      <p class="seo-p">Modern web browsers allow developers to inject SVG code directly into CSS `background-image` properties using base64 encoding or URL-encoded strings. This architectural approach delivers several key benefits:</p>
+
+      <h4 class="seo-h3">1. Zero HTTP Roundtrips</h4>
+      <p class="seo-p">Because the SVG markup lives entirely within your CSS stylesheet or inline styles, the browser renders the pattern instantly upon parsing the CSSOM, eliminating external asset requests and preventing layout shifts.</p>
+
+      <h4 class="seo-h3">2. Dynamic Customization &amp; Scalability</h4>
+      <p class="seo-p">SVG patterns utilize vector paths (`&lt;path&gt;`, `&lt;polygon&gt;`, `&lt;line&gt;`) defined on a coordinate grid. Changing colors, stroke weights, or scaling dimensions requires only minor adjustments to XML attributes.</p>
+
+      <h4 class="seo-h3">3. Seamless Tiling with ViewBox Geometry</h4>
+      <p class="seo-p">By defining precise `viewBox` dimensions and configuring repeating tile coordinates, vectors tile infinitely across viewports of any width or height without visible seams or alignment artifacts.</p>
+
+      <h3>The Statutory Reference Matrix: Geometric Background Properties Comparison</h3>
+      <p class="seo-p">Evaluating texture formats helps frontend engineers select the optimal tool for performance and design fidelity:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Performance &amp; Design Metric</th>
+              <th>SVG Data URI Background</th>
+              <th>Raster PNG / JPEG Pattern</th>
+              <th>CSS Linear Gradient Grid</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>File Size Footprint</td>
+              <td><b>Extremely Low (&lt; 1 KB)</b></td>
+              <td>Moderate to High (10 KB - 50 KB)</td>
+              <td>Zero external files (Pure CSS)</td>
+            </tr>
+            <tr>
+              <td>Retina / High-DPI Clarity</td>
+              <td><b>Infinite vector sharpness</b></td>
+              <td>Requires @2x / @3x assets</td>
+              <td>Crisp mathematical rendering</td>
+            </tr>
+            <tr>
+              <td>Color Customization</td>
+              <td><b>Instant via CSS / HEX update</b></td>
+              <td>Requires generating new image files</td>
+              <td>Easily adjustable via code</td>
+            </tr>
+            <tr>
+              <td>Geometric Complexity</td>
+              <td><b>Advanced diamonds, isometric 3D</b></td>
+              <td>Limited by raster grid resolution</td>
+              <td>Restricted to orthogonal grids</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Diagnostic Segment</h3>
+
+      <h3>How do I apply the generated CSS background to my website container?</h3>
+      <p class="seo-p">Simply copy the generated CSS rule from the left output box and paste it directly into your target element's stylesheet class (e.g., `.hero-section { background-image: url(...); }`). Ensure your container has sufficient dimensions or padding to showcase the pattern.</p>
+
+      <h3>Will these background patterns affect mobile device performance?</h3>
+      <p class="seo-p">Not at all. SVG patterns rendered via CSS data URIs are extremely lightweight and consume negligible GPU/CPU resources compared to heavy image files or complex JavaScript canvas particles.</p>
+
+      <h3>Are my customized design parameters stored on external servers?</h3>
+      <p class="seo-p">Your privacy is fully protected. All SVG generation, color adjustments, and string encodings happen entirely inside your browser's local memory. No design data is ever transmitted to external servers.</p>
+
+      <h3 class="seo-h2">Summary: Best Practices for Geometric Web Backgrounds</h3>
+      <p class="seo-p">To achieve professional visual hierarchy, keep background stroke opacities between 15% and 35% so that foreground text, buttons, and cards remain perfectly legible. Use consistent grid scales across related interface sections to maintain design harmony throughout your web application.</p>
+      <p class="seo-p">Our SVG Diamond Grid Background Maker automates vector math and URI encoding instantly, empowering you to generate production-ready background assets in seconds.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    // Tool Specific Logic for SVG Diamond Grid Background Maker
+    function hexToRgba(hex, opacityPercent) {
+      let c = hex.replace('#','');
+      if(c.length === 3) c = c.split('').map(x => x + x).join('');
+      const num = parseInt(c, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      const a = (opacityPercent / 100).toFixed(2);
+      return `rgba(${r}, ${g}, ${b}, ${a})`;
+    }
+
+    function syncColorInput(val) {
+      if(/^#[0-9A-F]{6}$/i.test(val)) {
+        document.getElementById('strokeColor').value = val;
+        updateGenerator();
+      }
+    }
+
+    function syncBgColorInput(val) {
+      if(/^#[0-9A-F]{6}$/i.test(val)) {
+        document.getElementById('bgColor').value = val;
+        updateGenerator();
+      }
+    }
+
+    function updateGenerator() {
+      const size = parseInt(document.getElementById('gridSize').value);
+      const stroke = parseFloat(document.getElementById('strokeWidth').value);
+      const opacity = parseInt(document.getElementById('strokeOpacity').value);
+      const colorHex = document.getElementById('strokeColor').value;
+      const bgHex = document.getElementById('bgColor').value;
+      const variant = document.getElementById('patternVariant').value;
+
+      document.getElementById('valSize').textContent = size + 'px';
+      document.getElementById('valStroke').textContent = stroke + 'px';
+      document.getElementById('valOpacity').textContent = opacity + '%';
+      document.getElementById('strokeColorText').value = colorHex;
+      document.getElementById('bgColorText').value = bgHex;
+
+      const strokeRgba = hexToRgba(colorHex, opacity);
+
+      let svgContent = '';
+      let viewBoxW = size;
+      let viewBoxH = size;
+
+      if (variant === 'diamond') {
+        viewBoxH = size * 1.5;
+        svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="${viewBoxW}" height="${viewBoxH}" viewBox="0 0 ${viewBoxW} ${viewBoxH}"><path d="M ${viewBoxW/2} 0 L ${viewBoxW} ${viewBoxH/2} L ${viewBoxW/2} ${viewBoxH} L 0 ${viewBoxH/2} Z" fill="none" stroke="${strokeRgba}" stroke-width="${stroke}"/></svg>`;
+      } else if (variant === 'isometric') {
+        viewBoxH = Math.round(size * 1.732);
+        svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${viewBoxH}" viewBox="0 0 ${size} ${viewBoxH}"><g fill="none" stroke="${strokeRgba}" stroke-width="${stroke}"><path d="M0 0 L${size} ${viewBoxH} M${size} 0 L0 ${viewBoxH} M0 ${viewBoxH/2} L${size} ${viewBoxH/2}"/></g></svg>`;
+      } else if (variant === 'rhombus') {
+        viewBoxH = size * 2;
+        svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${viewBoxH}" viewBox="0 0 ${size} ${viewBoxH}"><path d="M${size/2} 0 L${size} ${size/2} L${size/2} ${size} L0 ${size/2} Z M${size/2} ${size} L${size} ${size*1.5} L${size/2} ${viewBoxH} L0 ${size*1.5} Z" fill="none" stroke="${strokeRgba}" stroke-width="${stroke}"/></svg>`;
+      }
+
+      // Encode SVG for CSS Data URI
+      const encodedSvg = encodeURIComponent(svgContent)
+        .replace(/'/g, '%27')
+        .replace(/"/g, '%22');
+
+      const cssBgRule = `background-color: ${bgHex};\nbackground-image: url("data:image/svg+xml,${encodedSvg}");`;
+      
+      document.getElementById('cssOutput').value = cssBgRule;
+      document.getElementById('svgOutput').value = svgContent;
+
+      // Update Preview Box
+      const previewBox = document.getElementById('previewBox');
+      const previewInner = document.getElementById('previewInner');
+      previewBox.style.backgroundColor = bgHex;
+      previewInner.style.backgroundImage = `url("data:image/svg+xml,${encodedSvg}")`;
+    }
+
+    function copyCode(elementId, btn) {
+      const textarea = document.getElementById(elementId);
+      textarea.select();
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        const originalText = btn.textContent;
+        btn.textContent = '✅ Copied Successfully!';
+        setTimeout(() => { btn.textContent = originalText; }, 2000);
+      });
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateGenerator();
+    });
+
+    // Site Headers and Footers Loader
+    const basePath = window.location.origin;
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
