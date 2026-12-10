@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Color Alpha Transparency Hex Appender | Online 8-Digit Hex Converter</title>
+  <meta name="description" content="Convert 6-digit hex color codes to 8-digit RGBA hex with instant alpha transparency adjustment, percentage sliders, and live visual preview." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/color-alpha-transparency-hex-appender/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Color Alpha Transparency Hex Appender Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced color conversion utility to append alpha transparency hex values onto standard 6-digit web hex codes instantly.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* APP SPECIFIC LAYOUT */
+    .color-app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 25px; }
+    .color-control-group { display: flex; flex-direction: column; gap: 14px; }
+    .input-row { display: flex; gap: 10px; align-items: center; }
+    .color-input-picker { width: 50px; height: 50px; border: 2px solid #e2e8f0; border-radius: 12px; cursor: pointer; background: none; padding: 0; }
+    .text-input-field { flex: 1; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 14px; font-size: 1.1rem; font-family: 'Courier New', Courier, monospace; font-weight: 700; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .text-input-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    .slider-group { display: flex; flex-direction: column; gap: 6px; background: #f8fafc; padding: 16px; border-radius: 14px; border: 1px solid #e2e8f0; }
+    .slider-header { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 700; color: #475569; }
+    .range-slider { width: 100%; accent-color: #2563eb; cursor: pointer; height: 6px; }
+
+    .preview-box-container { display: flex; flex-direction: column; gap: 12px; }
+    .preview-stage { width: 100%; height: 180px; border-radius: 16px; border: 2px solid #e2e8f0; position: relative; overflow: hidden; background-image: linear-gradient(45deg, #cbd5e1 25%, transparent 25%), linear-gradient(-45deg, #cbd5e1 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #cbd5e1 75%), linear-gradient(-45deg, transparent 75%, #cbd5e1 75%); background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0px; background-color: #f1f5f9; display: flex; align-items: center; justify-content: center; }
+    .preview-color-fill { width: 100%; height: 100%; position: absolute; top: 0; left: 0; transition: background-color 0.1s ease; }
+    .preview-label { position: relative; z-index: 2; background: rgba(15, 23, 42, 0.75); color: #ffffff; padding: 6px 14px; border-radius: 8px; font-family: 'Courier New', Courier, monospace; font-weight: 700; font-size: 0.95rem; backdrop-filter: blur(4px); }
+
+    .results-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 15px; }
+    .result-row { display: flex; justify-content: space-between; align-items: center; background: #f1f5f9; padding: 12px 16px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .result-row span { font-size: 0.85rem; font-weight: 700; color: #475569; text-transform: uppercase; }
+    .result-code { font-family: 'Courier New', Courier, monospace; font-weight: 700; font-size: 1.05px; color: #0f172a; font-size: 1rem; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 20px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+      .color-app-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🎨</span> Color Alpha Transparency Hex Appender</div>
+    
+    <div class="f-card">
+      <div class="color-app-grid">
+        <div class="color-control-group">
+          <label for="hexInput" style="font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Base Hex Code & Color Picker</label>
+          <div class="input-row">
+            <input type="color" id="colorPicker" class="color-input-picker" value="#2563eb" oninput="syncColorPickerToText()">
+            <input type="text" id="hexInput" class="text-input-field" value="#2563eb" placeholder="#2563eb or 2563eb" oninput="syncTextToColorPicker()">
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-header">
+              <span>Alpha Transparency Level</span>
+              <span id="alphaValueDisplay">100% (FF)</span>
+            </div>
+            <input type="range" id="alphaRange" class="range-slider" min="0" max="100" value="100" oninput="updateAlphaFromSlider()">
+          </div>
+
+          <div class="slider-group" style="margin-top: 4px;">
+            <div class="slider-header">
+              <span>Hex Opacity Byte (00 - FF)</span>
+              <span id="alphaHexDisplay">FF</span>
+            </div>
+            <input type="text" id="alphaHexInput" class="text-input-field" style="font-size: 0.95rem; padding: 8px 12px; height: 40px;" value="FF" maxlength="2" oninput="updateAlphaFromHexInput()">
+          </div>
+        </div>
+
+        <div class="preview-box-container">
+          <label style="font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Live Visual Composite Preview</label>
+          <div class="preview-stage">
+            <div id="previewFill" class="preview-color-fill"></div>
+            <div id="previewTextHex" class="preview-label">#2563ebff</div>
+          </div>
+
+          <div class="results-grid">
+            <div class="result-row">
+              <span>8-Digit Hex (CSS)</span>
+              <span id="res8Hex" class="result-code">#2563ebff</span>
+            </div>
+            <div class="result-row">
+              <span>RGBA Notation</span>
+              <span id="resRgba" class="result-code">rgba(37, 99, 235, 1.00)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="copyResultHex()">📋 Copy 8-Digit Hex</button>
+        <button class="f-btn f-btn-copy" onclick="copyResultRgba()">📋 Copy RGBA String</button>
+        <button class="f-btn f-btn-clear" onclick="resetColorApp()">Reset</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Modern CSS 8-Digit Hex Architecture:</span>
+        Appending alpha transparency hex codes to 6-digit RGB values creates a robust 8-character hexadecimal code (`#RRGGBBAA`) supported universally across modern web browsers and design software.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering Color Alpha Transparency Hex Appending: 8-Digit Hex Codes, RGBA Interpolation, and Cross-Platform UI Styling Standards</h2>
+      <p class="seo-p">Designing professional web interfaces, mobile applications, and multi-platform digital assets requires precise control over color opacity and alpha transparency levels. While traditional web development relied heavily on CSS `rgba()` function wrappers or opacity property layers which cascade down to child elements, modern CSS specifications fully support 8-digit hexadecimal color codes (`#RRGGBBAA`). By appending a two-character hexadecimal alpha byte directly onto a standard 6-digit hex color code, frontend engineers and UI/UX designers achieve exact opacity control without altering element DOM hierarchy or writing verbose function declarations.</p>
+      <p class="seo-p">This extensive computing manual explores the mathematical foundations of hex-to-alpha conversions, reviews opacity percentage scaling matrices, analyzes browser rendering optimization techniques, and outlines best practices for implementing transparent color tokens in CSS, Tailwind, and design systems.</p>
+
+      <div class="seo-callout">
+        <strong>The Alpha Hex Transposition Factor:</strong> Standard 6-digit hex values define Red, Green, and Blue channels using values from `00` to `FF`. Appending an eighth character pair extends this notation to encode opacity, where `00` represents complete transparency and `FF` represents 100% solid opacity.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Mathematics of Hexadecimal Opacity Bytes</h3>
+      <p class="seo-p">When converting percentage sliders or decimal opacity values into hexadecimal transparency suffixes, developers must map a base-10 scale (0 to 100) or float scale (0.0 to 1.0) into a base-16 hexadecimal byte (0 to 255 decimal equivalents):</p>
+
+      <h4 class="seo-h3">1. Percentage to Decimal Byte Calculation</h4>
+      <p class="seo-p">To convert an opacity percentage (e.g., 75%) into its corresponding decimal byte value, the application multiplies the percentage by 255: `0.75 × 255 = 191.25`. Rounding this figure yields `191`. Converting 191 to base-16 hexadecimal (`191 / 16 = 11 remainder 15`) produces the hex byte `BF`.</p>
+
+      <h4 class="seo-h3">2. Standardized Shorthand Mapping</h4>
+      <p class="seo-p">Common UI opacity milestones map cleanly onto predictable two-digit hexadecimal codes. For instance, 50% opacity equals `80` in hex (`128` decimal), 25% opacity translates to `40` (`64` decimal), and 10% opacity equals `1A` (`26` decimal).</p>
+
+      <h4 class="seo-h3">3. Standalone Client-Side Execution</h4>
+      <p class="seo-p">Our Color Alpha Transparency Hex Appender operates entirely within your browser's local JavaScript engine. No color palettes or design tokens are transmitted to external servers, guaranteeing lightning-fast performance and total data privacy.</p>
+
+      <h3>The Statutory Reference Matrix: Opacity Percentage to Hex Byte Translation Map</h3>
+      <p class="seo-p">Understanding how transparency percentages translate into 8-digit hex suffixes and RGBA values is crucial for clean code styling and cross-browser consistency:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Opacity Percentage</th>
+              <th>Decimal Float Value</th>
+              <th>Hex Alpha Byte</th>
+              <th>Example 8-Digit Hex (#2563EB)</th>
+              <th>CSS RGBA Equivalent</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>100% (Opaque)</td>
+              <td>1.00</td>
+              <td>`FF`</td>
+              <td>`#2563ebff`</td>
+              <td>`rgba(37, 99, 235, 1.00)`</td>
+            </tr>
+            <tr>
+              <td>85%</td>
+              <td>0.85</td>
+              <td>`D9`</td>
+              <td>`#2563ebd9`</td>
+              <td>`rgba(37, 99, 235, 0.85)`</td>
+            </tr>
+            <tr>
+              <td>75%</td>
+              <td>0.75</td>
+              <td>`BF`</td>
+              <td>`#2563ebbf`</td>
+              <td>`rgba(37, 99, 235, 0.75)`</td>
+            </tr>
+            <tr>
+              <td>50% (Translucent)</td>
+              <td>0.50</td>
+              <td>`80`</td>
+              <td>`#2563eb80`</td>
+              <td>`rgba(37, 99, 235, 0.50)`</td>
+            </tr>
+            <tr>
+              <td>25%</td>
+              <td>0.25</td>
+              <td>`40`</td>
+              <td>`#2563eb40`</td>
+              <td>`rgba(37, 99, 235, 0.25)`</td>
+            </tr>
+            <tr>
+              <td>10%</td>
+              <td>0.10</td>
+              <td>`1A`</td>
+              <td>`#2563eb1a`</td>
+              <td>`rgba(37, 99, 235, 0.10)`</td>
+            </tr>
+            <tr>
+              <td>0% (Transparent)</td>
+              <td>0.00</td>
+              <td>`00`</td>
+              <td>`#2563eb00`</td>
+              <td>`rgba(37, 99, 235, 0.00)`</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>Do all web browsers support 8-digit hex color codes?</h3>
+      <p class="seo-p">Yes! 8-digit hexadecimal color notation (`#RRGGBBAA`) is fully supported across all modern browsers including Chrome, Safari, Firefox, Edge, and mobile web engines. Support was standardized universally following CSS Color Module Level 4 specifications.</p>
+
+      <h3>What is the difference between CSS opacity and 8-digit hex transparency?</h3>
+      <p class="seo-p">The CSS `opacity` property alters the transparency of an entire element and all of its child nodes, causing text inside a transparent container to inherit the faded opacity. In contrast, 8-digit hex codes and `rgba()` affect only the specific color property (such as `background-color` or `color`), leaving child text and borders completely crisp and unaffected.</p>
+
+      <h3>How can I convert a 3-digit hex code before appending transparency?</h3>
+      <p class="seo-p">Shorthand 3-digit hex codes (such as `#0af`) must first be expanded into their 6-digit equivalent (`#00aaff`) before appending an alpha transparency byte. Our tool automatically handles shorthand parsing and normalization in real time.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Color Token Management</h3>
+      <p class="seo-p">To maintain clean, scalable stylesheets, leverage 8-digit hex color tokens for UI overlays, hover states, and drop shadows. By eliminating verbose `rgba()` function declarations, stylesheets become more compact and easier to maintain across large engineering teams.</p>
+      <p class="seo-p">Our Color Alpha Transparency Hex Appender automates the complete calculation pipeline instantly, giving you precise control over your web design palettes across all desktop and mobile viewports.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    // Core Application Logic for Color Alpha Transparency Hex Appender
+    function sanitizeHex(input) {
+      let clean = input.trim().replace(/^#/, '');
+      if (clean.length === 3) {
+        clean = clean.split('').map(char => char + char).join('');
+      }
+      if (clean.length >= 6) {
+        clean = clean.substring(0, 6);
+      }
+      return /^[0-9A-Fa-f]{6}$/.test(clean) ? clean : '2563eb';
+    }
+
+    function hexToRgbObj(hex) {
+      let bigint = parseInt(hex, 16);
+      let r = (bigint >> 16) & 255;
+      let g = (bigint >> 8) & 255;
+      let b = bigint & 255;
+      return { r, g, b };
+    }
+
+    function updateColorApp() {
+      const textInput = document.getElementById('hexInput');
+      const colorPicker = document.getElementById('colorPicker');
+      const alphaRange = document.getElementById('alphaRange');
+      const alphaHexInput = document.getElementById('alphaHexInput');
+      
+      const rawHex = textInput.value;
+      const sanitized = sanitizeHex(rawHex);
+      
+      // Update color picker if valid
+      if (/^[0-9A-Fa-f]{6}$/.test(sanitized)) {
+        colorPicker.value = '#' + sanitized;
+      }
+
+      // Alpha calculations
+      let alphaPercent = parseInt(alphaRange.value, 10);
+      let alphaDecimal = alphaPercent / 100;
+      let alphaByteVal = Math.round(alphaDecimal * 255);
+      let alphaHexStr = alphaByteVal.toString(16).padStart(2, '0').toLowerCase();
+
+      // Update slider display labels
+      document.getElementById('alphaValueDisplay').innerText = `${alphaPercent}% (${alphaHexStr.toUpperCase()})`;
+      document.getElementById('alphaHexDisplay').innerText = alphaHexStr.toUpperCase();
+      
+      if (document.activeElement !== alphaHexInput) {
+        alphaHexInput.value = alphaHexStr.toUpperCase();
+      }
+
+      // Composite 8-digit hex
+      const full8Hex = '#' + sanitized + alphaHexStr;
+      
+      // RGBA
+      const rgb = hexToRgbObj(sanitized);
+      const rgbaStr = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${alphaDecimal.toFixed(2)})`;
+
+      // Update UI results
+      document.getElementById('res8Hex').innerText = full8Hex;
+      document.getElementById('resRgba').innerText = rgbaStr;
+      document.getElementById('previewTextHex').innerText = full8Hex;
+
+      // Update visual stage preview
+      const previewFill = document.getElementById('previewFill');
+      previewFill.style.backgroundColor = rgbaStr;
+    }
+
+    function syncColorPickerToText() {
+      const colorPicker = document.getElementById('colorPicker');
+      const textInput = document.getElementById('hexInput');
+      textInput.value = colorPicker.value;
+      updateColorApp();
+    }
+
+    function syncTextToColorPicker() {
+      updateColorApp();
+    }
+
+    function updateAlphaFromSlider() {
+      updateColorApp();
+    }
+
+    function updateAlphaFromHexInput() {
+      const alphaHexInput = document.getElementById('alphaHexInput');
+      let val = alphaHexInput.value.trim().replace(/^#/, '');
+      if (val.length > 2) val = val.substring(0, 2);
+      if (/^[0-9A-Fa-f]{1,2}$/.test(val) || val === '') {
+        let decimalVal = val === '' ? 255 : parseInt(val, 16);
+        if (isNaN(decimalVal)) decimalVal = 255;
+        let percent = Math.round((decimalVal / 255) * 100);
+        document.getElementById('alphaRange').value = percent;
+        updateColorApp();
+      }
+    }
+
+    function copyResultHex() {
+      const text = document.getElementById('res8Hex').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = event.currentTarget;
+        const originalText = btn.innerText;
+        btn.innerText = '✨ Copied 8-Digit Hex!';
+        setTimeout(() => { btn.innerText = originalText; }, 1500);
+      });
+    }
+
+    function copyResultRgba() {
+      const text = document.getElementById('resRgba').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = event.currentTarget;
+        const originalText = btn.innerText;
+        btn.innerText = '✨ Copied RGBA String!';
+        setTimeout(() => { btn.innerText = originalText; }, 1500);
+      });
+    }
+
+    function resetColorApp() {
+      document.getElementById('hexInput').value = '#2563eb';
+      document.getElementById('colorPicker').value = '#2563eb';
+      document.getElementById('alphaRange').value = 100;
+      document.getElementById('alphaHexInput').value = 'FF';
+      updateColorApp();
+    }
+
+    // Initial load sync
+    window.addEventListener('DOMContentLoaded', () => {
+      updateColorApp();
+    });
+
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
