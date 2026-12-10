@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Color Warm vs Cool Palette Builder | Free Online Palette Generator</title>
+  <meta name="description" content="Build harmonious color palettes instantly. Separate warm and cool tones, analyze color temperature ratios, and copy HEX or RGB codes for your design projects." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/color-warm-vs-cool-palette-builder/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Color Warm vs Cool Palette Builder",
+    "operatingSystem": "Web",
+    "applicationCategory": "DesignApplication",
+    "description": "An advanced color temperature analysis and palette generation tool to build balanced warm and cool design schemes instantly.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* TOOL SPECIFIC UI */
+    .palette-controls { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; margin-bottom: 24px; align-items: flex-end; }
+    .control-group { display: flex; flex-direction: column; gap: 8px; }
+    .control-group label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .control-input { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; font-size: 1rem; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; font-family: inherit; }
+    .control-input:focus { border-color: #2563eb; background: #ffffff; }
+    select.control-input { cursor: pointer; }
+
+    .palette-display-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+    .palette-section { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .palette-section-title { font-size: 1.1rem; font-weight: 800; color: #0f172a; display: flex; justify-content: space-between; align-items: center; }
+    .palette-cards-container { display: flex; flex-direction: column; gap: 12px; min-height: 180px; }
+    
+    .color-swatch-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 14px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); transition: transform 0.15s; }
+    .color-swatch-card:hover { transform: translateY(-2px); }
+    .color-preview-box { width: 50px; height: 50px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.1); flex-shrink: 0; }
+    .color-meta { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .color-hex { font-family: 'Courier New', Courier, monospace; font-weight: 700; font-size: 1rem; color: #0f172a; }
+    .color-temp-tag { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; width: fit-content; }
+    .tag-warm { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .tag-cool { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+    
+    .swatch-action-btn { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; font-size: 0.8rem; font-weight: 600; color: #475569; cursor: pointer; transition: all 0.15s; }
+    .swatch-action-btn:hover { background: #e2e8f0; color: #0f172a; }
+
+    .analytics-bar-container { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; margin-bottom: 24px; }
+    .analytics-title { font-size: 0.9rem; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 12px; display: flex; justify-content: space-between; }
+    .ratio-track { width: 100%; height: 16px; background: #e2e8f0; border-radius: 8px; display: flex; overflow: hidden; }
+    .ratio-warm { background: #ef4444; height: 100%; transition: width 0.4s ease; }
+    .ratio-cool { background: #3b82f6; height: 100%; transition: width 0.4s ease; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .palette-controls { grid-template-columns: 1fr; gap: 14px; }
+      .palette-display-grid { grid-template-columns: 1fr; gap: 20px; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🎨</span> Color Warm vs Cool Palette Builder</div>
+    
+    <div class="f-card">
+      <div class="palette-controls">
+        <div class="control-group">
+          <label for="baseColorInput">Base Theme Color (HEX / Color Picker)</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="color" id="colorPickerNative" value="#2563eb" style="width: 50px; height: 46px; border: 2px solid #e2e8f0; border-radius: 12px; background: #f8fafc; cursor: pointer; padding: 2px;" oninput="syncColorInput('picker')">
+            <input type="text" id="baseColorInput" class="control-input" value="#2563eb" placeholder="#2563eb" oninput="syncColorInput('text')">
+          </div>
+        </div>
+        
+        <div class="control-group">
+          <label for="harmonyPreset">Harmony Mode</label>
+          <select id="harmonyPreset" class="control-input" onchange="generatePalette()">
+            <option value="balanced">Balanced Mix</option>
+            <option value="warm-heavy">Warm Dominant</option>
+            <option value="cool-heavy">Cool Dominant</option>
+            <option value="complementary">Complementary Split</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="paletteSize">Palette Size</label>
+          <select id="paletteSize" class="control-input" onchange="generatePalette()">
+            <option value="4">4 Swatches</option>
+            <option value="6" selected>6 Swatches</option>
+            <option value="8">8 Swatches</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="analytics-bar-container">
+        <div class="analytics-title">
+          <span>Palette Temperature Ratio</span>
+          <span id="ratioText">Warm: 50% | Cool: 50%</span>
+        </div>
+        <div class="ratio-track">
+          <div id="ratioWarmBar" class="ratio-warm" style="width: 50%;"></div>
+          <div id="ratioCoolBar" class="ratio-cool" style="width: 50%;"></div>
+        </div>
+      </div>
+
+      <div class="palette-display-grid">
+        <div class="palette-section">
+          <div class="palette-section-title">
+            <span>🔥 Warm Tones</span>
+            <span id="warmCount" style="font-size: 0.85rem; color: #64748b;">3 swatches</span>
+          </div>
+          <div id="warmContainer" class="palette-cards-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <div class="palette-section">
+          <div class="palette-section-title">
+            <span>❄️ Cool Tones</span>
+            <span id="coolCount" style="font-size: 0.85rem; color: #64748b;">3 swatches</span>
+          </div>
+          <div id="coolContainer" class="palette-cards-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="generatePalette()">Generate New Palette</button>
+        <button class="f-btn f-btn-copy" onclick="copyAllHexCodes()">📋 Copy All HEX Codes</button>
+        <button class="f-btn f-btn-clear" onclick="resetPaletteWorkspace()">Reset</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Advanced Color Temperature Analysis Engine:</span>
+        Automatically calculates HSL color spectrums and RGB channel weights to categorize every generated shade into precise warm and cool groupings for UI/UX harmony.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Psychology and Physics of Color Temperature: Building Balanced Warm vs Cool Palettes for High-Converting User Interfaces</h2>
+      <p class="seo-p">Mastering color theory is essential for creating compelling digital interfaces, brand identities, and immersive web applications. Among all design dimensions, color temperature—the balance between warm hues that evoke energy and passion, and cool hues that project calm and professionalism—plays a foundational role in human psychological response. When designers build harmonious palettes, balancing warm and cool tones ensures visual hierarchy, reduces eye strain, and guides user attention intuitively across complex layouts.</p>
+      <p class="seo-p">This comprehensive technical guide explores the spectral mechanics of color temperature, examines how RGB and HSL color models compute warmth, outlines the strategic application of warm vs cool contrast in modern design systems, and demonstrates how automated palette builders streamline front-end workflows.</p>
+
+      <div class="seo-callout">
+        <strong>The Chromatic Spectrum Law:</strong> In traditional color theory divided across the visible light spectrum, wavelengths ranging from 560nm to 700nm (reds, oranges, yellows) register as warm, while shorter wavelengths between 400nm and 500nm (blues, cyans, greens) register as cool.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Algorithmic Classification of Color Temperature</h3>
+      <p class="seo-p">When automated tools categorize arbitrary color codes into warm and cool buckets, they rely on precise mathematical formulas rather than subjective visual guesses:</p>
+
+      <h4 class="seo-h3">1. RGB Channel Weight Analysis</h4>
+      <p class="seo-p">In the Red-Green-Blue color model, warmth is directly proportional to the dominance of the red channel over the blue channel. If $R > B$, the color leans toward the red-orange warm spectrum. Conversely, if $B > R$, the shade leans toward cool blues and cyans.</p>
+
+      <h4 class="seo-h3">2. HSL Hue Angle Evaluation</h4>
+      <p class="seo-p">The Hue-Saturation-Lightness (HSL) cylindrical-coordinate representation offers the cleanest segmentation. Hue angles between 0° and 60° (and 300° to 360° for magentas/reds) represent warm domains, whereas angles between 90° and 270° encompass greens, cyans, and blues.</p>
+
+      <h4 class="seo-h3">3. Saturation and Luminance Modifiers</h4>
+      <p class="seo-p">Pure neutrals like grays, blacks, and whites lack hue angles. Advanced classification algorithms evaluate secondary undertones by measuring subtle color casts within the RGB channels to assign accurate temperature tags.</p>
+
+      <h3>The Statutory Reference Matrix: Color Temperature Characteristics and UI Roles</h3>
+      <p class="seo-p">Understanding how warm and cool color categories influence user perception helps developers and UI designers structure engaging digital experiences:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Temperature Class</th>
+              <th>Dominant Hue Angles</th>
+              <th>Psychological Association</th>
+              <th>Primary UI Application</th>
+              <th>Visual Impact on Layout</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Warm Tones</td>
+              <td>0° – 60° &amp; 330° – 360°</td>
+              <td>Energy, excitement, urgency, warmth</td>
+              <td>Call-to-action buttons, sale badges, alert banners</td>
+              <td>Advances toward the viewer, creating immediate visual urgency.</td>
+            </tr>
+            <tr>
+              <td>Cool Tones</td>
+              <td>160° – 260°</td>
+              <td>Calm, trust, stability, professionalism</td>
+              <td>Backgrounds, navigation bars, corporate dashboards</td>
+              <td>Recedes into the background, providing spatial depth and clarity.</td>
+            </tr>
+            <tr>
+              <td>Balanced Neutrals</td>
+              <td>Undefined (Low Saturation)</td>
+              <td>Neutrality, balance, sophistication</td>
+              <td>Typography, card borders, structural grid lines</td>
+              <td>Anchors high-contrast elements without distracting the eye.</td>
+            </tr>
+            <tr>
+              <td>Vibrant Accents</td>
+              <td>60° – 120° (Yellow-Greens)</td>
+              <td>Growth, vitality, freshness</td>
+              <td>Success notifications, eco-branding icons</td>
+              <td>Creates focal points and highlights interactive elements.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>How does color temperature affect website accessibility and contrast ratios?</h3>
+      <p class="seo-p">High contrast is critical for WCAG compliance. Pairing warm foreground text (like deep orange or red) against cool dark backgrounds requires careful luminosity testing. Utilizing our tool's balanced temperature ratios helps ensure your foreground-to-background contrast meets professional accessibility standards.</p>
+
+      <h3>Can a color palette be 100% warm or 100% cool?</h3>
+      <p class="seo-p">While monochromatic or strictly themed designs can lean heavily toward one temperature, completely devoid palettes often feel fatiguing or sterile. Successful user interfaces typically maintain an 80/20 or 60/40 dominant-to-accent temperature split to maintain visual interest.</p>
+
+      <h3>How does local device processing protect my design workflow?</h3>
+      <p class="seo-p">Texus Pro Tools executes all color generation, HSL calculations, and ratio computations directly inside your browser's JavaScript environment. Your custom brand palettes never leave your device, ensuring total security and lightning-fast performance.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Palette Construction</h3>
+      <p class="seo-p">To build polished digital products, start with a strong primary brand color, utilize automated temperature splitters to generate supporting accents, verify contrast ratios for text readability, and apply consistent warm vs cool groupings across your design system.</p>
+      <p class="seo-p">Our Color Warm vs Cool Palette Builder automates this entire color theory workflow instantly, providing immediate access to harmonious swatches, precise HEX codes, and balanced temperature ratios across any device.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    // --- COLOR PALETTE BUILDER LOGIC ---
+    function hexToRgb(hex) {
+      let cleaned = hex.replace('#', '');
+      if (cleaned.length === 3) {
+        cleaned = cleaned.split('').map(c => c + c).join('');
+      }
+      const num = parseInt(cleaned, 16);
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function rgbToHex(r, g, b) {
+      return "#" + [r, g, b].map(x => {
+        const hex = x.toString(16);
+        return hex.length === 1 ? "0" + hex : hex;
+      }).join('').toUpperCase();
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h, s, l = (max + min) / 2;
+
+      if (max === min) {
+        h = s = 0; // achromatic
+      } else {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+      }
+      return { h: h * 360, s: s * 100, l: l * 100 };
+    }
+
+    function hslToRgb(h, s, l) {
+      h /= 360; s /= 100; l /= 100;
+      let r, g, b;
+
+      if (s === 0) {
+        r = g = b = l; // achromatic
+      } else {
+        const hue2rgb = (p, q, t) => {
+          if (t < 0) t += 1;
+          if (t > 1) t -= 1;
+          if (t < 1/6) return p + (q - p) * 6 * t;
+          if (t < 1/2) return q;
+          if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+          return p;
+        };
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        r = hue2rgb(p, q, h + 1/3);
+        g = hue2rgb(p, q, h);
+        b = hue2rgb(p, q, h - 1/3);
+      }
+      return {
+        r: Math.round(r * 255),
+        g: Math.round(g * 255),
+        b: Math.round(b * 255)
+      };
+    }
+
+    function isColorWarm(hex) {
+      const rgb = hexToRgb(hex);
+      const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
+      // Warm: 0-60 and 300-360, or Red > Blue
+      if ((hsl.h >= 0 && hsl.h <= 65) || (hsl.h >= 305 && hsl.h <= 360)) return true;
+      if (rgb.r > rgb.b + 10) return true;
+      return false;
+    }
+
+    function syncColorInput(source) {
+      const picker = document.getElementById('colorPickerNative');
+      const text = document.getElementById('baseColorInput');
+      let val = source === 'picker' ? picker.value : text.value.trim();
+      
+      if (source === 'text' && /^#[0-9A-F]{6}$/i.test(val)) {
+        picker.value = val;
+        generatePalette();
+      } else if (source === 'picker') {
+        text.value = picker.value;
+        generatePalette();
+      }
+    }
+
+    let currentPalette = [];
+
+    function generatePalette() {
+      const textInput = document.getElementById('baseColorInput').value.trim();
+      let baseHex = /^#[0-9A-F]{6}$/i.test(textInput) ? textInput : '#2563eb';
+      const harmony = document.getElementById('harmonyPreset').value;
+      const size = parseInt(document.getElementById('paletteSize').value);
+
+      const baseRgb = hexToRgb(baseHex);
+      const baseHsl = rgbToHsl(baseRgb.r, baseRgb.g, baseRgb.b);
+
+      currentPalette = [];
+      
+      // Generate harmonious shifts based on preset & size
+      for (let i = 0; i < size; i++) {
+        let hShift = baseHsl.h;
+        let sShift = baseHsl.s;
+        let lShift = baseHsl.l;
+
+        if (harmony === 'balanced') {
+          hShift = (baseHsl.h + (i * (360 / size))) % 360;
+        } else if (harmony === 'warm-heavy') {
+          // Push hues toward warm zones (0-60 or 300-360) for most items
+          if (i % 2 === 0) {
+            hShift = (15 + (i * 20)) % 60;
+          } else {
+            hShift = (200 + (i * 15)) % 360;
+          }
+        } else if (harmony === 'cool-heavy') {
+          if (i % 2 === 0) {
+            hShift = (180 + (i * 25)) % 260;
+          } else {
+            hShift = (30 + (i * 15)) % 60;
+          }
+        } else if (harmony === 'complementary') {
+          hShift = (baseHsl.h + (i >= size/2 ? 180 : 0) + (i * 25)) % 360;
+        }
+
+        lShift = Math.max(20, Math.min(85, baseHsl.l + ((i % 3 - 1) * 15)));
+        
+        const rgb = hslToRgb(hShift, sShift, lShift);
+        const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+        currentPalette.push(hex);
+      }
+
+      renderPaletteUI();
+    }
+
+    function renderPaletteUI() {
+      const warmContainer = document.getElementById('warmContainer');
+      const coolContainer = document.getElementById('coolContainer');
+      
+      warmContainer.innerHTML = '';
+      coolContainer.innerHTML = '';
+
+      let warmList = [];
+      let coolList = [];
+
+      currentPalette.forEach(hex => {
+        if (isColorWarm(hex)) {
+          warmList.push(hex);
+        } else {
+          coolList.push(hex);
+        }
+      });
+
+      document.getElementById('warmCount').textContent = `${warmList.length} swatches`;
+      document.getElementById('coolCount').textContent = `${coolList.length} swatches`;
+
+      // Render Warm
+      if (warmList.length === 0) {
+        warmContainer.innerHTML = `<div style="font-size:0.9rem; color:#94a3b8; font-style:italic; padding: 12px; text-align:center;">No warm swatches in current set.</div>`;
+      } else {
+        warmList.forEach(hex => {
+          warmContainer.appendChild(createSwatchCard(hex, 'warm'));
+        });
+      }
+
+      // Render Cool
+      if (coolList.length === 0) {
+        coolContainer.innerHTML = `<div style="font-size:0.9rem; color:#94a3b8; font-style:italic; padding: 12px; text-align:center;">No cool swatches in current set.</div>`;
+      } else {
+        coolList.forEach(hex => {
+          coolContainer.appendChild(createSwatchCard(hex, 'cool'));
+        });
+      }
+
+      // Update Ratio Bar
+      const total = currentPalette.length;
+      const warmPercent = Math.round((warmList.length / total) * 100);
+      const coolPercent = 100 - warmPercent;
+
+      document.getElementById('ratioWarmBar').style.width = `${warmPercent}%`;
+      document.getElementById('ratioCoolBar').
