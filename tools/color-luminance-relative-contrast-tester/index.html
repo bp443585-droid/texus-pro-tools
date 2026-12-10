@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Color Luminance Relative Contrast Tester | WCAG Accessibility Checker</title>
+  <meta name="description" content="Test color relative contrast ratio and relative luminance instantly with our free online WCAG accessibility checker. Ensure compliance for AA and AAA standards." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/color-luminance-relative-contrast-tester/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Color Luminance Relative Contrast Tester Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced web accessibility tool to calculate precise relative luminance, WCAG contrast ratios, and evaluate color compliance instantly.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* DOUBLE BOX INTERACTIVE GRID SYSTEM */
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center; }
+    
+    .color-input-group { display: flex; gap: 10px; align-items: center; }
+    .color-picker-input { width: 50px; height: 50px; border: 2px solid #e2e8f0; border-radius: 12px; cursor: pointer; background: transparent; padding: 2px; }
+    .f-text-field { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 14px 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-text-field:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .mono-font-panel { font-family: 'Courier New', Courier, monospace; font-weight: 700; font-size: 1.1rem; color: #0f172a; background: #f1f5f9; }
+
+    /* PREVIEW CONTAINER */
+    .preview-box { border: 2px solid #e2e8f0; border-radius: 16px; padding: 25px; text-align: center; margin-top: 15px; margin-bottom: 25px; transition: all 0.3s ease; }
+    .preview-box h3 { margin: 0 0 10px 0; font-size: 1.4rem; font-weight: 800; }
+    .preview-box p { margin: 0; font-size: 1rem; line-height: 1.5; }
+
+    /* METRICS REPORT CARDS */
+    .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 25px; }
+    .metric-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; text-align: center; }
+    .metric-card .label { font-size: 0.8rem; text-transform: uppercase; color: #64748b; font-weight: 700; margin-bottom: 6px; }
+    .metric-card .value { font-size: 1.6rem; font-weight: 800; color: #0f172a; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-top: 6px; }
+    .badge-pass { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .badge-fail { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🎨</span> Color Luminance Relative Contrast Tester</div>
+    
+    <div class="f-card">
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="textColorHex">Text Color (Foreground)</label>
+          <div class="color-input-group">
+            <input type="color" id="textColorPicker" class="color-picker-input" value="#0f172a" oninput="syncColorInput('text', this.value)">
+            <input type="text" id="textColorHex" class="f-text-field mono-font-panel" value="#0f172a" oninput="calculateContrast()" placeholder="#0f172a">
+          </div>
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="bgColorHex">Background Color</label>
+          <div class="color-input-group">
+            <input type="color" id="bgColorPicker" class="color-picker-input" value="#ffffff" oninput="syncColorInput('bg', this.value)">
+            <input type="text" id="bgColorHex" class="f-text-field mono-font-panel" value="#ffffff" oninput="calculateContrast()" placeholder="#ffffff">
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE CONTRAST PREVIEW BOX -->
+      <div id="previewBox" class="preview-box">
+        <h3 id="previewTitle">Sample Heading Text</h3>
+        <p id="previewParagraph">This is a live preview of how your foreground text color appears against the chosen background color. Ensure your typography is clear, crisp, and fully legible across all viewport devices.</p>
+      </div>
+
+      <!-- ACCESSIBILITY METRICS REPORT -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="label">Contrast Ratio</div>
+          <div class="value" id="contrastRatioVal">21.00:1</div>
+          <div id="ratioScoreBadge" class="badge badge-pass">WCAG AAA</div>
+        </div>
+        <div class="metric-card">
+          <div class="label">Text Luminance (Foreground)</div>
+          <div class="value" id="textLuminanceVal">0.02</div>
+          <div style="font-size: 0.75rem; color: #64748b; margin-top: 4px;">Scale: 0.0 (Black) to 1.0 (White)</div>
+        </div>
+        <div class="metric-card">
+          <div class="label">Background Luminance</div>
+          <div class="value" id="bgLuminanceVal">1.00</div>
+          <div style="font-size: 0.75rem; color: #64748b; margin-top: 4px;">Scale: 0.0 (Black) to 1.0 (White)</div>
+        </div>
+      </div>
+
+      <!-- WCAG COMPLIANCE BREAKDOWN TABLE -->
+      <div style="margin-bottom: 20px; overflow-x: auto;">
+        <table class="seo-table" style="min-width: 100%;">
+          <thead>
+            <tr>
+              <th>Compliance Standard</th>
+              <th>Requirement Level</th>
+              <th>Normal Text (16px)</th>
+              <th>Large Text (18pt / 24px Bold)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>WCAG 2.1 Level AA</strong></td>
+              <td>Minimum Threshold</td>
+              <td id="aaNormalStatus">-</td>
+              <td id="aaLargeStatus">-</td>
+            </tr>
+            <tr>
+              <td><strong>WCAG 2.1 Level AAA</strong></td>
+              <td>Enhanced Threshold</td>
+              <td id="aaaNormalStatus">-</td>
+              <td id="aaaLargeStatus">-</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="swapColors()">🔄 Swap Colors</button>
+        <button class="f-btn f-btn-copy" id="copyReportBtn" onclick="copyContrastReport()">📋 Copy Contrast Report</button>
+        <button class="f-btn f-btn-clear" onclick="resetDefaultColors()">Reset</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Instant WCAG Mathematical Calculation Engine:</span>
+        Enter valid 3-digit or 6-digit hexadecimal color values (e.g. #3b82f6 or #fff) to calculate precise relative luminance and contrast ratios instantly without page reloads.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering Web Accessibility: Understanding Relative Luminance, Contrast Ratios, and WCAG Compliance Standards</h2>
+      <p class="seo-p">Digital inclusivity is a core requirement for modern web applications. Ensuring that digital content is readable by individuals with low vision, color vision deficiencies, or age-related visual impairments begins with proper color selection. The Web Content Accessibility Guidelines (WCAG) establish strict mathematical formulas for calculating relative luminance and color contrast ratios between foreground text and background surfaces.</p>
+      <p class="seo-p">This comprehensive engineering guide explores the mathematics behind relative luminance, analyzes the differences between WCAG 2.1 AA and AAA standards, reviews how human eyes perceive light versus electronic pixel emissions, and outlines best practices for building accessible design systems.</p>
+
+      <div class="seo-callout">
+        <strong>The Contrast Ratio Formula:</strong> Contrast ratio is computed using the formula <b>(L1 + 0.05) / (L2 + 0.05)</b>, where <i>L1</i> is the relative luminance of the lighter color and <i>L2</i> is the relative luminance of the darker color, resulting in ratios ranging from 1:1 up to 21:1.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Calculating Relative Luminance in sRGB Color Spaces</h3>
+      <p class="seo-p">To determine contrast accurately across digital screens, developers cannot rely solely on subjective visual checks. Instead, software algorithms process hexadecimal or RGB values through standardized gamma correction and luminance weighting algorithms:</p>
+
+      <h4 class="seo-h3">1. Gamma Expansion and Linearization</h4>
+      <p class="seo-p">Standard sRGB digital colors are non-linearly encoded to match human perception curves and cathode-ray tube characteristics. Before computing luminance, each color channel (Red, Green, Blue) must be normalized to a 0.0–1.0 range and linearized through inverse gamma correction: if the channel value is less than or equal to 0.04045, it is divided by 12.92; otherwise, it is raised to the power of 2.4 using the formula `((channel + 0.055) / 1.055) ^ 2.4`.</p>
+
+      <h4 class="seo-h3">2. ITU-R BT.709 Luminance Weighting Coefficients</h4>
+      <p class="seo-p">Once linearized, the color channels are multiplied by specific weighting coefficients that reflect human eye sensitivity to different light wavelengths. Green light contributes most heavily to perceived brightness, followed by red, while blue contributes the least. The exact relative luminance formula is: `L = 0.2126 * R + 0.7152 * G + 0.0722 * B`.</p>
+
+      <h4 class="seo-h3">3. Evaluating Ratios Against Thresholds</h4>
+      <p class="seo-p">The resulting luminance values are compared using the contrast ratio equation. A ratio of 4.5:1 is required for normal text under WCAG AA, while 7:1 is mandated for AAA compliance. Large text (at least 18pt or 14pt bold) benefits from relaxed thresholds of 3:1 for AA and 4.5:1 for AAA.</p>
+
+      <h3>The Statutory Reference Matrix: WCAG Contrast and Luminance Benchmark Table</h3>
+      <p class="seo-p">Review this summary table to verify design system compliance across different text sizes and regulatory conformance targets:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Accessibility Standard</th>
+              <th>Conformance Level</th>
+              <th>Normal Text Minimum Ratio</th>
+              <th>Large Text Minimum Ratio</th>
+              <th>UI Component &amp; Icon Threshold</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>WCAG 2.1 / 2.2</td>
+              <td>Level AA (Standard)</td>
+              <td><b>4.5 : 1</b></td>
+              <td><b>3.0 : 1</b></td>
+              <td><b>3.0 : 1</b></td>
+            </tr>
+            <tr>
+              <td>WCAG 2.1 / 2.2</td>
+              <td>Level AAA (Enhanced)</td>
+              <td><b>7.0 : 1</b></td>
+              <td><b>4.5 : 1</b></td>
+              <td>Not explicitly defined (Recommended 4.5:1)</td>
+            </tr>
+            <tr>
+              <td>Section 508 (US Fed)</td>
+              <td>Mandatory Federal</td>
+              <td><b>4.5 : 1</b></td>
+              <td><b>3.0 : 1</b></td>
+              <td><b>3.0 : 1</b></td>
+            </tr>
+            <tr>
+              <td>European Accessibility Act</td>
+              <td>EN 301 549</td>
+              <td><b>4.5 : 1</b></td>
+              <td><b>3.0 : 1</b></td>
+              <td><b>3.0 : 1</b></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+<h3>What is the difference between relative luminance and contrast ratio?</h3>
+      <p class="seo-p">Relative luminance measures the perceived brightness of a single color on a scale from 0.0 (absolute black) to 1.0 (pure white) based on human optical sensitivity. Contrast ratio compares the relative luminance of two adjacent colors (foreground and background) to determine how easily text can be distinguished from its backdrop.</p>
+
+<h3>Why does green have a much higher weight in luminance calculations than blue?</h3>
+      <p class="seo-p">Human cone cells in the retina are most sensitive to middle wavelengths of light, which correspond to green. Blue light stimulates fewer cone cells and contributes very little to perceived brightness, which is why the ITU-R BT.709 standard assigns green a weighting factor of 0.7152 compared to blue's 0.0722.</p>
+
+<h3>Are large bold headers exempt from strict contrast rules?</h3>
+      <p class="seo-p">They are not exempt, but they qualify for lower contrast thresholds because larger text characters cover more retinal area, making them easier to read at lower contrast ratios. WCAG allows 3:1 for large text under Level AA instead of the 4.5:1 required for normal body copy.</p>
+
+<h3>How does local device script compilation ensure data privacy?</h3>
+      <p class="seo-p">Texus Pro Tools processes all color conversions, luminance formulas, and contrast checks entirely inside your local browser memory using client-side JavaScript. No color codes or design parameters are ever transmitted to external servers.</p>
+
+      <h3 class="seo-h2">Summary: Best Practices for Accessible UI Design Systems</h3>
+      <p class="seo-p">Building accessible user interfaces requires establishing a dependable color palette early in the design phase. Always test brand accent colors against white and dark backgrounds to verify that interactive buttons, status badges, and typography maintain legal contrast thresholds.</p>
+      <p class="seo-p">Our Color Luminance Relative Contrast Tester automates these calculations instantly, empowering developers and designers to build inclusive digital experiences across all devices.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    // Helper function to parse hex color to RGB
+    function parseHexToRgb(hex) {
+      let cleanHex = hex.trim().replace(/^#/, '');
+      if (cleanHex.length === 3) {
+        cleanHex = cleanHex.split('').map(char => char + char).join('');
+      }
+      if (cleanHex.length !== 6) return null;
+      const num = parseInt(cleanHex, 16);
+      if (isNaN(num)) return null;
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    // Calculate relative luminance based on WCAG 2.1 specification
+    function getRelativeLuminance(rgb) {
+      const getLinearChannelValue = (channelVal) => {
+        const normalized = channelVal / 255;
+        return normalized <= 0.04045 
+          ? normalized / 12.92 
+          : Math.pow((normalized + 0.055) / 1.055, 2.4);
+      };
+
+      const rLinear = getLinearChannelValue(rgb.r);
+      const gLinear = getLinearChannelValue(rgb.g);
+      const bLinear = getLinearChannelValue(rgb.b);
+
+      return 0.2126 * rLinear + 0.7152 * gLinear + 0.0722 * bLinear;
+    }
+
+    // Calculate contrast ratio between two luminance values
+    function getContrastRatio(lum1, lum2) {
+      const lighter = Math.max(lum1, lum2);
+      const darker = Math.min(lum1, lum2);
+      return (lighter + 0.05) / (darker + 0.05);
+    }
+
+    function syncColorInput(type, value) {
+      if (type === 'text') {
+        document.getElementById('textColorHex').value = value;
+      } else {
+        document.getElementById('bgColorHex').value = value;
+      }
+      calculateContrast();
+    }
+
+    function calculateContrast() {
+      const textInput = document.getElementById('textColorHex').value.trim();
+      const bgInput = document.getElementById('bgColorHex').value.trim();
+
+      const textRgb = parseHexToRgb(textInput);
+      const bgRgb = parseHexToRgb(bgInput);
+
+      const previewBox = document.getElementById('previewBox');
+      const previewTitle = document.getElementById('previewTitle');
+      const previewParagraph = document.getElementById('previewParagraph');
+      
+      const contrastRatioVal = document.getElementById('contrastRatioVal');
+      const ratioScoreBadge = document.getElementById('ratioScoreBadge');
+      const textLuminanceVal = document.getElementById('textLuminanceVal');
+      const bgLuminanceVal = document.getElementById('bgLuminanceVal');
+
+      const aaNormalStatus = document.getElementById('aaNormalStatus');
+      const aaLargeStatus = document.getElementById('aaLargeStatus');
+      const aaaNormalStatus = document.getElementById('aaaNormalStatus');
+      const aaaLargeStatus = document.getElementById('aaaLargeStatus');
+
+      if (!textRgb || !bgRgb) {
+        contrastRatioVal.textContent = 'Invalid Hex';
+        ratioScoreBadge.textContent = 'Error';
+        ratioScoreBadge.className = 'badge badge-fail';
+        return;
+      }
+
+      // Update color pickers if valid hex
+      let cleanTextHex = textInput.startsWith('#') ? textInput : '#' + textInput;
+      let cleanBgHex = bgInput.startsWith('#') ? bgInput : '#' + bgInput;
+      if (cleanTextHex.length === 7) document.getElementById('textColorPicker').value = cleanTextHex;
+      if (cleanBgHex.length === 7) document.getElementById('bgColorPicker').value = cleanBgHex;
+
+      // Update Live Preview Styles
+      previewBox.style.backgroundColor = cleanBgHex;
+      previewTitle.style.color = cleanTextHex;
+      previewParagraph.style.color = cleanTextHex;
+
+      // Calculate Luminance & Contrast
+      const textLum = getRelativeLuminance(textRgb);
+      const bgLum = getRelativeLuminance(bgRgb);
+      const ratio = getContrastRatio(textLum, bgLum);
+
+      contrastRatioVal.textContent = ratio.toFixed(2) + ':1';
+      textLuminanceVal.textContent = textLum.toFixed(3);
+      bgLuminanceVal.textContent = bgLum.toFixed(3);
+
+      // Evaluate badges & compliance
+      let badgeText = 'Fail';
+      let badgeClass = 'badge badge-fail';
+      if (ratio >= 7.0) {
+        badgeText = 'WCAG AAA';
+        badgeClass = 'badge badge-pass';
+      } else if (ratio >= 4.5) {
+        badgeText = 'WCAG AA';
+        badgeClass = 'badge badge-pass';
+      } else if (ratio >= 3.0) {
+        badgeText = 'Large Text AA';
+        badgeClass = 'badge badge-pass';
+      }
+      ratioScoreBadge.textContent = badgeText;
+      ratioScoreBadge.className = badgeClass;
+
+      // Fill WCAG table statuses
+      const passBadge = '<span class="badge badge-pass">PASS</span>';
+      const failBadge = '<span class="badge badge-fail">FAIL</span>';
+
+      aaNormalStatus.innerHTML = ratio >= 4.5 ? passBadge : failBadge;
+      aaLargeStatus.innerHTML = ratio >= 3.0 ? passBadge : failBadge;
+      aaaNormalStatus.innerHTML = ratio >= 7.0 ? passBadge : failBadge;
+      aaaLargeStatus.innerHTML = ratio >= 4.5 ? passBadge : failBadge;
+    }
+
+    function swapColors() {
+      const textInput = document.getElementById('textColorHex').value;
+      const bgInput = document.getElementById('bgColorHex').value;
+
+      document.getElementById('textColorHex').value = bgInput;
+      document.getElementById('bgColorHex').value = textInput;
+
+      calculateContrast();
+    }
+
+    function resetDefaultColors() {
+      document.getElementById('textColorHex').value = '#0f172a';
+      document.getElementById('textColorPicker').value = '#0f172a';
+      document.getElementById('bgColorHex').value = '#ffffff';
+      document.getElementById('bgColorPicker').value = '#ffffff';
+      calculateContrast();
+    }
+
+    function copyContrastReport() {
+      const ratio = document.getElementById('contrastRatioVal').textContent;
+      const textCol = document.getElementById('textColorHex').value;
+      const bgCol = document.getElementById('bgColorHex').value;
+      const textLum = document.getElementById('textLuminanceVal').textContent;
+      const bgLum = document.getElementById('bgLuminanceVal').textContent;
+      const score = document.getElementById('ratioScoreBadge').textContent;
+
+      const report = `Color Contrast & Luminance Accessibility Report:\n- Foreground Text Color: ${textCol} (Luminance: ${textLum})\n- Background Color: ${bgCol} (Luminance: ${bgLum})\n- Contrast Ratio: ${ratio}\n- WCAG Compliance Status: ${score}`;
+
+      navigator.clipboard.writeText(report).then(() => {
+        const btn = document.getElementById('copyReportBtn');
+        const originalText = btn.textContent;
+        btn.textContent = '✓ Report Copied!';
+        setTimeout(() => { btn.textContent = originalText; }, 2000);
+      }).catch(err => {
+        console.error('Failed to copy report:', err);
+      });
+    }
+
+    // Run initial calculation on load
+    window.addEventListener('DOMContentLoaded', () => {
+      calculateContrast();
+    });
+
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
