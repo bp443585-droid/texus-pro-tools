@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CSS Custom Scrollbar Generator | Firefox & Webkit Scrollbar Styling</title>
+  <meta name="description" content="Generate custom CSS scrollbars instantly for Firefox, Chrome, Safari, and Edge. Customize width, track, thumb colors, and border radius with live preview." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/css-custom-scrollbar-firefox-and-webkit/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSS Custom Scrollbar Generator",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An interactive utility to build cross-browser custom scrollbars supporting both modern Webkit and Firefox specifications effortlessly.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* TOOL SPECIFIC CONTROLS & PREVIEW GRID */
+    .sb-generator-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 25px; }
+    .sb-controls-panel { display: flex; flex-direction: column; gap: 16px; }
+    .sb-preview-panel { display: flex; flex-direction: column; gap: 8px; }
+
+    .sb-control-group { display: flex; flex-direction: column; gap: 6px; }
+    .sb-control-group label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center; }
+    .sb-control-group label span { color: #2563eb; font-weight: 600; font-size: 0.85rem; }
+    
+    .sb-input-row { display: flex; gap: 10px; align-items: center; }
+    .sb-range-input { flex: 1; accent-color: #2563eb; cursor: pointer; height: 6px; background: #e2e8f0; border-radius: 3px; outline: none; }
+    .sb-color-input { width: 45px; height: 38px; border: 2px solid #e2e8f0; border-radius: 10px; background: #f8fafc; cursor: pointer; padding: 2px; }
+    .sb-select-input { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 10px 14px; font-size: 0.95rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .sb-select-input:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* LIVE PREVIEW CONTAINER WITH TARGET SCROLLBAR */
+    .sb-preview-box { width: 100%; height: 320px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 20px; box-sizing: border-box; overflow-y: auto; position: relative; }
+    .sb-preview-content { color: #334155; line-height: 1.6; font-size: 0.95rem; }
+    .sb-preview-content h4 { color: #0f172a; margin-top: 0; font-size: 1.1rem; }
+
+    /* DYNAMIC SCROLLBAR INJECTION TARGET */
+    #dynamicScrollbarStyle {
+      /* Dynamic rules injected via JS */
+    }
+
+    /* CODE OUTPUT CONTAINER */
+    .sb-code-box { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; }
+    .sb-code-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-textarea-field { width: 100%; height: 160px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.95rem; font-family: 'Courier New', Courier, monospace; color: #0f172a; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; font-weight: 700; word-break: break-all; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 15px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .sb-generator-grid { grid-template-columns: 1fr; gap: 20px; }
+      .sb-preview-box { height: 240px; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+  <style id="dynamicScrollbarStyle"></style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🎨</span> CSS Custom Scrollbar Generator</div>
+    
+    <div class="f-card">
+      <div class="sb-generator-grid">
+        <!-- CONTROLS PANEL -->
+        <div class="sb-controls-panel">
+          <div class="sb-control-group">
+            <label for="widthRange">Scrollbar Width / Thickness <span id="widthVal">10px</span></label>
+            <div class="sb-input-row">
+              <input type="range" id="widthRange" class="sb-range-input" min="4" max="24" value="10" oninput="updateScrollbarGenerator()">
+            </div>
+          </div>
+
+          <div class="sb-control-group">
+            <label for="thumbColor">Thumb Color (Draggable Bar)</label>
+            <div class="sb-input-row">
+              <input type="color" id="thumbColor" class="sb-color-input" value="#2563eb" oninput="updateScrollbarGenerator()">
+              <input type="text" id="thumbColorText" class="sb-select-input" value="#2563eb" oninput="syncColorInput('thumbColor', this.value)" style="flex:1;">
+            </div>
+          </div>
+
+          <div class="sb-control-group">
+            <label for="trackColor">Track Color (Background Rail)</label>
+            <div class="sb-input-row">
+              <input type="color" id="trackColor" class="sb-color-input" value="#f1f5f9" oninput="updateScrollbarGenerator()">
+              <input type="text" id="trackColorText" class="sb-select-input" value="#f1f5f9" oninput="syncColorInput('trackColor', this.value)" style="flex:1;">
+            </div>
+          </div>
+
+          <div class="sb-control-group">
+            <label for="radiusRange">Thumb Border Radius <span id="radiusVal">8px</span></label>
+            <div class="sb-input-row">
+              <input type="range" id="radiusRange" class="sb-range-input" min="0" max="20" value="8" oninput="updateScrollbarGenerator()">
+            </div>
+          </div>
+
+          <div class="sb-control-group">
+            <label for="firefoxScrollbarColor">Firefox Color Mode (`scrollbar-color`)</label>
+            <select id="firefoxScrollbarColor" class="sb-select-input" onchange="updateScrollbarGenerator()">
+              <option value="auto">Auto (Default)</option>
+              <option value="custom" selected>Custom (Thumb & Track)</option>
+              <option value="thin">Thin Profile</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- LIVE PREVIEW PANEL -->
+        <div class="sb-preview-panel">
+          <label>Live Interactive Scrollable Preview Box</label>
+          <div class="sb-preview-box" id="previewContainer">
+            <div class="sb-preview-content">
+              <h4>Scroll Down to Test Your Custom Scrollbar!</h4>
+              <p>Modern web development allows deep user interface customization down to the smallest details, including scrollbars. Historically, altering scrollbar aesthetics required messy JavaScript plugins or complex DOM hacks. Today, both Webkit engines (Google Chrome, Apple Safari, Microsoft Edge) and Mozilla Firefox support robust CSS properties to style scrollbars cleanly.</p>
+              <p>This interactive generator produces production-ready CSS rules that comply with standard W3C Specifications. Use the sliders and color pickers on the left to tweak dimensions, corner curves, and color tones instantly. Notice how the scrollbar inside this container updates in real time!</p>
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+              <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+              <p>Keep scrolling... You are testing the custom track, thumb hover state, and cross-browser pseudo-elements generated specifically for your project.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CODE OUTPUT & ACTIONS -->
+      <div class="sb-code-box">
+        <label for="cssOutputConsole">Generated Production CSS Code</label>
+        <textarea id="cssOutputConsole" class="f-textarea-field" readonly placeholder="Awaiting code generation..."></textarea>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="updateScrollbarGenerator()">Refresh Generator</button>
+        <button class="f-btn f-btn-copy" id="copyCssBtn" onclick="copyResultToClipboard()">📋 Copy CSS Code</button>
+        <button class="f-btn f-btn-clear" onclick="resetScrollbarGenerator()">Reset</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Cross-Browser Compatibility Note:</span>
+        Webkit browsers (Chrome, Safari, Edge) utilize pseudo-elements like `::-webkit-scrollbar`, whereas Mozilla Firefox relies on the official `scrollbar-width` and `scrollbar-color` properties. Our generator combines both approaches seamlessly.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering Cross-Browser CSS Scrollbars: Webkit Pseudo-Elements and Firefox Scrollbar Properties</h2>
+      <p class="seo-p">Refining user experience across modern web applications involves styling every interactive element, including native scrolling containers. For years, browser vendors implemented inconsistent scrollbar designs, forcing frontend developers to rely on heavy JavaScript overlay plugins that degraded page performance and accessibility standards. Today, native CSS styling specifications empower developers to design lightweight, hardware-accelerated scrollbars that integrate smoothly into any design system.</p>
+      <p class="seo-p">This comprehensive technical manual explores the architectural differences between Webkit and Firefox scrollbar specifications, examines vendor pseudo-elements, outlines accessibility guidelines, and details how to implement robust scrollbar styles efficiently across all modern web browsers.</p>
+
+      <div class="seo-callout">
+        <strong>The Dual-Engine Paradigm:</strong> Because Google Chrome and Apple Safari run on Webkit/Blink engines while Mozilla Firefox operates on the Gecko engine, cross-browser scrollbar styling requires declaring dual property blocks to ensure 100% visual consistency.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Webkit Pseudo-Elements vs. Firefox Properties</h3>
+      <p class="seo-p">When configuring custom scrollbars for production websites, developers must target two distinct rendering models:</p>
+
+      <h4 class="seo-h3">1. The Webkit and Blink Architecture (`::-webkit-scrollbar`)</h4>
+      <p class="seo-p">Browsers built on Chromium and Webkit expose a deeply granular set of pseudo-elements that let developers style individual parts of a scrollbar component:</p>
+      <ul class="seo-list">
+        <li><b>`::-webkit-scrollbar`:</b> Defines the overall dimensions (width for vertical bars, height for horizontal bars).</li>
+        <li><b>`::-webkit-scrollbar-track`:</b> Styles the background runway or rail where the thumb travels.</li>
+        <li><b>`::-webkit-scrollbar-thumb`:</b> Styles the draggable grab handle itself, supporting background colors, gradients, and border-radius.</li>
+        <li><b>`::-webkit-scrollbar-corner`:</b> Styles the bottom-right intersection box where vertical and horizontal scrollbars meet in grid containers.</li>
+      </ul>
+
+      <h4 class="seo-h3">2. The Firefox Gecko Specification (`scrollbar-color` &amp; `scrollbar-width`)</h4>
+      <p class="seo-p">Rather than exposing individual nested DOM pseudo-elements, Mozilla Firefox implements the concise W3C standard properties:</p>
+      <ul class="seo-list">
+        <li><b>`scrollbar-width`:</b> Accepts keywords such as `auto`, `thin`, or `none`, instantly scaling down the track footprint.</li>
+        <li><b>`scrollbar-color`:</b> Takes two color values—the first sets the thumb color, and the second styles the underlying track background.</li>
+      </ul>
+
+      <h3>The Statutory Reference Matrix: Cross-Browser Scrollbar Property Comparison</h3>
+      <p class="seo-p">Reviewing how specific styling parameters translate across different browser rendering engines ensures your interface remains polished and accessible on all devices:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Styling Parameter</th>
+              <th>Chrome / Safari / Edge (Webkit / Blink)</th>
+              <th>Mozilla Firefox (Gecko Engine)</th>
+              <th>Production Recommendation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Scrollbar Thickness</td>
+              <td>`::-webkit-scrollbar { width: 10px; }`</td>
+              <td>`scrollbar-width: thin;` (or auto)</td>
+              <td>Combine both rules to control vertical and horizontal layout footprints.</td>
+            </tr>
+            <tr>
+              <td>Thumb Color (Handle)</td>
+              <td>`::-webkit-scrollbar-thumb { background: #2563eb; }`</td>
+              <td>`scrollbar-color: #2563eb #f1f5f9;`</td>
+              <td>Define primary hex or RGB color strings for high contrast.</td>
+            </tr>
+            <tr>
+              <td>Track Background</td>
+              <td>`::-webkit-scrollbar-track { background: #f1f5f9; }`</td>
+              <td>Second value in `scrollbar-color` property.</td>
+              <td>Ensure sufficient contrast ratio against surrounding card containers.</td>
+            </tr>
+            <tr>
+              <td>Corner Radius</td>
+              <td>`::-webkit-scrollbar-thumb { border-radius: 8px; }`</td>
+              <td>Handled automatically by Firefox OS/browser chrome.</td>
+              <td>Apply border-radius to Webkit thumbs for smooth, modern aesthetics.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>Why do custom scrollbars not display on mobile operating systems like iOS Safari and Android Chrome?</h3>
+      <p class="seo-p">Mobile operating systems prioritize screen estate and touch interaction, rendering scrollbars as transient overlay indicators that appear only when scrolling takes place and disappear automatically when static. CSS scrollbar styling rules target desktop viewports where mouse navigation and persistent scrollbars are standard.</p>
+
+      <h3>How can I ensure custom scrollbars meet WCAG accessibility contrast guidelines?</h3>
+      <p class="seo-p">Low-contrast scrollbar thumbs can make scroll navigation difficult for users with visual impairments. Always ensure that the thumb color maintains at least a 3:1 contrast ratio against the track background and adjacent container borders, aligning with standard WCAG UI component contrast requirements.</p>
+
+      <h3>Does running this generator require external server connections or API keys?</h3>
+      <p class="seo-p">No. Texus Pro Tools values user data privacy. This custom scrollbar generator executes entirely within your browser's local JavaScript runtime. No code snippets or user parameters are transmitted to external servers, providing a secure sandbox environment.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for UI Scrollbar Design</h3>
+      <p class="seo-p">Customizing scrollbars enhances brand identity and maintains design consistency across modern web applications. By pairing Webkit pseudo-elements with Firefox standards, developers can build responsive, cross-browser interfaces without heavy JavaScript dependencies.</p>
+      <p class="seo-p">Our Advanced CSS Custom Scrollbar Generator automates these property calculations instantly, letting you preview designs in real time and copy clean production code with a single click.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    // Core Generator Logic
+    function updateScrollbarGenerator() {
+      const width = document.getElementById('widthRange').value;
+      const thumbColor = document.getElementById('thumbColor').value;
+      const trackColor = document.getElementById('trackColor').value;
+      const radius = document.getElementById('radiusRange').value;
+      const ffMode = document.getElementById('firefoxScrollbarColor').value;
+
+      // Update span indicators
+      document.getElementById('widthVal').innerText = width + 'px';
+      document.getElementById('radiusVal').innerText = radius + 'px';
+      
+      // Sync text inputs
+      document.getElementById('thumbColorText').value = thumbColor;
+      document.getElementById('trackColorText').value = trackColor;
+
+      // Build CSS string
+      let ffCss = '';
+      if (ffMode === 'thin') {
+        ffCss = `  scrollbar-width: thin;\n  scrollbar-color: ${thumbColor} ${trackColor};`;
+      } else if (ffMode === 'custom') {
+        ffCss = `  scrollbar-width: auto;\n  scrollbar-color: ${thumbColor} ${trackColor};`;
+      } else {
+        ffCss = `  scrollbar-width: auto;\n  scrollbar-color: auto;`;
+      }
+
+      const generatedCss = `/* Custom Cross-Browser Scrollbar Styles */
+.custom-scrollbar {
+  /* Firefox */
+${ffCss}
+}
+
+/* Webkit (Chrome, Safari, Edge) */
+.custom-scrollbar::-webkit-scrollbar {
+  width: ${width}px;
+  height: ${width}px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: ${trackColor};
+  border-radius: ${radius}px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: ${thumbColor};
+  border-radius: ${radius}px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: ${adjustBrightness(thumbColor, -20)};
+}`;
+
+      // Output to textarea
+      document.getElementById('cssOutputConsole').value = generatedCss;
+
+      // Apply live preview to preview container and dynamic style tag
+      const liveStyleRule = `
+        #previewContainer {
+          ${ffMode === 'thin' ? 'scrollbar-width: thin;' : ffMode === 'custom' ? 'scrollbar-width: auto;' : ''}
+          scrollbar-color: ${ffMode !== 'auto' ? `${thumbColor} ${trackColor}` : 'auto'};
+        }
+        #previewContainer::-webkit-scrollbar {
+          width: ${width}px;
+          height: ${width}px;
+        }
+        #previewContainer::-webkit-scrollbar-track {
+          background: ${trackColor};
+          border-radius: ${radius}px;
+        }
+        #previewContainer::-webkit-scrollbar-thumb {
+          background: ${thumbColor};
+          border-radius: ${radius}px;
+        }
+        #previewContainer::-webkit-scrollbar-thumb:hover {
+          background: ${adjustBrightness(thumbColor, -20)};
+        }
+      `;
+      document.getElementById('dynamicScrollbarStyle').innerHTML = liveStyleRule;
+    }
+
+    function syncColorInput(pickerId, val) {
+      if (/^#[0-9A-F]{6}$/i.test(val) || /^#[0-9A-F]{3}$/i.test(val)) {
+        document.getElementById(pickerId).value = val;
+        updateScrollbarGenerator();
+      }
+    }
+
+    function adjustBrightness(hex, percent) {
+      let num = parseInt(hex.replace('#',''), 16);
+      let amt = Math.round(2.55 * percent);
+      let R = (num >> 16) + amt;
+      let G = (num >> 8 & 0x00FF) + amt;
+      let B = (num & 0x0000FF) + amt;
+      return '#' + (0x1000000 + (R<255?R<1?0:R:255)*0x10000 + (G<255?G<1?0:G:255)*0x100 + (B<255?B<1?0:B:255)).toString(16).slice(1);
+    }
+
+    function resetScrollbarGenerator() {
+      document.getElementById('widthRange').value = 10;
+      document.getElementById('thumbColor').value = '#2563eb';
+      document.getElementById('trackColor').value = '#f1f5f9';
+      document.getElementById('radiusRange').value = 8;
+      document.getElementById('firefoxScrollbarColor').value = 'custom';
+      updateScrollbarGenerator();
+    }
+
+    function copyResultToClipboard() {
+      const consoleEl = document.getElementById('cssOutputConsole');
+      consoleEl.select();
+      consoleEl.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(consoleEl.value).then(() => {
+        const btn = document.getElementById('copyCssBtn');
+        const originalText = btn.innerText;
+        btn.innerText = '✅ Copied to Clipboard!';
+        btn.style.background = '#dcfce7';
+        btn.style.color = '#166534';
+        btn.style.borderColor = '#86efac';
+        setTimeout(() => {
+          btn.innerText = originalText;
+          btn.style.background = '';
+          btn.style.color = '';
+          btn.style.borderColor = '';
+        }, 2000);
+      }).catch(err => {
+        console.error('Copy failed:', err);
+      });
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateScrollbarGenerator();
+    });
+
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
