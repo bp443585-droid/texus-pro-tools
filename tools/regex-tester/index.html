@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Regex Tester | Online Regular Expression Evaluator</title>
+  <meta name="description" content="Test and debug regular expressions instantly with our free online Regex Tester. Real-time matching, group capturing, replacement playground, and syntax explanation." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/regex-tester/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Regex Tester Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "DeveloperApplication",
+    "description": "An advanced online regular expression testing, group capturing, and replacement analysis suite.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* REGEX SPECIFIC CONTROLS */
+    .regex-input-group { margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .regex-input-group label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .regex-bar { display: flex; align-items: center; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 6px 12px; gap: 10px; transition: all 0.2s; }
+    .regex-bar:focus-within { border-color: #2563eb; background: #ffffff; }
+    .regex-slash { font-family: 'Courier New', Courier, monospace; font-size: 1.4rem; font-weight: 800; color: #64748b; user-select: none; }
+    .regex-field { flex: 1; border: none; background: transparent; font-size: 1.15rem; font-family: 'Courier New', Courier, monospace; color: #0f172a; outline: none; padding: 8px 0; }
+    
+    /* FLAGS CHECKBOX ROW */
+    .flags-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; padding: 12px 16px; background: #f1f5f9; border-radius: 12px; align-items: center; }
+    .flag-label { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; font-weight: 600; color: #334155; cursor: pointer; user-select: none; }
+    .flag-label input { width: 16px; height: 16px; accent-color: #2563eb; cursor: pointer; }
+
+    /* DOUBLE BOX INTERACTIVE GRID SYSTEM */
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-textarea-field { width: 100%; height: 180px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .mono-font-panel { font-family: 'Courier New', Courier, monospace; font-size: 1rem; color: #0f172a; background: #f1f5f9; white-space: pre-wrap; word-break: break-all; overflow-y: auto; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* MATCH HIGHLIGHT DISPLAY */
+    .match-highlight-box { margin-top: 20px; }
+    .match-stats { font-size: 0.88rem; font-weight: 700; color: #2563eb; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+    
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      .f-textarea-field { height: 150px; font-size: 1rem; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🛠️</span> Regex Tester</div>
+    
+    <div class="f-card">
+      <div class="regex-input-group">
+        <label for="regexPattern">Regular Expression Pattern</label>
+        <div class="regex-bar">
+          <span class="regex-slash">/</span>
+          <input type="text" id="regexPattern" class="regex-field" placeholder="e.g. ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" value="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" oninput="executeRegexPipeline()">
+          <span class="regex-slash">/</span>
+          <span id="activeFlagsDisplay" style="font-family: monospace; font-weight: 700; color: #2563eb; font-size: 1.1rem;">gm</span>
+        </div>
+      </div>
+
+      <div class="flags-row">
+        <span style="font-size: 0.85rem; font-weight: 700; color: #475569; text-transform: uppercase; margin-right: 4px;">Flags:</span>
+        <label class="flag-label"><input type="checkbox" id="flagG" checked onchange="executeRegexPipeline()"> g (global)</label>
+        <label class="flag-label"><input type="checkbox" id="flagI" checked onchange="executeRegexPipeline()"> i (case-insensitive)</label>
+        <label class="flag-label"><input type="checkbox" id="flagM" checked onchange="executeRegexPipeline()"> m (multiline)</label>
+        <label class="flag-label"><input type="checkbox" id="flagS" onchange="executeRegexPipeline()"> s (dotall)</label>
+        <label class="flag-label"><input type="checkbox" id="flagU" onchange="executeRegexPipeline()"> u (unicode)</label>
+      </div>
+
+      <div class="f-io-grid" style="margin-top: 24px;">
+        <div class="f-panel-box">
+          <label for="testStringConsole">Test String Corpus</label>
+          <textarea id="testStringConsole" class="f-textarea-field" placeholder="Enter test strings here..." oninput="executeRegexPipeline()">Contact support via email at admin@texusprotools.com or sales.dept@example.co.uk for technical inquiries. Legacy contact: test-user@domain.org.</textarea>
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="replacementConsole">Substitution / Replacement String (Optional)</label>
+          <textarea id="replacementConsole" class="f-textarea-field" placeholder="Replacement pattern (e.g., [REDACTED])..." oninput="executeRegexPipeline()">[MASKED_EMAIL]</textarea>
+        </div>
+      </div>
+
+      <div class="match-highlight-box">
+        <div class="match-stats">
+          <span id="matchStatusText">⚡ Matches Detected: 3</span>
+          <span id="executionTimeText" style="font-weight: 500; font-size: 0.8rem; color: #475569;">Executed in 0.2ms</span>
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="matchResultsConsole">Live Highlighted Match Analysis & Replacement Output</label>
+          <div id="matchResultsConsole" class="f-textarea-field mono-font-panel" style="height: 160px; pointer-events: auto;"></div>
+        </div>
+      </div>
+
+      <div class="f-action-strip" style="margin-top: 20px;">
+        <button class="f-btn f-btn-convert" onclick="executeRegexPipeline()">Run Evaluation</button>
+        <button class="f-btn f-btn-copy" id="copyResultBtn" onclick="copyRegexResult()">📋 Copy Results</button>
+        <button class="f-btn f-btn-clear" onclick="clearRegexWorkspace()">Clear</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Client-Side Sandbox Verification:</span>
+        All regular expression pattern matches and capture groups execute securely within your browser's local memory stack with zero remote server logging.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering Regular Expressions: Syntax Engines, Quantifier Mechanics, Group Capturing, and High-Performance Pattern Matching</h2>
+      <p class="seo-p">Regular Expressions (commonly known as Regex) serve as the fundamental backbone of modern text processing, data validation, log parsing, and search-and-replace pipelines across all programming languages. Whether you are validating strict RFC-compliant email formats, parsing complex JSON payloads, sanitizing user inputs against SQL injection vectors, or extracting structural URLs from unstructured web crawls, a deep mastery of regular expression syntax and state machine mechanics is indispensable for software engineers and data analysts.</p>
+      <p class="seo-p">This comprehensive technical manual explores the theoretical foundations of regular expressions, analyzes finite automaton matching speeds, reviews regex flags, and provides clear methodologies for building reliable expression patterns.</p>
+
+      <div class="seo-callout">
+        <strong>The Pattern Evaluation Principle:</strong> A regular expression is a sequence of characters that define a search pattern. When executed against a target string, the regex engine evaluates each character and quantifier state to identify exact substrings or structural token groups.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Lexical Analysis and Quantifier Mechanics</h3>
+      <p class="seo-p">When a regular expression compiles inside modern JavaScript or server-side runtimes, the engine processes the pattern through deterministic or non-deterministic finite automata:</p>
+
+      <h4 class="seo-h3">1. Anchors and Boundary Matching</h4>
+      <p class="seo-p">Anchors such as `^` (start of string or line) and `$` (end of string or line) restrict where matches can occur, ensuring precision when validating exact form inputs or line formats.</p>
+
+      <h4 class="seo-h3">2. Greedy vs. Lazy Quantifiers</h4>
+      <p class="seo-p">Quantifiers like `*`, `+`, and `{n,m}` dictate repetition. By default, quantifiers are greedy—consuming as much text as possible. Append a question mark `?` (e.g., `*?` or `+?`) to make them lazy, stopping at the first valid delimiter.</p>
+
+      <h4 class="seo-h3">3. Capturing Groups and Backreferences</h4>
+      <p class="seo-p">Parentheses `(...)` define capture groups, enabling extraction of sub-components or reference via `$1`, `$2` in replacement strings.</p>
+
+      <h3>The Statutory Reference Matrix: Core Regex Metacharacters and Flags</h3>
+      <p class="seo-p">Reviewing standard metacharacters and modifier flags is essential for writing robust, concise expressions across diverse software platforms:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Token / Flag Class</th>
+              <th>Syntax Symbol</th>
+              <th>Behavioral Function & Description</th>
+              <th>Practical Application Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Global Flag</td>
+              <td>`g`</td>
+              <td>Finds all matches in the text rather than stopping after the first match.</td>
+              <td>Extracting all email addresses from a large log file.</td>
+            </tr>
+            <tr>
+              <td>Case-Insensitive</td>
+              <td>`i`</td>
+              <td>Ignores letter casing during pattern evaluation.</td>
+              <td>Matching both `Admin` and `admin` seamlessly.</td>
+            </tr>
+            <tr>
+              <td>Digit Character Class</td>
+              <td>`\d`</td>
+              <td>Matches any numeric digit equivalent to `[0-9]`.</td>
+              <td>Validating postal codes or phone number digits.</td>
+            </tr>
+            <tr>
+              <td>Word Character Class</td>
+              <td>`\w`</td>
+              <td>Matches any alphanumeric character including underscores `[a-zA-Z0-9_]`.</td>
+              <td>Parsing variable names or slug identifiers.</td>
+            </tr>
+            <tr>
+              <td>Whitespace Class</td>
+              <td>`\s`</td>
+              <td>Matches spaces, tabs, carriage returns, and line breaks.</td>
+              <td>Normalizing spacing in formatted log entries.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>What causes catastrophic backtracking in regular expressions?</h3>
+      <p class="seo-p">Catastrophic backtracking occurs when ambiguous quantifiers (such as nested quantifiers like `(a+)+`) force the regex engine to evaluate an exponential number of possible matching paths when a non-matching string is tested, freezing the browser or server thread. Always avoid overlapping greedy quantifiers.</p>
+
+      <h3>How do named capture groups differ from standard numeric groups?</h3>
+      <p class="seo-p">Named capture groups (using `(?&lt;name&gt;...)`) allow developers to reference matched sub-strings by descriptive keys instead of numerical indices (`$1`, `$2`), significantly improving code readability and long-term maintenance.</p>
+
+      <h3>Is my test data secure when using online regex evaluators?</h3>
+      <p class="seo-p">Yes. Our Regex Tester processes all strings and patterns entirely within your browser's local memory sandbox. No sensitive log data or proprietary patterns ever transmit to external servers.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Regex Development</h3>
+      <p class="seo-p">To build maintainable regular expressions, start with precise anchors, test against edge-case inputs, leverage non-capturing groups `(?:...)` when sub-group memory isn't required, and verify performance on large text corpora using our real-time evaluation suite.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+
+    // Regex Tester Core Logic
+    function executeRegexPipeline() {
+      const patternInput = document.getElementById('regexPattern').value;
+      const testString = document.getElementById('testStringConsole').value;
+      const replacementString = document.getElementById('replacementConsole').value;
+      
+      const fg = document.getElementById('flagG').checked;
+      const fi = document.getElementById('flagI').checked;
+      const fm = document.getElementById('flagM').checked;
+      const fs = document.getElementById('flagS').checked;
+      const fu = document.getElementById('flagU').checked;
+
+      let flags = '';
+      if (fg) flags += 'g';
+      if (fi) flags += 'i';
+      if (fm) flags += 'm';
+      if (fs) flags += 's';
+      if (fu) flags += 'u';
+
+      document.getElementById('activeFlagsDisplay').innerText = flags;
+
+      const resultsContainer = document.getElementById('matchResultsConsole');
+      const matchStatusText = document.getElementById('matchStatusText');
+      const executionTimeText = document.getElementById('executionTimeText');
+
+      const startTime = performance.now();
+
+      try {
+        if (!patternInput) {
+          resultsContainer.innerHTML = '<span style="color: #64748b;">Awaiting valid regex pattern...</span>';
+          matchStatusText.innerText = '⚡ Matches Detected: 0';
+          executionTimeText.innerText = 'Executed in 0.0ms';
+          return;
+        }
+
+        const regex = new RegExp(patternInput, flags);
+        
+        let matchCount = 0;
+        let highlightedHtml = '';
+        let replacementOutput = '';
+
+        if (replacementString !== '') {
+          replacementOutput = testString.replace(regex, replacementString);
+        }
+
+        if (fg) {
+          let match;
+          let lastIdx = 0;
+          let safeGuard = 0;
+          
+          while ((match = regex.exec(testString)) !== null && safeGuard < 10000) {
+            safeGuard++;
+            matchCount++;
+            
+            highlightedHtml += escapeHtml(testString.slice(lastIdx, match.index));
+            highlightedHtml += `<mark style="background: #fde047; color: #1e293b; padding: 2px 4px; border-radius: 4px; font-weight: 700;">` + escapeHtml(match[0]) + `</mark>`;
+            lastIdx = regex.lastIndex;
+
+            if (match[0].length === 0) {
+              regex.lastIndex++; // Avoid infinite loops on zero-width matches
+            }
+          }
+          highlightedHtml += escapeHtml(testString.slice(lastIdx));
+        } else {
+          const match = testString.match(regex);
+          if (match) {
+            matchCount = 1;
+            const idx = testString.indexOf(match[0]);
+            highlightedHtml += escapeHtml(testString.slice(0, idx));
+            highlightedHtml += `<mark style="background: #fde047; color: #1e293b; padding: 2px 4px; border-radius: 4px; font-weight: 700;">` + escapeHtml(match[0]) + `</mark>`;
+            highlightedHtml += escapeHtml(testString.slice(idx + match[0].length));
+          } else {
+            highlightedHtml = escapeHtml(testString);
+          }
+        }
+
+        const endTime = performance.now();
+        const duration = (endTime - startTime).toFixed(2);
+
+        matchStatusText.innerText = `⚡ Matches Detected: ${matchCount}`;
+        executionTimeText.innerText = `Executed in ${duration}ms`;
+
+        let outputMarkup = `<strong>Highlighted Matches:</strong>\n${highlightedHtml}`;
+        if (replacementString !== '') {
+          outputMarkup += `\n\n<strong>Replacement Result:</strong>\n${escapeHtml(replacementOutput)}`;
+        }
+
+        resultsContainer.innerHTML = outputMarkup;
+
+      } catch (err) {
+        matchStatusText.innerText = `⚠️ Regex Error`;
+        executionTimeText.innerText = `Invalid Expression`;
+        resultsContainer.innerHTML = `<span style="color: #dc2626; font-weight: 700;">Syntax Error: ${escapeHtml(err.message)}</span>`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function copyRegexResult() {
+      const resultsContainer = document.getElementById('matchResultsConsole');
+      const textToCopy = resultsContainer.innerText;
+      
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const btn = document.getElementById('copyResultBtn');
+        const originalText = btn.innerText;
+        btn.innerText = '✓ Copied!';
+        setTimeout(() => { btn.innerText = originalText; }, 2000);
+      }).catch(err => {
+        console.error('Copy failed:', err);
+      });
+    }
+
+    function clearRegexWorkspace() {
+      document.getElementById('regexPattern').value = '';
+      document.getElementById('testStringConsole').value = '';
+      document.getElementById('replacementConsole').value = '';
+      executeRegexPipeline();
+    }
+
+    // Initial load execution
+    window.addEventListener('DOMContentLoaded', () => {
+      executeRegexPipeline();
+    });
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
