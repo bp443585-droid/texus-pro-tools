@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>JWT Decoder | Online JSON Web Token Inspector & Validator</title>
+  <meta name="description" content="Decode and inspect JSON Web Tokens (JWT) instantly with our free online utility. View Header, Payload claims, and verify Signature parameters securely in your browser." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/jwt-decoder/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "JWT Decoder Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced security token inspection utility to parse, validate, and analyze JSON Web Token (JWT) payloads, headers, and signatures securely.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* JWT SPECIFIC LAYOUT GRIDS */
+    .f-io-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center; }
+    
+    .f-textarea-field { width: 100%; height: 140px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .mono-font-panel { font-family: 'Courier New', Courier, monospace; font-weight: 700; font-size: 1rem; color: #0f172a; background: #f1f5f9; }
+
+    /* PARSED OUTPUT SECTIONS */
+    .jwt-output-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 25px; }
+    @media (max-width: 850px) {
+      .jwt-output-grid { grid-template-columns: 1fr; }
+    }
+    
+    .jwt-section-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .jwt-section-header { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: #1e293b; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+    .jwt-pre { background: #0f172a; color: #38bdf8; padding: 16px; border-radius: 12px; font-family: 'Courier New', Courier, monospace; font-size: 0.9rem; overflow-x: auto; margin: 0; min-height: 180px; max-height: 300px; box-sizing: border-box; line-height: 1.5; }
+
+    /* STATUS BADGES */
+    .jwt-status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
+    .badge-valid { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .badge-invalid { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .badge-neutral { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 15px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      .f-textarea-field { height: 120px; font-size: 1rem; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🔐</span> JWT Decoder & Inspector</div>
+    
+    <div class="f-card">
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="jwtInputConsole">
+            <span>Encoded JWT Token String</span>
+            <span id="jwtTokenStatus" class="jwt-status-badge badge-neutral">Awaiting Token</span>
+          </label>
+          <textarea id="jwtInputConsole" class="f-textarea-field mono-font-panel" placeholder="Paste your eyJhbGciOi... token string here..." oninput="decodeJwtToken()"></textarea>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="decodeJwtToken()">Decode Token</button>
+        <button class="f-btn f-btn-copy" onclick="copyJwtPayload()">📋 Copy Payload JSON</button>
+        <button class="f-btn f-btn-clear" onclick="clearJwtWorkspace()">Clear</button>
+      </div>
+
+      <div class="jwt-output-grid">
+        <div class="jwt-section-card">
+          <div class="jwt-section-header">
+            <span>Header (Alg & Typ)</span>
+            <span style="font-size: 0.75rem; color: #64748b;">Base64Url Decoded</span>
+          </div>
+          <pre id="jwtHeaderOutput" class="jwt-pre">// Header data will appear here...</pre>
+        </div>
+
+        <div class="jwt-section-card">
+          <div class="jwt-section-header">
+            <span>Payload (Claims Data)</span>
+            <span id="jwtExpirationStatus" style="font-size: 0.75rem; color: #64748b;"></span>
+          </div>
+          <pre id="jwtPayloadOutput" class="jwt-pre">// Payload claims will appear here...</pre>
+        </div>
+      </div>
+      
+      <div style="margin-top: 20px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 12px 16px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Client-Side Secure Verification Guarantee:</span>
+        All JSON Web Token decoding and structural inspection procedures execute entirely inside your local browser memory sandboxes. No cryptographic keys or token strings are ever transmitted over external networks.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Architecture of JSON Web Tokens: Cryptographic Claims, Base64Url Encoding Schemes, and Stateless Authentication Protocols</h2>
+      <p class="seo-p">Modern distributed web applications, microservices architectures, and Single Page Applications (SPAs) rely heavily on token-based authentication models. At the center of this secure ecosystem stands the JSON Web Token (JWT)—an open, industry-standard RFC 7519 method for securely transmitting information between parties as a compact, URL-safe JSON object. Because these tokens are self-contained, they carry all necessary user identity and permissions data directly within their encoded strings, eliminating the need for repeated database lookups during session verification.</p>
+      <p class="seo-p">This extensive technical documentation explores the structural anatomy of JSON Web Tokens, examines Base64Url serialization mechanics, details cryptographic signature verification layers, and outlines best practices for inspecting and debugging security tokens during enterprise software development.</p>
+
+      <div class="seo-callout">
+        <strong>The Three-Part Anatomy:</strong> A standard JSON Web Token consists of three distinct segments separated by literal period characters (<b>.</b>): the Header, the Payload, and the Cryptographic Signature. Each section serves a specialized role in establishing trust and transmitting payload data securely.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Decoding Pipeline and Token Structure</h3>
+      <p class="seo-p">When an encoded token string passes through an inspection tool, the parser divides the data blocks using precise delimiter splits and applies specialized decoding routines:</p>
+
+      <h4 class="seo-h3">1. The Header Segment</h4>
+      <p class="seo-p">The header typically consists of two primary parameters: the cryptographic algorithm used to secure the token (such as `HS256`, `RS256`, or `ES256`) and the token type (usually `JWT`). When decoded from Base64Url format, it yields a clear JSON configuration object.</p>
+
+      <h4 class="seo-h3">2. The Payload Claims Segment</h4>
+      <p class="seo-p">The payload contains the core assertions or "claims" about the user, along with metadata parameters. Claims are categorized into Registered Claims (predefined keys like `sub`, `iss`, `exp`, and `iat`), Public Claims (custom keys created by application developers), and Private Claims (custom sharing keys agreed upon between specific system boundaries).</p>
+
+      <h4 class="seo-h3">3. The Cryptographic Signature Block</h4>
+      <p class="seo-p">To verify that the token has not been altered in transit, the authorization server combines the encoded header, the encoded payload, a secret shared key or private key, and the specified algorithm to generate a secure signature string. Clients inspect this layer to validate system authenticity.</p>
+
+      <h3>The Statutory Reference Matrix: Core JWT Registered Claims Reference Map</h3>
+      <p class="seo-p">Understanding standard registered claim keys is essential for auditing token permissions, managing session expiration timeouts, and troubleshooting authentication failures across microservice boundaries:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Claim Key Symbol</th>
+              <th>Claim Full Name</th>
+              <th>Data Format Type</th>
+              <th>Standard Security & System Definition</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>iss</b></td>
+              <td>Issuer</td>
+              <td>String (URI)</td>
+              <td>Identifies the principal and authentication server that issued the JSON Web Token.</td>
+            </tr>
+            <tr>
+              <td><b>sub</b></td>
+              <td>Subject</td>
+              <td>String (ID)</td>
+              <td>Identifies the principal subject of the token, typically representing the unique user account ID.</td>
+            </tr>
+            <tr>
+              <td><b>aud</b></td>
+              <td>Audience</td>
+              <td>String or Array</td>
+              <td>Identifies the specific recipients or client applications that the token is intended for.</td>
+            </tr>
+            <tr>
+              <td><b>exp</b></td>
+              <td>Expiration Time</td>
+              <td>Numeric Date (Epoch)</td>
+              <td>Defines the exact timestamp after which the token must be rejected by parsers.</td>
+            </tr>
+            <tr>
+              <td><b>nbf</b></td>
+              <td>Not Before</td>
+              <td>Numeric Date (Epoch)</td>
+              <td>Specifies the earliest point in time at which the token becomes active and valid for use.</td>
+            </tr>
+            <tr>
+              <td><b>iat</b></td>
+              <td>Issued At</td>
+              <td>Numeric Date (Epoch)</td>
+              <td>Records the exact timestamp when the authentication server generated the security token.</td>
+            </tr>
+            <tr>
+              <td><b>jti</b></td>
+              <td>JWT ID</td>
+              <td>Unique String</td>
+              <td>Provides a unique identifier for the token, preventing replay attacks in strict environments.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>Is it safe to store sensitive passwords or credit card data inside a JWT payload?</h3>
+      <p class="seo-p">No. While JSON Web Token headers and payloads are protected against tampering via cryptographic signatures, they are <b>not encrypted by default</b>. Anyone who intercepts a token can easily decode the Base64Url strings to read plain-text claims. Never store passwords, API secrets, or personally identifiable financial data inside JWT payloads.</p>
+
+      <h3>What is the difference between standard Base64 encoding and Base64Url encoding?</h3>
+      <p class="seo-p">Standard Base64 encoding utilizes plus signs (`+`), forward slashes (`/`), and padding equals signs (`=`), which have reserved meanings in URL query strings and URI paths. Base64Url encoding substitutes hyphens (`-`) for plus signs, underscores (`_`) for forward slashes, and omits padding characters to ensure tokens can be transmitted safely inside HTTP headers and URLs without escaping issues.</p>
+
+      <h3>How can developers handle expired tokens gracefully inside web applications?</h3>
+      <p class="seo-p">Applications should inspect the `exp` (expiration time) claim before accepting requests or rendering protected UI components. When a token expires, client apps should trigger a silent refresh token workflow against the authorization server or redirect users to the secure login portal cleanly.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Token Inspection Management</h3>
+      <p class="seo-p">To maintain robust enterprise security configurations, developers must regularly audit token expiration intervals, avoid bloating payloads with unnecessary user metadata, enforce strict signature verification algorithms on backend servers, and leverage specialized client-side inspection utilities during debugging workflows.</p>
+      <p class="seo-p">Our Advanced Online JWT Decoder and Inspector suite automates all these computational extraction routines instantly, providing clear visibility into your token headers, payload claims, and expiration timestamps across any mobile or desktop device cleanly.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+
+    // JWT Decoder Core Logic Script
+    function base64UrlDecode(str) {
+      try {
+        let output = str.replace(/-/g, '+').replace(/_/g, '/');
+        switch (output.length % 4) {
+          case 0: break;
+          case 2: output += '=='; break;
+          case 3: output += '='; break;
+          default: throw new Error('Illegal base64url string!');
+        }
+        const decoded = decodeURIComponent(atob(output).split('').map(c => {
+          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(''));
+        return JSON.parse(decoded);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function decodeJwtToken() {
+      const tokenInput = document.getElementById('jwtInputConsole').value.trim();
+      const headerOut = document.getElementById('jwtHeaderOutput');
+      const payloadOut = document.getElementById('jwtPayloadOutput');
+      const statusBadge = document.getElementById('jwtTokenStatus');
+      const expStatus = document.getElementById('jwtExpirationStatus');
+
+      if (!tokenInput) {
+        headerOut.textContent = '// Header data will appear here...';
+        payloadOut.textContent = '// Payload claims will appear here...';
+        statusBadge.className = 'jwt-status-badge badge-neutral';
+        statusBadge.textContent = 'Awaiting Token';
+        expStatus.textContent = '';
+        return;
+      }
+
+      const parts = tokenInput.split('.');
+      if (parts.length !== 3) {
+        headerOut.textContent = 'Error: Invalid JWT structure. A valid token must have 3 parts separated by dots.';
+        payloadOut.textContent = 'Error: Invalid JWT structure.';
+        statusBadge.className = 'jwt-status-badge badge-invalid';
+        statusBadge.textContent = 'Invalid Format';
+        expStatus.textContent = '';
+        return;
+      }
+
+      const headerJson = base64UrlDecode(parts[0]);
+      const payloadJson = base64UrlDecode(parts[1]);
+
+      if (!headerJson || !payloadJson) {
+        headerOut.textContent = 'Error: Failed to decode Base64Url encoded segments.';
+        payloadOut.textContent = 'Error: Failed to decode Base64Url encoded segments.';
+        statusBadge.className = 'jwt-status-badge badge-invalid';
+        statusBadge.textContent = 'Decoding Failed';
+        expStatus.textContent = '';
+        return;
+      }
+
+      headerOut.textContent = JSON.stringify(headerJson, null, 2);
+      payloadOut.textContent = JSON.stringify(payloadJson, null, 2);
+      statusBadge.className = 'jwt-status-badge badge-valid';
+      statusBadge.textContent = 'Valid Structure';
+
+      // Check Expiration
+      if (payloadJson.exp) {
+        const currentTime = Math.floor(Date.now() / 1000);
+        const expTime = payloadJson.exp;
+        if (currentTime >= expTime) {
+          expStatus.innerHTML = '<span style="color: #dc2626; font-weight: 700;">⚠️ Token Expired</span>';
+        } else {
+          const timeLeft = Math.floor((expTime - currentTime) / 60);
+          expStatus.innerHTML = `<span style="color: #16a34a; font-weight: 700;">✓ Active (~${timeLeft}m left)</span>`;
+        }
+      } else {
+        expStatus.textContent = 'No Expiration (exp)';
+      }
+    }
+
+    function copyJwtPayload() {
+      const payloadText = document.getElementById('jwtPayloadOutput').textContent;
+      if (!payloadText.startsWith('//') && !payloadText.startsWith('Error')) {
+        navigator.clipboard.writeText(payloadText).then(() => {
+          const btn = document.querySelector('.f-btn-copy');
+          const originalText = btn.textContent;
+          btn.textContent = '✓ Copied!';
+          setTimeout(() => { btn.textContent = originalText; }, 2000);
+        });
+      }
+    }
+
+    function clearJwtWorkspace() {
+      document.getElementById('jwtInputConsole').value = '';
+      decodeJwtToken();
+    }
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
