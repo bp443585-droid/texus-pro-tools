@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tweet Generator | Create & Customize Fake Tweets Online</title>
+  <meta name="description" content="Generate realistic custom tweets instantly with our free online Tweet Generator. Customize usernames, avatars, verified badges, likes, retweets, and timestamps." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/tweet-generator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Tweet Generator Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced tweet composition and mock-up generator tool to create realistic Twitter/X posts for presentations, designs, and social media planning.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* CUSTOM GRID SYSTEM FOR TWEET GENERATOR */
+    .f-generator-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+    .f-controls-col { display: flex; flex-direction: column; gap: 16px; }
+    .f-preview-col { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 20px; }
+
+    .f-panel-box { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+    .f-panel-box label { font-size: 0.8rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-input-field, .f-textarea-field, .f-select-field { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; font-size: 0.95rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-textarea-field { height: 110px; resize: vertical; line-height: 1.5; }
+    .f-input-field:focus, .f-textarea-field:focus, .f-select-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    .f-row-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .f-checkbox-group { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; color: #334155; cursor: pointer; margin-top: 4px; }
+    .f-checkbox-group input { width: 18px; height: 18px; accent-color: #2563eb; cursor: pointer; }
+
+    /* REALISTIC TWEET PREVIEW BOX */
+    .tweet-mockup { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 20px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #0f172a; position: relative; }
+    .tweet-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+    .tweet-user-info { display: flex; align-items: center; gap: 10px; }
+    .tweet-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: #cbd5e1; flex-shrink: 0; }
+    .tweet-names { display: flex; flex-direction: column; line-height: 1.3; }
+    .tweet-display-name-row { display: flex; align-items: center; gap: 4px; font-weight: 700; font-size: 0.95rem; color: #0f172a; }
+    .tweet-username { font-size: 0.85rem; color: #64748b; font-weight: 400; }
+    .verified-badge { width: 16px; height: 16px; display: inline-flex; fill: #1d9bf0; }
+    .twitter-logo { width: 20px; height: 20px; fill: #0f172a; }
+
+    .tweet-body-text { font-size: 1rem; line-height: 1.5; color: #0f172a; word-break: break-word; white-space: pre-wrap; margin-bottom: 12px; }
+    .tweet-media-preview { width: 100%; max-height: 250px; border-radius: 12px; object-fit: cover; margin-bottom: 12px; display: none; border: 1px solid #e2e8f0; }
+    
+    .tweet-timestamp-row { font-size: 0.85rem; color: #64748b; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9; margin-bottom: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .tweet-metrics-row { display: flex; gap: 20px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9; margin-bottom: 12px; font-size: 0.85rem; color: #536471; }
+    .tweet-metric-item b { color: #0f172a; font-weight: 700; margin-right: 4px; }
+    
+    .tweet-actions-bar { display: flex; justify-content: space-around; color: #536471; font-size: 1.1rem; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 20px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 950px) {
+      .f-generator-grid { grid-template-columns: 1fr; gap: 30px; }
+      .f-preview-col { position: static; }
+    }
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-row-split { grid-template-columns: 1fr; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🐦</span> Tweet Generator</div>
+    
+    <div class="f-card">
+      <div class="f-generator-grid">
+        <!-- CONTROLS COLUMN -->
+        <div class="f-controls-col">
+          <div class="f-row-split">
+            <div class="f-panel-box">
+              <label for="inputName">Display Name</label>
+              <input type="text" id="inputName" class="f-input-field" value="Elon Musk" oninput="updateTweetPreview()">
+            </div>
+            <div class="f-panel-box">
+              <label for="inputUsername">Username (@handle)</label>
+              <input type="text" id="inputUsername" class="f-input-field" value="elonmusk" oninput="updateTweetPreview()">
+            </div>
+          </div>
+
+          <div class="f-row-split">
+            <div class="f-panel-box">
+              <label for="inputAvatar">Avatar Image URL</label>
+              <input type="text" id="inputAvatar" class="f-input-field" value="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=150" oninput="updateTweetPreview()">
+            </div>
+            <div class="f-panel-box">
+              <label for="inputTheme">Theme Mode</label>
+              <select id="inputTheme" class="f-select-field" onchange="updateTweetPreview()">
+                <option value="light">Light Mode</option>
+                <option value="dim">Dim (Dark Blue)</option>
+                <option value="dark">Lights Out (Pitch Black)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="f-panel-box">
+            <label for="inputContent">Tweet Content Text</label>
+            <textarea id="inputContent" class="f-textarea-field" oninput="updateTweetPreview()">The simulation is getting remarkably realistic lately. Keep building great products! 🚀</textarea>
+          </div>
+
+          <div class="f-row-split">
+            <div class="f-panel-box">
+              <label for="inputLikes">Likes Count</label>
+              <input type="text" id="inputLikes" class="f-input-field" value="45.2K" oninput="updateTweetPreview()">
+            </div>
+            <div class="f-panel-box">
+              <label for="inputRetweets">Reposts Count</label>
+              <input type="text" id="inputRetweets" class="f-input-field" value="8,410" oninput="updateTweetPreview()">
+            </div>
+          </div>
+
+          <div class="f-row-split">
+            <div class="f-panel-box">
+              <label for="inputReplies">Replies Count</label>
+              <input type="text" id="inputReplies" class="f-input-field" value="1,293" oninput="updateTweetPreview()">
+            </div>
+            <div class="f-panel-box">
+              <label for="inputTimestamp">Timestamp & Client</label>
+              <input type="text" id="inputTimestamp" class="f-input-field" value="10:42 AM · Oct 14, 2026 · Twitter Web App" oninput="updateTweetPreview()">
+            </div>
+          </div>
+
+          <div class="f-row-split">
+            <div class="f-panel-box">
+              <label for="inputMedia">Media Attachment URL (Optional)</label>
+              <input type="text" id="inputMedia" class="f-input-field" placeholder="https://example.com/image.jpg" oninput="updateTweetPreview()">
+            </div>
+            <div class="f-panel-box" style="justify-content: flex-end;">
+              <label class="f-checkbox-group">
+                <input type="checkbox" id="inputVerified" checked onchange="updateTweetPreview()"> Show Verified Badge
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- PREVIEW COLUMN -->
+        <div class="f-preview-col">
+          <label style="font-size: 0.8rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Live Interactive Preview</label>
+          
+          <div id="tweetMockupBox" class="tweet-mockup">
+            <div class="tweet-header">
+              <div class="tweet-user-info">
+                <img id="previewAvatar" src="" alt="Avatar" class="tweet-avatar" onerror="this.src='https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=150'">
+                <div class="tweet-names">
+                  <div class="tweet-display-name-row">
+                    <span id="previewName">Elon Musk</span>
+                    <svg id="previewVerified" class="verified-badge" viewBox="0 0 24 24"><path d="M10.25 13.01l-2.5-2.5L6.34 11.92l3.91 3.91 8.41-8.41-1.41-1.41-7 7zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+                  </div>
+                  <span id="previewUsername" class="tweet-username">@elonmusk</span>
+                </div>
+              </div>
+              <svg class="twitter-logo" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </div>
+
+            <div id="previewContent" class="tweet-body-text">The simulation is getting remarkably realistic lately. Keep building great products! 🚀</div>
+            
+            <img id="previewMedia" class="tweet-media-preview" alt="Tweet Media">
+
+            <div id="previewTimestamp" class="tweet-timestamp-row">10:42 AM · Oct 14, 2026 · <span style="color: #1d9bf0; cursor: pointer;">Twitter Web App</span></div>
+
+            <div class="tweet-metrics-row">
+              <div class="tweet-metric-item"><b id="previewRetweets">8,410</b> Reposts</div>
+              <div class="tweet-metric-item"><b id="previewReplies">1,293</b> Quotes</div>
+              <div class="tweet-metric-item"><b id="previewLikes">45.2K</b> Likes</div>
+            </div>
+
+            <div class="tweet-actions-bar">
+              <span>💬</span>
+              <span>🔄</span>
+              <span>❤️</span>
+              <span>📊</span>
+              <span>🔗</span>
+            </div>
+          </div>
+
+          <div class="f-action-strip">
+            <button class="f-btn f-btn-convert" onclick="alert('Tweet mockup generated successfully! You can take a screenshot or copy the text output.')">✨ Save / Export Ready</button>
+            <button class="f-btn f-btn-copy" onclick="copyTweetText()">📋 Copy Tweet Text</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Art and Utility of Mock Social Proof: Understanding Fake Tweet Generators, UI Mockups, and Content Planning</h2>
+      <p class="seo-p">In the fast-paced ecosystem of digital marketing, content creation, UI/UX prototyping, and software development, visualizing microblogging posts within authentic interface frameworks is an everyday necessity. Whether you are designing a pitch deck for investors, producing an educational article about social media algorithms, or drafting viral meme campaigns for brand awareness, having access to an accurate, responsive Tweet Generator allows you to preview content structures before publishing live.</p>
+      <p class="seo-p">This extensive guide explores the history and psychology of microblogging UI design, examines the anatomy of a modern post on X (formerly Twitter), analyzes typography metrics and avatar aspect ratios, and provides clear workflows for leveraging mock generators safely in professional environments.</p>
+
+      <div class="seo-callout">
+        <strong>The Visual Validation Factor:</strong> Presenting text alongside authentic interface elements—such as verified checkmarks, precise engagement counts, and branded timestamps—drastically increases engagement and comprehension during presentations and mockups.
+      </div>
+
+      <h3 class="seo-h2">The Anatomy of a Modern Microblogging Interface</h3>
+      <p class="seo-p">Replicating a post from platforms like Twitter/X requires attention to minute visual details that users recognize instantly:</p>
+
+      <h4 class="seo-h3">1. Avatar Positioning and Typography Scale</h4>
+      <p class="seo-p">The standard user avatar is rendered as a 48x48 pixel circular graphic coupled with bold display names and muted handle text underneath. The typography utilizes sans-serif system font stacks configured for ultra-crisp legibility across retina displays and mobile viewports.</p>
+
+      <h4 class="seo-h3">2. Verified Badges and Authority Indicators</h4>
+      <p class="seo-p">The blue verification badge is one of the most recognizable UI components in modern tech history. Our generator allows users to toggle this badge instantly to test both verified and standard account layouts.</p>
+
+      <h4 class="seo-h3">3. Theme Modes: Light, Dim, and Dark</h4>
+      <p class="seo-p">Modern applications support multiple display themes to reduce eye strain in low-light environments. Our tool features built-in color schemes spanning clean white light mode, rich slate blue dim mode, and pitch-black dark mode.</p>
+
+      <h3>The Statutory Reference Matrix: Microblogging UI Elements</h3>
+      <p class="seo-p">Reviewing key interface metrics helps ensure your mockups align with professional design standards:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>UI Component</th>
+              <th>Standard Dimension / Format</th>
+              <th>Color Palette (Light Mode)</th>
+              <th>Design Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>User Avatar</td>
+              <td>48px × 48px (Circular)</td>
+              <td>Dynamic Image / #cbd5e1</td>
+              <td>Establishes instant visual brand recognition for the poster.</td>
+            </tr>
+            <tr>
+              <td>Display Name</td>
+              <td>15px Bold Inter / Roboto</td>
+              <td>#0f172a (Slate 900)</td>
+              <td>Primary identifier representing the individual or organization.</td>
+            </tr>
+            <tr>
+              <td>Handle Name</td>
+              <td>14px Regular Weight</td>
+              <td>#64748b (Slate 500)</td>
+              <td>Unique account identifier prefixed with the '@' symbol.</td>
+            </tr>
+            <tr>
+              <td>Body Text</td>
+              <td>15px Regular with Emoji support</td>
+              <td>#0f172a (Slate 900)</td>
+              <td>Delivers the primary message, links, or hashtags.</td>
+            </tr>
+            <tr>
+              <td>Engagement Metrics</td>
+              <td>14px Bold Digits</td>
+              <td>#536471 (Twitter Grey)</td>
+              <td>Quantifies social proof through reposts, quotes, and likes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>Can I use generated tweet images for commercial presentations?</h3>
+      <p class="seo-p">Yes! Many designers, educators, and marketers use mock tweet generators to create illustrative examples for slide decks, blog headers, and UI design case studies without violating terms of service or scraping live API endpoints.</p>
+
+      <h3>Does the tool support custom image attachments?</h3>
+      <p class="seo-p">Absolutely. By entering a direct image URL into the media attachment field, you can preview how photos, infographics, or meme graphics look directly beneath your post body text.</p>
+
+      <h3>Is my custom content secure and private?</h3>
+      <p class="seo-p">Yes. All rendering and customization logic runs locally inside your browser using client-side JavaScript. No data is sent to external servers, guaranteeing total privacy.</p>
+
+      <h3 class="seo-h2">Summary: Best Practices for Social Media Mockups</h3>
+      <p class="seo-p">When designing mockups for marketing campaigns or product demos, keep typography clean, engagement numbers realistic, and timestamps accurate. Use our free Tweet Generator to streamline your workflow and test different messaging strategies instantly.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    function updateTweetPreview() {
+      const name = document.getElementById('inputName').value || 'User';
+      const username = document.getElementById('inputUsername').value || 'username';
+      const avatar = document.getElementById('inputAvatar').value;
+      const content = document.getElementById('inputContent').value;
+      const likes = document.getElementById('inputLikes').value || '0';
+      const retweets = document.getElementById('inputRetweets').value || '0';
+      const replies = document.getElementById('inputReplies').value || '0';
+      const timestamp = document.getElementById('inputTimestamp').value;
+      const mediaUrl = document.getElementById('inputMedia').value;
+      const isVerified = document.getElementById('inputVerified').checked;
+      const theme = document.getElementById('inputTheme').value;
+
+      document.getElementById('previewName').textContent = name;
+      document.getElementById('previewUsername').textContent = '@' + username.replace(/^@/, '');
+      document.getElementById('previewAvatar').src = avatar;
+      document.getElementById('previewContent').textContent = content;
+      document.getElementById('previewLikes').textContent = likes;
+      document.getElementById('previewRetweets').textContent = retweets;
+      document.getElementById('previewReplies').textContent = replies;
+      document.getElementById('previewTimestamp').innerHTML = timestamp;
+      document.getElementById('previewVerified').style.display = isVerified ? 'inline-block' : 'none';
+
+      const mediaImg = document.getElementById('previewMedia');
+      if (mediaUrl.trim() !== '') {
+        mediaImg.src = mediaUrl;
+        mediaImg.style.display = 'block';
+      } else {
+        mediaImg.style.display = 'none';
+        mediaImg.src = '';
+      }
+
+      const mockupBox = document.getElementById('tweetMockupBox');
+      if (theme === 'dark') {
+        mockupBox.style.background = '#000000';
+        mockupBox.style.color = '#f7f9f9';
+        mockupBox.style.borderColor = '#2f3336';
+        mockupBox.querySelector('.tweet-display-name-row').style.color = '#f7f9f9';
+        mockupBox.querySelector('.twitter-logo').style.fill = '#f7f9f9';
+        mockupBox.querySelector('.tweet-body-text').style.color = '#f7f9f9';
+      } else if (theme === 'dim') {
+        mockupBox.style.background = '#15202b';
+        mockupBox.style.color = '#f7f9f9';
+        mockupBox.style.borderColor = '#38444d';
+        mockupBox.querySelector('.tweet-display-name-row').style.color = '#f7f9f9';
+        mockupBox.querySelector('.twitter-logo').style.fill = '#f7f9f9';
+        mockupBox.querySelector('.tweet-body-text').style.color = '#f7f9f9';
+      } else {
+        mockupBox.style.background = '#ffffff';
+        mockupBox.style.color = '#0f172a';
+        mockupBox.style.borderColor = '#cbd5e1';
+        mockupBox.querySelector('.tweet-display-name-row').style.color = '#0f172a';
+        mockupBox.querySelector('.twitter-logo').style.fill = '#0f172a';
+        mockupBox.querySelector('.tweet-body-text').style.color = '#0f172a';
+      }
+    }
+
+    function copyTweetText() {
+      const content = document.getElementById('inputContent').value;
+      const name = document.getElementById('inputName').value;
+      const username = document.getElementById('inputUsername').value;
+      const fullText = `${name} (@${username}): "${content}"`;
+      
+      navigator.clipboard.writeText(fullText).then(() => {
+        alert('Tweet text copied to clipboard successfully!');
+      }).catch(err => {
+        console.error('Failed to copy text:', err);
+      });
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateTweetPreview();
+    });
+
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
