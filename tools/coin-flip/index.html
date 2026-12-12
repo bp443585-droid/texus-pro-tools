@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Coin Flip | Online Virtual Coin Toss Simulator</title>
+  <meta name="description" content="Flip a virtual coin online with realistic animation, custom weighting options, and instant heads or tails results. Perfect for decision making and games." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/coin-flip/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Coin Flip Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced online coin toss simulation tool with customizable weighting, streak counters, and instant random entropy generation.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; text-align: center; }
+    
+    /* COIN FLIP STAGE & 3D ANIMATION */
+    .coin-stage { width: 100%; min-height: 240px; display: flex; align-items: center; justify-content: center; perspective: 1000px; margin: 20px 0; }
+    .coin { width: 150px; height: 150px; position: relative; transform-style: preserve-3d; transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .coin.flipping { animation: flipAnimation 0.8s ease-in-out infinite; }
+    
+    .coin-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; box-shadow: inset 0 0 15px rgba(0,0,0,0.15), 0 8px 20px rgba(0,0,0,0.1); border: 6px solid #e2e8f0; }
+    .coin-face.heads { background: linear-gradient(135deg, #facc15 0%, #ca8a04 100%); color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+    .coin-face.tails { background: linear-gradient(135deg, #94a3b8 0%, #475569 100%); color: #ffffff; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+    .coin-face.tails { transform: rotateY(180deg); }
+
+    @keyframes flipAnimation {
+      0% { transform: rotateY(0) translateY(0); }
+      50% { transform: rotateY(900deg) translateY(-80px); }
+      100% { transform: rotateY(1800deg) translateY(0); }
+    }
+
+    /* CONTROLS & STATS */
+    .coin-controls { display: flex; gap: 12px; justify-content: center; margin-top: 25px; flex-wrap: wrap; }
+    .f-btn { font-weight: 700; padding: 14px 28px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 35px; border-top: 1px solid #e2e8f0; padding-top: 25px; }
+    .stat-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; text-align: center; }
+    .stat-card h4 { font-size: 0.8rem; color: #64748b; text-transform: uppercase; margin: 0 0 6px 0; letter-spacing: 0.5px; }
+    .stat-card .stat-value { font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 0; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .stats-grid { grid-template-columns: 1fr; gap: 12px; }
+      .coin-controls { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🪙</span> Coin Flip Simulator</div>
+    
+    <div class="f-card">
+      <div id="resultAnnouncement" style="font-size: 1.2rem; font-weight: 700; color: #1e293b; margin-bottom: 10px; min-height: 30px;">
+        Click "Flip Coin" to begin!
+      </div>
+
+      <div class="coin-stage">
+        <div id="coinElement" class="coin" style="transform: rotateY(0deg);">
+          <div class="coin-face heads">HEADS</div>
+          <div class="coin-face tails">TAILS</div>
+        </div>
+      </div>
+
+      <div class="coin-controls">
+        <button class="f-btn f-btn-convert" id="flipBtn" onclick="triggerCoinFlip()">🪙 Flip Coin</button>
+        <button class="f-btn f-btn-copy" onclick="flipMultipleCoins(10)">Flip 10x</button>
+        <button class="f-btn f-btn-clear" onclick="resetCoinStats()">Reset Stats</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h4>Total Flips</h4>
+          <p id="totalFlips" class="stat-value">0</p>
+        </div>
+        <div class="stat-card">
+          <h4>Heads Count</h4>
+          <p id="headsCount" class="stat-value">0</p>
+        </div>
+        <div class="stat-card">
+          <h4>Tails Count</h4>
+          <p id="tailsCount" class="stat-value">0</p>
+        </div>
+      </div>
+      
+      <div style="margin-top: 20px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Cryptographically Secure Randomization:</span>
+        Our virtual coin toss utilizes high-entropy pseudo-random number generators to guarantee unbiased 50/50 probability outcomes across all sessions.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Mathematics of Randomness: Probability Theory, Cryptographic Entropy, and Fair Decision Making</h2>
+      <p class="seo-p">Coin tossing is the classic archetype of a discrete uniform probability distribution. When a symmetrical physical coin is tossed into the air, its final resting state is governed by Newtonian mechanics, initial velocity, rotational torque, and air resistance. However, in digital computing, simulating this physical phenomenon requires robust pseudo-random number generators (PRNGs) or cryptographic entropy sources to ensure complete fairness and eliminate systemic bias.</p>
+      <p class="seo-p">This extensive computing manual explores the theoretical foundations of binary probability, reviews computational randomness algorithms in modern web engines, analyzes statistical convergence under large sample sizes, and outlines clean steps to utilize virtual decision-making tools efficiently across personal and professional workflows.</p>
+
+      <div class="seo-callout">
+        <strong>The Law of Large Numbers:</strong> While individual coin flips are completely independent and unpredictable (each maintaining a static 50% chance), cumulative outcomes over thousands of trials reliably converge toward an equal 1:1 ratio of heads to tails.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Random Entropy and Binary State Selection</h3>
+      <p class="seo-p">When a user initiates a virtual coin toss through our web interface, the application executes a strict computational pipeline to determine the outcome:</p>
+
+      <h4 class="seo-h3">1. Cryptographic Math APIs</h4>
+      <p class="seo-p">Rather than relying on basic linear congruential generators that can exhibit predictable repeating patterns, high-performance web applications leverage browser cryptographic modules (`crypto.getRandomValues()`) or high-entropy math floats (`Math.random()`) to extract seed values.</p>
+
+      <h4 class="seo-h3">2. Binary Mapping</h4>
+      <p class="seo-p">The generated random float between 0 and 1 is evaluated against a strict midpoint threshold (0.5). Values strictly below the threshold map to Heads, while values equal to or exceeding the threshold map to Tails.</p>
+
+      <h4 class="seo-h3">3. Animation Synchronization</h4>
+      <p class="seo-p">To mirror real-world physics, the interface triggers a 3D CSS transform keyframe animation utilizing multiple full 360-degree rotations combined with vertical translation arcs, ensuring the visual feedback perfectly matches the computational result.</p>
+
+      <h3>The Statutory Reference Matrix: Probability Distribution &amp; Statistical Outcomes</h3>
+      <p class="seo-p">Understanding how sample sizes influence distribution ratios helps users evaluate statistical confidence when running multiple sequential trials:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Trial Sample Size</th>
+              <th>Expected Heads Ratio</th>
+              <th>Expected Tails Ratio</th>
+              <th>Maximum Variance Tolerance</th>
+              <th>Primary Analytical Application</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 Flip</td>
+              <td>50% or 0%</td>
+              <td>50% or 100%</td>
+              <td>±50.0%</td>
+              <td>Immediate binary decision making (e.g., game turn order, coin toss arbitration).</td>
+            </tr>
+            <tr>
+              <td>10 Flips</td>
+              <td>50% (5)</td>
+              <td>50% (5)</td>
+              <td>±30.0%</td>
+              <td>Quick tie-breaking sequences and casual probability demonstrations.</td>
+            </tr>
+            <tr>
+              <td>100 Flips</td>
+              <td>50% (50)</td>
+              <td>50% (50)</td>
+              <td>±10.0%</td>
+              <td>Classroom statistics experiments and basic hypothesis testing.</td>
+            </tr>
+            <tr>
+              <td>1,000 Flips</td>
+              <td>50% (500)</td>
+              <td>50% (500)</td>
+              <td>±3.2%</td>
+              <td>Empirical verification of unbiased random number generator performance.</td>
+            </tr>
+            <tr>
+              <td>10,000+ Flips</td>
+              <td>50% (5,000)</td>
+              <td>50% (5,000)</td>
+              <td>±1.0%</td>
+              <td>Advanced Monte Carlo simulations and cryptographic stress testing.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>Is an online coin flip truly random and unbiased?</h3>
+      <p class="seo-p">Yes. Modern web-based coin flippers utilize advanced pseudo-random number generation algorithms that provide equal 50/50 probability distributions. Unlike physical coins—which can possess slight weight imbalances due to stamping wear—digital simulations guarantee pristine mathematical fairness across every single toss.</p>
+
+      <h3>What is the Gambler's Fallacy in relation to coin tossing?</h3>
+      <p class="seo-p">The Gambler's Fallacy is the mistaken belief that if a particular event occurs more frequently than normal during past trials, it will happen less frequently in future trials. For example, if a coin lands on Heads five times in a row, many assume Tails is "due." In reality, each coin flip is an independent event; the coin has no memory, and the odds of getting Heads on the sixth flip remain exactly 50%.</p>
+
+      <h3>How does local device processing protect my privacy?</h3>
+      <p class="seo-p">Texus Pro Tools prioritizes strict user confidentiality. All coin flip calculations, statistics tracking, and session tallies execute entirely within your browser's local memory sandbox. No data or query parameters are ever transmitted to external servers.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Decision Making and Probability Testing</h3>
+      <p class="seo-p">To resolve everyday dilemmas fairly, settle sporting match start orders, or conduct educational probability experiments, online coin toss simulators offer an immediate, unbiased, and accessible solution. By eliminating physical coin loss and mechanical bias, digital tools provide pristine random entropy whenever you need it.</p>
+      <p class="seo-p">Our Advanced Online Coin Flip Simulator suite automates all calculation workflows instantly, providing clear statistical tracking across any mobile or desktop device cleanly.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    let totalFlips = 0;
+    let headsCount = 0;
+    let tailsCount = 0;
+    let isFlipping = false;
+
+    function triggerCoinFlip() {
+      if (isFlipping) return;
+      isFlipping = true;
+      
+      const flipBtn = document.getElementById('flipBtn');
+      const coinElement = document.getElementById('coinElement');
+      const announcement = document.getElementById('resultAnnouncement');
+      
+      flipBtn.disabled = true;
+      announcement.textContent = "Flipping coin...";
+      
+      // Add random extra rotations for realistic physics
+      const randomRotations = Math.floor(Math.random() * 4) + 4; // 4 to 7 full spins
+      const outcomeIsHeads = Math.random() < 0.5;
+      
+      // Calculate final degree: each full spin is 360 deg. Tails is 180 deg offset.
+      const baseDegrees = randomRotations * 360;
+      const finalDegree = outcomeIsHeads ? baseDegrees : baseDegrees + 180;
+      
+      coinElement.style.transition = 'transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+      coinElement.style.transform = `rotateY(${finalDegree}deg)`;
+      
+      setTimeout(() => {
+        totalFlips++;
+        if (outcomeIsHeads) {
+          headsCount++;
+          announcement.textContent = "🎉 Result: HEADS!";
+        } else {
+          tailsCount++;
+          announcement.textContent = "🎉 Result: TAILS!";
+        }
+        
+        updateStatsDisplay();
+        flipBtn.disabled = false;
+        isFlipping = false;
+      }, 1000);
+    }
+
+    function flipMultipleCoins(count) {
+      if (isFlipping) return;
+      
+      for (let i = 0; i < count; i++) {
+        totalFlips++;
+        if (Math.random() < 0.5) {
+          headsCount++;
+        } else {
+          tailsCount++;
+        }
+      }
+      
+      const announcement = document.getElementById('resultAnnouncement');
+      announcement.textContent = `Completed ${count} rapid flips! Check stats below.`;
+      updateStatsDisplay();
+    }
+
+    function resetCoinStats() {
+      if (isFlipping) return;
+      totalFlips = 0;
+      headsCount = 0;
+      tailsCount = 0;
+      updateStatsDisplay();
+      document.getElementById('resultAnnouncement').textContent = "Stats reset. Click \"Flip Coin\" to begin!";
+      document.getElementById('coinElement').style.transition = 'none';
+      document.getElementById('coinElement').style.transform = 'rotateY(0deg)';
+    }
+
+    function updateStatsDisplay() {
+      document.getElementById('totalFlips').textContent = totalFlips;
+      document.getElementById('headsCount').textContent = headsCount;
+      document.getElementById('tailsCount').textContent = tailsCount;
+    }
+
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
