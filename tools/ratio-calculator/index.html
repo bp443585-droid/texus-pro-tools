@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ratio Calculator | Solve Proportions & Aspect Ratios Online</title>
+  <meta name="description" content="Calculate missing proportion values instantly with our free online Ratio Calculator. Simplify ratios, solve for X, and scale screen dimensions effortlessly." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/ratio-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Ratio Calculator Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced mathematical utility to calculate proportions, simplify ratios, scale image dimensions, and solve missing values efficiently.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* RATIO CALCULATOR SPECIFIC STYLING */
+    .calc-mode-tabs { display: flex; gap: 10px; margin-bottom: 25px; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; flex-wrap: wrap; }
+    .calc-tab { background: #f8fafc; border: 1px solid #e2e8f0; color: #475569; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; }
+    .calc-tab.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+
+    .calc-section { display: none; }
+    .calc-section.active { display: block; }
+
+    .ratio-grid { display: flex; align-items: center; justify-content: center; gap: 20px; margin: 30px 0; flex-wrap: wrap; }
+    .ratio-box { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 20px; display: flex; align-items: center; gap: 15px; }
+    .ratio-group { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+    .ratio-group label { font-size: 0.75rem; color: #475569; font-weight: 700; text-transform: uppercase; }
+    .ratio-input { width: 90px; height: 50px; text-align: center; font-size: 1.4rem; font-weight: 700; font-family: inherit; background: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; color: #0f172a; outline: none; transition: all 0.2s; }
+    .ratio-input:focus { border-color: #2563eb; }
+    .ratio-input.result-highlight { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+    
+    .ratio-colon { font-size: 1.8rem; font-weight: 800; color: #94a3b8; margin-top: 15px; }
+    .ratio-equals { font-size: 1.8rem; font-weight: 800; color: #475569; margin: 0 10px; }
+
+    .result-display-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; margin-top: 25px; text-align: center; }
+    .result-display-title { font-size: 0.85rem; color: #64748b; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+    .result-display-value { font-size: 1.8rem; color: #0f172a; font-weight: 800; font-family: 'Courier New', Courier, monospace; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 30px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .ratio-grid { gap: 10px; }
+      .ratio-box { padding: 12px; }
+      .ratio-input { width: 70px; height: 44px; font-size: 1.2rem; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>📐</span> Ratio Calculator</div>
+    
+    <div class="f-card">
+      <div class="calc-mode-tabs">
+        <button class="calc-tab active" onclick="switchTab('solve')">Solve Proportion (A:B = C:X)</button>
+        <button class="calc-tab" onclick="switchTab('simplify')">Simplify Ratio (A:B)</button>
+        <button class="calc-tab" onclick="switchTab('scale')">Image Dimension Scaler</button>
+      </div>
+
+      <!-- MODE 1: SOLVE PROPORTION -->
+      <div id="tab-solve" class="calc-section active">
+        <div style="font-size: 0.95rem; color: #475569; margin-bottom: 20px; font-weight: 500;">
+          Solve for the missing value (<b>X</b>) in a proportional relationship. Leave one field blank or enter values to calculate automatically.
+        </div>
+        
+        <div class="ratio-grid">
+          <div class="ratio-box">
+            <div class="ratio-group">
+              <label for="pA">Value A</label>
+              <input type="number" id="pA" class="ratio-input" value="2" oninput="calculateProportion()">
+            </div>
+            <div class="ratio-colon">:</div>
+            <div class="ratio-group">
+              <label for="pB">Value B</label>
+              <input type="number" id="pB" class="ratio-input" value="3" oninput="calculateProportion()">
+            </div>
+          </div>
+
+          <div class="ratio-equals">=</div>
+
+          <div class="ratio-box">
+            <div class="ratio-group">
+              <label for="pC">Value C</label>
+              <input type="number" id="pC" class="ratio-input" value="4" oninput="calculateProportion()">
+            </div>
+            <div class="ratio-colon">:</div>
+            <div class="ratio-group">
+              <label for="pX">Value X</label>
+              <input type="number" id="pX" class="ratio-input result-highlight" value="" placeholder="X" oninput="calculateProportion('X')">
+            </div>
+          </div>
+        </div>
+
+        <div class="result-display-card">
+          <div class="result-display-title">Calculation Result & Formula breakdown</div>
+          <div id="solveResult" class="result-display-value">X = 6</div>
+        </div>
+      </div>
+
+      <!-- MODE 2: SIMPLIFY RATIO -->
+      <div id="tab-simplify" class="calc-section">
+        <div style="font-size: 0.95rem; color: #475569; margin-bottom: 20px; font-weight: 500;">
+          Reduce any ratio to its simplest lowest terms using Greatest Common Divisor (GCD) math.
+        </div>
+
+        <div class="ratio-grid" style="justify-content: center;">
+          <div class="ratio-box">
+            <div class="ratio-group">
+              <label for="sA">Term A</label>
+              <input type="number" id="sA" class="ratio-input" value="12" oninput="calculateSimplify()">
+            </div>
+            <div class="ratio-colon">:</div>
+            <div class="ratio-group">
+              <label for="sB">Term B</label>
+              <input type="number" id="sB" class="ratio-input" value="18" oninput="calculateSimplify()">
+            </div>
+          </div>
+        </div>
+
+        <div class="result-display-card">
+          <div class="result-display-title">Simplified Ratio Result</div>
+          <div id="simplifyResult" class="result-display-value">2 : 3</div>
+        </div>
+      </div>
+
+      <!-- MODE 3: IMAGE DIMENSION SCALER -->
+      <div id="tab-scale" class="calc-section">
+        <div style="font-size: 0.95rem; color: #475569; margin-bottom: 20px; font-weight: 500;">
+          Scale image or video resolutions proportionally (e.g., 16:9 widescreen or custom dimensions).
+        </div>
+
+        <div class="ratio-grid">
+          <div class="ratio-box">
+            <div class="ratio-group">
+              <label for="origW">Orig Width</label>
+              <input type="number" id="origW" class="ratio-input" value="1920" oninput="calculateScale()">
+            </div>
+            <div class="ratio-colon">×</div>
+            <div class="ratio-group">
+              <label for="origH">Orig Height</label>
+              <input type="number" id="origH" class="ratio-input" value="1080" oninput="calculateScale()">
+            </div>
+          </div>
+
+          <div class="ratio-equals">➔</div>
+
+          <div class="ratio-box">
+            <div class="ratio-group">
+              <label for="newW">New Width</label>
+              <input type="number" id="newW" class="ratio-input" value="1280" oninput="calculateScale('width')">
+            </div>
+            <div class="ratio-colon">×</div>
+            <div class="ratio-group">
+              <label for="newH">New Height</label>
+              <input type="number" id="newH" class="ratio-input result-highlight" value="" placeholder="Auto" oninput="calculateScale('height')">
+            </div>
+          </div>
+        </div>
+
+        <div class="result-display-card">
+          <div class="result-display-title">Scaled Dimension Output</div>
+          <div id="scaleResult" class="result-display-value">1280 × 720</div>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="runActiveCalculation()">Calculate Again</button>
+        <button class="f-btn f-btn-copy" id="copyResultBtn" onclick="copyResultToClipboard()">📋 Copy Result</button>
+        <button class="f-btn f-btn-clear" onclick="clearActiveWorkspace()">Clear</button>
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering Mathematical Proportions: Proportional Scaling, Aspect Ratio Formulas, and Practical Applications</h2>
+      <p class="seo-p">Ratios and proportions form the mathematical backbone of engineering, graphic design, culinary arts, financial planning, and everyday problem-solving. A ratio compares two quantities by division, indicating how many times one value contains or relates to another. When two ratios are set equal to each other, they form a proportion (e.g., A : B = C : D). Understanding how to solve missing variables, reduce fractions to lowest terms, and scale visual or physical quantities accurately is an essential skill for professionals across diverse industries.</p>
+      <p class="seo-p">This comprehensive technical guide explores the mechanics of cross-multiplication, breaks down Greatest Common Divisor algorithms, examines display resolution scaling standards, and provides practical insights into leveraging automated calculators for precision work.</p>
+
+      <div class="seo-callout">
+        <strong>The Fundamental Proportional Law:</strong> In any valid proportion equation where <b>A / B = C / D</b>, the cross products are always equal: <b>A × D = B × C</b>. This algebraic property allows us to solve for any single missing variable instantly.
+      </div>
+
+      <h3 class="seo-h2">Core Mathematical Principles: How Proportions and Ratios Work</h3>
+      <p class="seo-p">To effectively manipulate and calculate ratios, it is important to understand the three primary operational modes integrated into our utility suite:</p>
+
+      <h4 class="seo-h3">1. Solving for X in Proportions (Cross-Multiplication)</h4>
+      <p class="seo-p">When three out of four values in a ratio equation are known (such as A, B, and C), the fourth value (X) can be computed using standard cross-multiplication. For instance, if you are evaluating <b>2 : 3 = 4 : X</b>, the formula rearranges to: <b>X = (B × C) / A</b>. Evaluating this yields `(3 × 4) / 2 = 6`, confirming that `2:3` is perfectly proportional to `4:6`.</p>
+
+      <h4 class="seo-h3">2. Simplifying Ratios via Greatest Common Divisor (GCD)</h4>
+      <p class="seo-p">Reducing a ratio involves dividing both terms by their largest common integer factor. For example, simplifying `12 : 18` requires finding the GCD of 12 and 18, which is 6. Dividing both terms by 6 results in the fully reduced ratio of `2 : 3`. This is crucial for cooking recipes, financial portfolios, and scaling chemical mixtures.</p>
+
+      <h4 class="seo-h3">3. Maintaining Aspect Ratios for Digital Media</h4>
+      <p class="seo-p">Digital displays, photography frames, and video production rely heavily on constant aspect ratios (such as 16:9, 4:3, or 21:9). When resizing an image from 1920×1080 pixels down to a custom width of 1280 pixels, our ratio engine scales the height proportionally to prevent visual distortion or stretching artifacts.</p>
+
+      <h3>Standard Reference Table: Common Aspect Ratios and Proportions</h3>
+      <p class="seo-p">Reviewing standard proportional relationships helps verify design parameters and software layouts across standard screen sizes and layouts:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Application Category</th>
+              <th>Standard Ratio</th>
+              <th>Sample Resolution / Quantity A</th>
+              <th>Proportional Output / Quantity B</th>
+              <th>Primary Use Case & Industry Standard</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Widescreen Video</td>
+              <td><b>16 : 9</b></td>
+              <td>1920 × 1080 px</td>
+              <td>1280 × 720 px (HD)</td>
+              <td>Standard modern monitors, YouTube videos, HDTV broadcasting, and presentations.</td>
+            </tr>
+            <tr>
+              <td>Cinematic Widescreen</td>
+              <td><b>21 : 9</b></td>
+              <td>2560 × 1080 px</td>
+              <td>3440 × 1440 px (UWQHD)</td>
+              <td>Ultra-wide computer gaming monitors and theatrical movie screenings.</td>
+            </tr>
+            <tr>
+              <td>Classic Photography</td>
+              <td><b>4 : 3</b></td>
+              <td>1024 × 768 px</td>
+              <td>800 × 600 px</td>
+              <td>Legacy cathode-ray tube (CRT) displays, vintage cameras, and iPad screens.</td>
+            </tr>
+            <tr>
+              <td>Square Social Post</td>
+              <td><b>1 : 1</b></td>
+              <td>1080 × 1080 px</td>
+              <td>500 × 500 px</td>
+              <td>Instagram feed posts, avatar profile graphics, and product thumbnail grids.</td>
+            </tr>
+            <tr>
+              <td>Architectural Scale</td>
+              <td><b>1 : 50</b></td>
+              <td>2 cm drawing unit</td>
+              <td>100 cm real-world unit</td>
+              <td>Blueprint architectural drafting, engineering models, and floor plan scaling.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Ratio Calculations Explained</h3>
+
+      <h3>How do I calculate a missing value in a ratio manually?</h3>
+      <p class="seo-p">To find a missing value in the proportion A : B = C : X, multiply value B by value C, then divide the product by value A. The formula is written as `X = (B × C) / A`. Our online calculator automates this calculation instantly as you type.</p>
+
+      <h3>What is the difference between a ratio and a fraction?</h3>
+      <p class="seo-p">While both express the relationship between two numbers, a fraction compares a part to a whole (e.g., 3/4 means 3 parts out of 4 total parts), whereas a ratio compares two distinct quantities to each other (e.g., 3:1 means 3 parts of ingredient A for every 1 part of ingredient B).</p>
+
+      <h3>Is my data secure when using this online calculator?</h3>
+      <p class="seo-p">Yes. All calculations performed on Texus Pro Tools run entirely inside your browser's local JavaScript engine. No numbers, inputs, or personal formulas are ever transmitted or stored on external servers, ensuring complete privacy.</p>
+
+      <h3 class="seo-h2">Summary: Precision Calculations for Every Workflow</h3>
+      <p class="seo-p">Whether you are scaling high-definition video frames, mixing chemical proportions in a laboratory, adjusting a culinary recipe for a dinner party, or solving homework equations, having a reliable ratio tool saves time and prevents calculation errors.</p>
+      <p class="seo-p">Our Advanced Ratio Calculator suite delivers instantaneous, accurate results across proportional solving, fraction simplification, and dimensional scaling—all packed into a clean, mobile-responsive workspace.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    // Interactive Ratio Calculator Logic
+    let activeTab = 'solve';
+
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll('.calc-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.calc-section').forEach(s => s.classList.remove('active'));
+      
+      if (tabName === 'solve') {
+        event.target.classList.add('active');
+        document.getElementById('tab-solve').classList.add('active');
+        calculateProportion();
+      } else if (tabName === 'simplify') {
+        event.target.classList.add('active');
+        document.getElementById('tab-simplify').classList.add('active');
+        calculateSimplify();
+      } else if (tabName === 'scale') {
+        event.target.classList.add('active');
+        document.getElementById('tab-scale').classList.add('active');
+        calculateScale();
+      }
+    }
+
+    function calculateProportion() {
+      const a = parseFloat(document.getElementById('pA').value);
+      const b = parseFloat(document.getElementById('pB').value);
+      const c = parseFloat(document.getElementById('pC').value);
+      const xInput = document.getElementById('pX');
+      const resultEl = document.getElementById('solveResult');
+
+      if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) {
+        resultEl.innerText = "Please enter valid non-zero numbers.";
+        return;
+      }
+
+      // Formula: A : B = C : X  => X = (B * C) / A
+      const x = (b * c) / a;
+      xInput.value = Number.isInteger(x) ? x : x.toFixed(4);
+      resultEl.innerText = `X = ${xInput.value}  (Formula: (${b} × ${c}) ÷ ${a})`;
+    }
+
+    function calculateSimplify() {
+      const a = parseInt(document.getElementById('sA').value);
+      const b = parseInt(document.getElementById('sB').value);
+      const resultEl = document.getElementById('simplifyResult');
+
+      if (isNaN(a) || isNaN(b) || b === 0) {
+        resultEl.innerText = "Please enter valid integers.";
+        return;
+      }
+
+      const gcd = (x, y) => (y === 0 ? x : gcd(y, x % y));
+      const commonFactor = Math.abs(gcd(a, b));
+      const simpA = a / commonFactor;
+      const simpB = b / commonFactor;
+
+      resultEl.innerText = `${simpA} : ${simpB}  (Divided by GCD: ${commonFactor})`;
+    }
+
+    function calculateScale(changed) {
+      const origW = parseFloat(document.getElementById('origW').value);
+      const origH = parseFloat(document.getElementById('origH').value);
+      const newWInput = document.getElementById('newW');
+      const newHInput = document.getElementById('newH');
+      const resultEl = document.getElementById('scaleResult');
+
+      if (isNaN(origW) || isNaN(origH) || origW === 0 || origH === 0) {
+        resultEl.innerText = "Please enter valid original dimensions.";
+        return;
+      }
+
+      const ratio = origH / origW;
+
+      if (changed === 'height') {
+        const h = parseFloat(newHInput.value);
+        if (!isNaN(h)) {
+          const w = h / ratio;
+          newWInput.value = Math.round(w);
+        }
+      } else {
+        const w = parseFloat(newWInput.value);
+        if (!isNaN(w)) {
+          const h = w * ratio;
+          newHInput.value = Math.round(h);
+        }
+      }
+
+      const finalW = newWInput.value;
+      const finalH = newHInput.value;
+      resultEl.innerText = `${finalW} × ${finalH} px`;
+    }
+
+    function runActiveCalculation() {
+      if (activeTab === 'solve') calculateProportion();
+      else if (activeTab === 'simplify') calculateSimplify();
+      else if (activeTab === 'scale') calculateScale();
+    }
+
+    function clearActiveWorkspace() {
+      if (activeTab === 'solve') {
+        document.getElementById('pA').value = '';
+        document.getElementById('pB').value = '';
+        document.getElementById('pC').value = '';
+        document.getElementById('pX').value = '';
+        document.getElementById('solveResult').innerText = "Awaiting input values...";
+      } else if (activeTab === 'simplify') {
+        document.getElementById('sA').value = '';
+        document.getElementById('sB').value = '';
+        document.getElementById('simplifyResult').innerText = "Awaiting terms...";
+      } else if (activeTab === 'scale') {
+        document.getElementById('origW').value = '';
+        document.getElementById('origH').value = '';
+        document.getElementById('newW').value = '';
+        document.getElementById('newH').value = '';
+        document.getElementById('scaleResult').innerText = "Awaiting dimensions...";
+      }
+    }
+
+    function copyResultToClipboard() {
+      let textToCopy = '';
+      if (activeTab === 'solve') {
+        textToCopy = document.getElementById('solveResult').innerText;
+      } else if (activeTab === 'simplify') {
+        textToCopy = document.getElementById('simplifyResult').innerText;
+      } else if (activeTab === 'scale') {
+        textToCopy = document.getElementById('scaleResult').innerText;
+      }
+
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const btn = document.getElementById('copyResultBtn');
+        const origText = btn.innerText;
+        btn.innerText = "✅ Copied!";
+        setTimeout(() => { btn.innerText = origText; }, 2000);
+      }).catch(err => {
+        console.error('Copy failed:', err);
+      });
+    }
+
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
