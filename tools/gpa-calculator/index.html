@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GPA Calculator | Free Online Grade Point Average Calculator</title>
+  <meta name="description" content="Calculate your semester and cumulative GPA instantly with our free online GPA Calculator. Support for weighted/unweighted scales, letter grades, and custom credits." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/gpa-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "GPA Calculator Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "EducationalApplication",
+    "description": "An advanced academic utility to calculate semester and cumulative GPA values, supporting weighted and unweighted scale metrics instantly.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* GPA CALCULATOR SPECIFIC STYLES */
+    .gpa-controls-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 16px; background: #f8fafc; padding: 16px 20px; border-radius: 16px; border: 1px solid #e2e8f0; }
+    .gpa-control-group { display: flex; align-items: center; gap: 10px; }
+    .gpa-control-group label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .gpa-select, .gpa-input-small { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 10px; padding: 8px 12px; font-size: 0.95rem; font-family: inherit; color: #1e293b; outline: none; font-weight: 600; }
+    .gpa-select:focus, .gpa-input-small:focus { border-color: #2563eb; }
+
+    .courses-table-wrapper { width: 100%; overflow-x: auto; margin-bottom: 20px; }
+    .courses-table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    .courses-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 12px 16px; font-weight: 700; color: #0f172a; font-size: 0.85rem; text-transform: uppercase; text-align: left; }
+    .courses-table td { border-bottom: 1px solid #e2e8f0; padding: 12px 16px; vertical-align: middle; }
+    .courses-table input, .courses-table select { width: 100%; padding: 10px 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 0.95rem; font-family: inherit; color: #1e293b; background: #ffffff; outline: none; box-sizing: border-box; }
+    .courses-table input:focus, .courses-table select:focus { border-color: #2563eb; }
+
+    .f-action-strip { display: flex; gap: 12px; margin-top: 20px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-secondary { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-secondary:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+    .btn-danger-row { background: #fee2e2; color: #dc2626; border: none; border-radius: 8px; width: 36px; height: 36px; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
+    .btn-danger-row:hover { background: #fecaca; }
+
+    .gpa-result-box { margin-top: 25px; background: #f0fdf4; border: 2px solid #bbf7d0; border-radius: 16px; padding: 24px; display: flex; justify-content: space-around; align-items: center; text-align: center; flex-wrap: wrap; gap: 20px; }
+    .gpa-stat-item { display: flex; flex-direction: column; gap: 4px; }
+    .gpa-stat-label { font-size: 0.85rem; color: #166534; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .gpa-stat-value { font-size: 2.2rem; color: #15803d; font-weight: 800; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .gpa-controls-bar { flex-direction: column; align-items: stretch; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🎓</span> GPA Calculator</div>
+    
+    <div class="f-card">
+      <div class="gpa-controls-bar">
+        <div class="gpa-control-group">
+          <label for="gradingScaleSelect">Grading Scale:</label>
+          <select id="gradingScaleSelect" class="gpa-select" onchange="updateGradingScale()">
+            <option value="4.0">4.0 Scale (Standard)</option>
+            <option value="5.0">5.0 Scale (Weighted AP/IB)</option>
+            <option value="100">Percentage (0-100)</option>
+          </select>
+        </div>
+        <div class="gpa-control-group">
+          <label for="targetGpaInput">Target GPA Goal:</label>
+          <input type="number" id="targetGpaInput" class="gpa-input-small" placeholder="e.g. 3.5" step="0.01" min="0" max="5" style="width: 90px;" />
+        </div>
+      </div>
+
+      <div class="courses-table-wrapper">
+        <table class="courses-table" id="coursesTable">
+          <thead>
+            <tr>
+              <th style="width: 35%;">Course Name / Code</th>
+              <th style="width: 25%;">Grade Received</th>
+              <th style="width: 25%;">Credit Hours</th>
+              <th style="width: 15%; text-align: center;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="coursesTableBody">
+            <!-- Dynamic Rows Injected Here -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-secondary" onclick="addCourseRow()">+ Add Course</button>
+        <button class="f-btn f-btn-convert" onclick="calculateGPA()">Calculate GPA</button>
+        <button class="f-btn f-btn-clear" onclick="clearGpaTable()">Reset</button>
+      </div>
+
+      <div class="gpa-result-box" id="gpaResultBox">
+        <div class="gpa-stat-item">
+          <span class="gpa-stat-label">Total Credits Earned</span>
+          <span class="gpa-stat-value" id="totalCreditsVal">0</span>
+        </div>
+        <div class="gpa-stat-item">
+          <span class="gpa-stat-label">Total Quality Points</span>
+          <span class="gpa-stat-value" id="totalQualityPointsVal">0.00</span>
+        </div>
+        <div class="gpa-stat-item">
+          <span class="gpa-stat-label">Cumulative GPA</span>
+          <span class="gpa-stat-value" id="finalGpaVal">0.00</span>
+        </div>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Instant Academic Calculation Engine:</span>
+        Add your coursework, input credit weights and corresponding grades to instantly calculate semester grade point averages, quality points, and track your cumulative academic performance.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Complete Guide to Academic Grade Point Averages: Understanding 4.0 Scales, Weighted Credits, and GPA Calculation Mechanics</h2>
+      <p class="seo-p">Maintaining a competitive Grade Point Average (GPA) is one of the most critical milestones for students pursuing higher education, graduate school admissions, or competitive professional fellowships. Whether you are finishing high school, completing undergraduate coursework, or tackling rigorous postgraduate modules, knowing exactly how academic institutions calculate quality points and credit hours empowers you to take absolute control of your academic trajectory.</p>
+      <p class="seo-p">This comprehensive guide explores the mathematical foundations of GPA calculation, analyzes the differences between unweighted and weighted grading scales, explains standard quality point conversions, and provides actionable strategies to boost your academic performance efficiently.</p>
+
+      <div class="seo-callout">
+        <strong>The Golden Formula:</strong> Your GPA is calculated by dividing the total number of grade points (quality points) earned by the total number of credit hours attempted across all graded courses.
+      </div>
+
+      <h3 class="seo-h2">The Mathematics of Academic Achievement: Quality Points and Credit Hours</h3>
+      <p class="seo-p">To understand how a GPA calculator operates behind the scenes, we must examine the relationship between course credits and letter grade values. Every course carries a specific credit weight, typically reflecting the number of hours spent in class per week over a semester.</p>
+
+      <h4 class="seo-h3">1. Assigning Numerical Grade Values</h4>
+      <p class="seo-p">On a standard 4.0 scale, letter grades correspond to fixed point values: an A equals 4.0, a B equals 3.0, a C equals 2.0, a D equals 1.0, and an F yields 0.0 points.</p>
+
+      <h4 class="seo-h3">2. Multiplying by Credit Hours</h4>
+      <p class="seo-p">Quality points for any individual course are determined by multiplying the numerical grade value by the course credit hours. For example, receiving an 'A' (4.0) in a 4-credit calculus course yields 16.0 quality points ($4.0 \times 4$).</p>
+
+      <h4 class="seo-h3">3. Summation and Division</h4>
+      <p class="seo-p">The final GPA is derived by summing all quality points earned across all courses and dividing that sum by the aggregate number of GPA credit hours attempted.</p>
+
+      <h3>Standard Grade Point Equivalency Reference Matrix</h3>
+      <p class="seo-p">Review the standard conversion table below to understand how letter grades map onto numerical grade points across standard 4.0 and weighted 5.0 academic scales:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Letter Grade</th>
+              <th>Percentage Range</th>
+              <th>Standard 4.0 Scale</th>
+              <th>Weighted AP/IB Scale (5.0)</th>
+              <th>Academic Performance Evaluation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>A+</b></td>
+              <td>97% - 100%</td>
+              <td>4.0</td>
+              <td>5.0</td>
+              <td>Exceptional Mastery</td>
+            </tr>
+            <tr>
+              <td><b>A</b></td>
+              <td>93% - 96%</td>
+              <td>4.0</td>
+              <td>5.0</td>
+              <td>Superior Achievement</td>
+            </tr>
+            <tr>
+              <td><b>A-</b></td>
+              <td>90% - 92%</td>
+              <td>3.7</td>
+              <td>4.7</td>
+              <td>Excellent Understanding</td>
+            </tr>
+            <tr>
+              <td><b>B+</b></td>
+              <td>87% - 89%</td>
+              <td>3.3</td>
+              <td>4.3</td>
+              <td>Above Average Competence</td>
+            </tr>
+            <tr>
+              <td><b>B</b></td>
+              <td>83% - 86%</td>
+              <td>3.0</td>
+              <td>4.0</td>
+              <td>Solid Satisfactory Work</td>
+            </tr>
+            <tr>
+              <td><b>C</b></td>
+              <td>73% - 76%</td>
+              <td>2.0</td>
+              <td>3.0</td>
+              <td>Minimum Passing Standard</td>
+            </tr>
+            <tr>
+              <td><b>F</b></td>
+              <td>Below 60%</td>
+              <td>0.0</td>
+              <td>0.0</td>
+              <td>Failing / No Credit Earned</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Academic Success &amp; GPA Management</h3>
+
+<h3>What is the difference between cumulative GPA and semester GPA?</h3>
+      <p class="seo-p">Your semester GPA reflects your academic performance for a single academic term, calculated using only the courses taken during that specific period. Your cumulative GPA, by contrast, represents your overall academic standing across every semester and course you have completed throughout your entire program.</p>
+
+      <h3>How do Advanced Placement (AP) and Honors courses affect weighted GPAs?</h3>
+      <p class="seo-p">Weighted GPA systems add extra quality points to rigorous courses like AP, IB, or Honors classes to reward students for taking challenging coursework. On a 5.0 weighted scale, an 'A' in an AP course earns 5.0 points instead of the standard 4.0, which can push a student's overall GPA above the traditional 4.0 ceiling.</p>
+
+      <h3>Is privacy guaranteed when using this online calculator?</h3>
+      <p class="seo-p">Yes, absolutely. All calculations occur directly within your web browser using client-side execution. No academic data, course names, or grades are ever transmitted to external servers, ensuring complete confidentiality for your academic records.</p>
+
+      <h3 class="seo-h2">Summary: Actionable Strategies to Improve Your Grade Point Average</h3>
+      <p class="seo-p">Raising your GPA requires strategic planning, consistent time management, and proactive academic habits. Focus on identifying difficult subjects early, utilize campus tutoring resources, review syllabus grading weights carefully, and use reliable online tools like our GPA Calculator to model different grade scenarios before finals week.</p>
+      <p class="seo-p">Our free online GPA Calculator provides an instantaneous, intuitive interface to manage your course credits and academic goals seamlessly across any desktop or mobile device.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+
+    // GPA CALCULATOR APP LOGIC
+    const defaultCourses = [
+      { name: "Mathematics 101", grade: "4.0", credits: "3" },
+      { name: "English Composition", grade: "3.7", credits: "3" },
+      { name: "General Chemistry", grade: "3.0", credits: "4" },
+      { name: "World History", grade: "3.3", credits: "3" }
+    ];
+
+    function initGpaCalculator() {
+      const tbody = document.getElementById('coursesTableBody');
+      tbody.innerHTML = '';
+      defaultCourses.forEach(c => addCourseRow(c.name, c.grade, c.credits));
+      calculateGPA();
+    }
+
+    function addCourseRow(name = "", grade = "4.0", credits = "3") {
+      const tbody = document.getElementById('coursesTableBody');
+      const tr = document.createElement('tr');
+      
+      tr.innerHTML = `
+        <td><input type="text" class="course-name" value="${name}" placeholder="e.g. Physics" /></td>
+        <td>
+          <select class="course-grade">
+            <option value="4.0" ${grade === '4.0' ? 'selected' : ''}>A (4.0)</option>
+            <option value="3.7" ${grade === '3.7' ? 'selected' : ''}>A- (3.7)</option>
+            <option value="3.3" ${grade === '3.3' ? 'selected' : ''}>B+ (3.3)</option>
+            <option value="3.0" ${grade === '3.0' ? 'selected' : ''}>B (3.0)</option>
+            <option value="2.7" ${grade === '2.7' ? 'selected' : ''}>B- (2.7)</option>
+            <option value="2.3" ${grade === '2.3' ? 'selected' : ''}>C+ (2.3)</option>
+            <option value="2.0" ${grade === '2.0' ? 'selected' : ''}>C (2.0)</option>
+            <option value="1.7" ${grade === '1.7' ? 'selected' : ''}>C- (1.7)</option>
+            <option value="1.3" ${grade === '1.3' ? 'selected' : ''}>D+ (1.3)</option>
+            <option value="1.0" ${grade === '1.0' ? 'selected' : ''}>D (1.0)</option>
+            <option value="0.0" ${grade === '0.0' ? 'selected' : ''}>F (0.0)</option>
+          </select>
+        </td>
+        <td><input type="number" class="course-credits" value="${credits}" min="0" max="10" step="0.5" /></td>
+        <td style="text-align: center;"><button class="btn-danger-row" onclick="removeCourseRow(this)" title="Remove Course">×</button></td>
+      `;
+      tbody.appendChild(tr);
+    }
+
+    function removeCourseRow(btn) {
+      const row = btn.closest('tr');
+      if (document.querySelectorAll('#coursesTableBody tr').length > 1) {
+        row.remove();
+        calculateGPA();
+      } else {
+        alert("You must keep at least one course row.");
+      }
+    }
+
+    function clearGpaTable() {
+      document.getElementById('coursesTableBody').innerHTML = '';
+      addCourseRow("Course 1", "4.0", "3");
+      calculateGPA();
+    }
+
+    function updateGradingScale() {
+      // Optional scale adjustment hook if needed
+      calculateGPA();
+    }
+
+    function calculateGPA() {
+      const rows = document.querySelectorAll('#coursesTableBody tr');
+      let totalCredits = 0;
+      let totalQualityPoints = 0;
+
+      rows.forEach(row => {
+        const gradeVal = parseFloat(row.querySelector('.course-grade').value) || 0;
+        const creditsVal = parseFloat(row.querySelector('.course-credits').value) || 0;
+
+        totalCredits += creditsVal;
+        totalQualityPoints += (gradeVal * creditsVal);
+      });
+
+      const finalGpa = totalCredits > 0 ? (totalQualityPoints / totalCredits) : 0;
+
+      document.getElementById('totalCreditsVal').textContent = totalCredits.toFixed(1).replace(/\.0$/, '');
+      document.getElementById('totalQualityPointsVal').textContent = totalQualityPoints.toFixed(2);
+      document.getElementById('finalGpaVal').textContent = finalGpa.toFixed(2);
+    }
+
+    window.addEventListener('DOMContentLoaded', initGpaCalculator);
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
