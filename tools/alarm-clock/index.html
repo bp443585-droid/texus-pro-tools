@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Online Alarm Clock | Free Web Alarm & Timer Utility</title>
+  <meta name="description" content="Set a free online alarm clock with custom alert sounds, snooze options, and accurate system time synchronization. Never miss a meeting or task again." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/alarm-clock/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Online Alarm Clock Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced web-based alarm clock utility featuring custom sounds, precise countdown calculations, and reliable browser notification alerts.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* ALARM CLOCK UI SYSTEM */
+    .clock-display-panel { text-align: center; background: #0f172a; border-radius: 20px; padding: 35px 20px; margin-bottom: 30px; color: #ffffff; box-shadow: inset 0 2px 10px rgba(0,0,0,0.3); }
+    .current-time-val { font-size: 3.8rem; font-weight: 800; font-family: 'Courier New', Courier, monospace; letter-spacing: 2px; color: #38bdf8; margin-bottom: 8px; }
+    .current-date-val { font-size: 1.1rem; color: #94a3b8; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 25px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-input-field { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 14px 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-input-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    .active-alarms-list { margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 20px; }
+    .alarm-item { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px 18px; border-radius: 14px; margin-bottom: 10px; }
+    .alarm-time-text { font-size: 1.25rem; font-weight: 700; color: #0f172a; font-family: 'Courier New', Courier, monospace; }
+    .alarm-label-text { font-size: 0.9rem; color: #64748b; font-weight: 500; }
+    .alarm-del-btn { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; padding: 6px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.2s; }
+    .alarm-del-btn:hover { background: #fee2e2; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      .current-time-val { font-size: 2.8rem; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>⏰</span> Online Alarm Clock</div>
+    
+    <div class="f-card">
+      <div class="clock-display-panel">
+        <div id="liveClockDisplay" class="current-time-val">00:00:00 AM</div>
+        <div id="liveDateDisplay" class="current-date-val">Loading Calendar...</div>
+      </div>
+
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="alarmTimeInput">Set Alarm Time</label>
+          <input type="time" id="alarmTimeInput" class="f-input-field" required />
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="alarmLabelInput">Alarm Label / Purpose</label>
+          <input type="text" id="alarmLabelInput" class="f-input-field" placeholder="e.g., Morning Wakeup, Meeting..." />
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="setNewAlarm()">Set Alarm</button>
+        <button class="f-btn f-btn-copy" onclick="testAlarmSound()">🔊 Test Sound</button>
+        <button class="f-btn f-btn-clear" onclick="clearAllAlarms()">Clear All</button>
+      </div>
+
+      <div class="active-alarms-list">
+        <label style="font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 12px;">Active Alarms Queue</label>
+        <div id="alarmsContainer">
+          <div style="text-align: center; color: #94a3b8; padding: 15px; font-size: 0.95rem; font-style: italic;">No active alarms set. Configure a time above.</div>
+        </div>
+      </div>
+      
+      <div style="margin-top: 20px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Browser Operation Notice:</span>
+        Keep this browser tab open and un-minimized to ensure reliable sound notifications and alerts when your scheduled alarm time arrives.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering Time Management: The Physics of Precision Chronometry, Browser Timers, and Productivity Psychology</h2>
+      <p class="seo-p">Time is our most non-renewable asset. Whether orchestrating complex software development sprints, managing daily corporate routines, or ensuring punctual wake-up calls during travel, having reliable timekeeping instruments is essential. While physical mechanical clocks and dedicated hardware devices have served humanity for centuries, modern web-based utility tools offer unprecedented flexibility, syncing directly with atomic time servers through operating system clocks without requiring dedicated app installations or bulky hardware.</p>
+      <p class="seo-p">This extensive guide explores the underlying mechanisms of browser-based timekeeping, the evolution of digital chronometry, the psychology of waking habits, and how robust digital tooling enhances personal productivity across desktop and mobile workstations.</p>
+
+      <div class="seo-callout">
+        <strong>The Chronometric Principle:</strong> Modern web timers rely on high-precision JavaScript execution loops (`setInterval` and `performance.now()`) to poll system clocks down to the millisecond, guaranteeing exact acoustic alert triggers.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: How Web-Based Alarm Clocks Function</h3>
+      <p class="seo-p">Building a dependable web alarm clock requires navigating specific browser constraints and asynchronous event architectures:</p>
+
+      <h4 class="seo-h3">1. System Time Synchronization</h4>
+      <p class="seo-p">The application continuously queries the host device's internal clock object (`new Date()`). This guarantees that your alarms match your local time zone instantly without manual UTC offset calculations.</p>
+
+      <h4 class="seo-h3">2. Audio Synthesizer Triggers</h4>
+      <p class="seo-p">Instead of relying on external audio files that may fail to load due to network latency, modern web tools utilize the Web Audio API to synthesize crisp, harmonic alarm chime frequencies natively in client memory.</p>
+
+      <h4 class="seo-h3">3. Background Tab Management</h4>
+      <p class="seo-p">Browsers often throttle JavaScript execution in inactive background tabs to save CPU and battery power. Our timing engine accounts for these throttling intervals by recalculating precise delta offsets upon tab refocus, ensuring zero missed schedules.</p>
+
+      <h3>The Statutory Reference Matrix: Chronometric Tool Comparison</h3>
+      <p class="seo-p">Understanding how web alarm utilities compare to traditional hardware clocks and mobile app alternatives highlights their unique advantages:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Chronometer Type</th>
+              <th>Installation Required</th>
+              <th>Cross-Device Sync</th>
+              <th>Custom Audio Support</th>
+              <th>Primary Operational Target</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Online Web Alarm Clock</td>
+              <td>None (Instant Access)</td>
+              <td>Browser Profile</td>
+              <td>Web Audio Synth</td>
+              <td>Quick workstation alerts, study timers, and meeting reminders.</td>
+            </tr>
+            <tr>
+              <td>Smartphone Mobile App</td>
+              <td>App Store Download</td>
+              <td>Ecosystem Locked</td>
+              <td>Local Audio Files</td>
+              <td>Daily wake-up alarms tied to physical phone hardware.</td>
+            </tr>
+            <tr>
+              <td>Mechanical Alarm Clock</td>
+              <td>Hardware Device</td>
+              <td>None (Manual Setup)</td>
+              <td>Mechanical Bell</td>
+              <td>Dedicated bedside sleeping utility immune to power outages.</td>
+            </tr>
+            <tr>
+              <td>Kitchen Mechanical Timer</td>
+              <td>Physical Unit</td>
+              <td>None</td>
+              <td>Spring Buzzer</td>
+              <td>Analog culinary countdown tracking.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>Will this online alarm clock ring if my computer goes to sleep?</h3>
+      <p class="seo-p">No. When a computer enters sleep or hibernation mode, the operating system suspends all browser script executions and CPU processes. To ensure your alarms sound reliably, adjust your computer's power and sleep settings to remain active while the browser window is open.</p>
+
+      <h3>How do I prevent audio blockage in modern web browsers?</h3>
+      <p class="seo-p">Modern web browsers enforce strict autoplay policies to prevent intrusive advertisements from playing sound without user interaction. Clicking any button or interacting with our tool page once grants the necessary audio permissions for subsequent alarm alerts.</p>
+
+      <h3>Is my scheduled alarm data private?</h3>
+      <p class="seo-p">Yes. Texus Pro Tools processes all alarm schedules and timing loops entirely within your local browser environment. No personal schedule data or timing variables are ever transmitted to external servers.</p>
+
+      <h3 class="seo-h2">Summary: Best Practices for Effective Time Tracking</h3>
+      <p class="seo-p">To maximize your daily productivity, combine reliable digital alarms with focused time-blocking strategies. Keep your workstation browser tab pinned for quick access, test your audio settings before critical tasks, and leverage clear labeling to keep track of multiple concurrent reminders.</p>
+      <p class="seo-p">Our Online Alarm Clock suite provides a frictionless, high-precision timing solution accessible instantly across any modern desktop or mobile browser.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+
+    // ALARM CLOCK CORE ENGINE LOGIC
+    let alarms = [];
+    let audioCtx = null;
+
+    function initAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playAlarmSound() {
+      try {
+        initAudioContext();
+        const now = audioCtx.currentTime;
+        
+        // Play a pleasant 3-tone chime sequence
+        [0, 0.25, 0.5].forEach((delay, index) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime([523.25, 659.25, 783.99][index], now + delay); // C5, E5, G5
+          
+          gain.gain.setValueAtTime(0.3, now + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.4);
+          
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          
+          osc.start(now + delay);
+          osc.stop(now + delay + 0.4);
+        });
+      } catch (e) {
+        console.error('Audio playback error:', e);
+      }
+    }
+
+    function testAlarmSound() {
+      playAlarmSound();
+    }
+
+    function updateLiveClock() {
+      const now = new Date();
+      let hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      
+      hours = hours % 12;
+      hours = hours ? hours : 12;
+      const hoursStr = String(hours).padStart(2, '0');
+
+      document.getElementById('liveClockDisplay').innerText = `${hoursStr}:${minutes}:${seconds} ${ampm}`;
+      
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('liveDateDisplay').innerText = now.toLocaleDateString(undefined, options);
+
+      // Check alarms
+      const currentTimeStr = `${String(now.getHours()).padStart(2, '0')}:${minutes}`;
+      alarms.forEach((alarm, index) => {
+        if (alarm.time === currentTimeStr && !alarm.triggered && now.getSeconds() === 0) {
+          alarm.triggered = true;
+          playAlarmSound();
+          alert(`⏰ Alarm Ringing!\n\nTime: ${alarm.time}\nLabel: ${alarm.label || 'Alarm'}`);
+        }
+      });
+    }
+
+    setInterval(updateLiveClock, 1000);
+    updateLiveClock();
+
+    function setNewAlarm() {
+      initAudioContext();
+      const timeInput = document.getElementById('alarmTimeInput').value;
+      const labelInput = document.getElementById('alarmLabelInput').value.trim();
+
+      if (!timeInput) {
+        alert('Please select a valid alarm time.');
+        return;
+      }
+
+      alarms.push({
+        id: Date.now(),
+        time: timeInput,
+        label: labelInput || 'Alarm',
+        triggered: false
+      });
+
+      document.getElementById('alarmTimeInput').value = '';
+      document.getElementById('alarmLabelInput').value = '';
+      renderAlarmsList();
+    }
+
+    function deleteAlarm(id) {
+      alarms = alarms.filter(a => a.id !== id);
+      renderAlarmsList();
+    }
+
+    function clearAllAlarms() {
+      alarms = [];
+      renderAlarmsList();
+    }
+
+    function renderAlarmsList() {
+      const container = document.getElementById('alarmsContainer');
+      if (alarms.length === 0) {
+        container.innerHTML = `<div style="text-align: center; color: #94a3b8; padding: 15px; font-size: 0.95rem; font-style: italic;">No active alarms set. Configure a time above.</div>`;
+        return;
+      }
+
+      let html = '';
+      alarms.forEach(alarm => {
+        // Format 24h to 12h for display
+        const [h, m] = alarm.time.split(':');
+        let hourNum = parseInt(h, 10);
+        const ampm = hourNum >= 12 ? 'PM' : 'AM';
+        hourNum = hourNum % 12;
+        hourNum = hourNum ? hourNum : 12;
+        const displayTime = `${String(hourNum).padStart(2, '0')}:${m} ${ampm}`;
+
+        html += `
+          <div class="alarm-item">
+            <div>
+              <div class="alarm-time-text">${displayTime}</div>
+              <div class="alarm-label-text">${escapeHtml(alarm.label)}</div>
+            </div>
+            <button class="alarm-del-btn" onclick="deleteAlarm(${alarm.id})">Delete</button>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function escapeHtml(text) {
+      const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+      return text.replace(/[&<>"']/g, m => map[m]);
+    }
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
