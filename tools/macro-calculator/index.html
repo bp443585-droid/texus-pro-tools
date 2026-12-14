@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Macro Calculator | Free Daily Macronutrient & Calorie Calculator</title>
+  <meta name="description" content="Calculate your daily macronutrient split (protein, carbs, fats) and calorie targets based on your goals—whether weight loss, muscle gain, or body recomposition." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/macro-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Macro Calculator Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "HealthApplication",
+    "description": "An advanced nutritional macro planning tool to calculate exact daily calorie and macronutrient distributions for weight loss, muscle building, and metabolic maintenance.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* MACRO CALCULATOR INTERACTIVE FORM GRID */
+    .f-form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 24px; }
+    .f-field-group { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-field-group.full-width { grid-column: span 2; }
+    .f-field-group label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-input-field, .f-select-field { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; font-size: 1rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-input-field:focus, .f-select-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* RESULTS DASHBOARD */
+    .macro-results-box { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 20px; padding: 30px; margin-top: 30px; display: none; }
+    .macro-results-box.active { display: block; }
+    .macro-summary-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 25px; text-align: center; }
+    .macro-stat-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.01); }
+    .macro-stat-card .val { font-size: 1.6rem; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+    .macro-stat-card .lbl { font-size: 0.8rem; color: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .macro-bar-container { width: 100%; height: 24px; background: #e2e8f0; border-radius: 12px; overflow: hidden; display: flex; margin-bottom: 20px; }
+    .macro-bar-segment { height: 100%; transition: width 0.4s ease; }
+    .seg-protein { background: #2563eb; }
+    .seg-carbs { background: #10b981; }
+    .seg-fat { background: #f59e0b; }
+
+    .macro-legend { display: flex; justify-content: center; gap: 24px; font-size: 0.9rem; font-weight: 600; color: #334155; }
+    .legend-item { display: flex; align-items: center; gap: 8px; }
+    .legend-dot { width: 12px; height: 12px; border-radius: 50%; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 25px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+      .macro-summary-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-form-grid { grid-template-columns: 1fr; gap: 16px; }
+      .f-field-group.full-width { grid-column: span 1; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .macro-summary-row { grid-template-columns: 1fr; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🥗</span> Macro Calculator</div>
+    
+    <div class="f-card">
+      <div class="f-form-grid">
+        <div class="f-field-group">
+          <label for="ageInput">Age (Years)</label>
+          <input type="number" id="ageInput" class="f-input-field" placeholder="e.g. 28" value="28" min="15" max="100">
+        </div>
+
+        <div class="f-field-group">
+          <label for="genderSelect">Biological Gender</label>
+          <select id="genderSelect" class="f-select-field">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+
+        <div class="f-field-group">
+          <label for="weightInput">Weight (kg)</label>
+          <input type="number" id="weightInput" class="f-input-field" placeholder="e.g. 75" value="75" min="30" max="300" step="0.5">
+        </div>
+
+        <div class="f-field-group">
+          <label for="heightInput">Height (cm)</label>
+          <input type="number" id="heightInput" class="f-input-field" placeholder="e.g. 178" value="178" min="100" max="250">
+        </div>
+
+        <div class="f-field-group">
+          <label for="activitySelect">Activity Level</label>
+          <select id="activitySelect" class="f-select-field">
+            <option value="1.2">Sedentary (Little or no exercise)</option>
+            <option value="1.375">Lightly Active (Light exercise/sports 1-3 days/wk)</option>
+            <option value="1.55" selected>Moderately Active (Moderate exercise 3-5 days/wk)</option>
+            <option value="1.725">Very Active (Hard exercise 6-7 days/wk)</option>
+            <option value="1.9">Super Active (Very hard exercise & physical job)</option>
+          </select>
+        </div>
+
+        <div class="f-field-group">
+          <label for="goalSelect">Primary Fitness Goal</label>
+          <select id="goalSelect" class="f-select-field">
+            <option value="cut">Fat Loss (-20% Calorie Deficit)</option>
+            <option value="maintain" selected>Maintain Weight (Energy Balance)</option>
+            <option value="lean_bulk">Lean Muscle Gain (+15% Calorie Surplus)</option>
+          </select>
+        </div>
+
+        <div class="f-field-group full-width">
+          <label for="dietStyleSelect">Dietary Strategy Preset</label>
+          <select id="dietStyleSelect" class="f-select-field">
+            <option value="balanced" selected>Balanced Fitness (30% P / 40% C / 30% F)</option>
+            <option value="high_protein">High Protein / Athletic (40% P / 35% C / 25% F)</option>
+            <option value="low_carb">Low Carb / Keto Focus (35% P / 15% C / 50% F)</option>
+            <option value="high_carb">Endurance / High Carb (25% P / 55% C / 20% F)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="calculateMacros()">Calculate Macros</button>
+        <button class="f-btn f-btn-copy" onclick="copyMacroResults()">📋 Copy Results</button>
+      </div>
+
+      <div id="macroResultsBox" class="macro-results-box">
+        <div class="macro-summary-row">
+          <div class="macro-stat-card">
+            <div id="resCalories" class="val">2,450</div>
+            <div class="lbl">Daily Calories</div>
+          </div>
+          <div class="macro-stat-card">
+            <div id="resProtein" class="val">184g</div>
+            <div class="lbl">Protein (4kcal/g)</div>
+          </div>
+          <div class="macro-stat-card">
+            <div id="resCarbs" class="val">245g</div>
+            <div class="lbl">Carbs (4kcal/g)</div>
+          </div>
+          <div class="macro-stat-card">
+            <div id="resFat" class="val">82g</div>
+            <div class="lbl">Fat (9kcal/g)</div>
+          </div>
+        </div>
+
+        <div class="macro-bar-container">
+          <div id="barProtein" class="macro-bar-segment seg-protein" style="width: 30%;"></div>
+          <div id="barCarbs" class="macro-bar-segment seg-carbs" style="width: 40%;"></div>
+          <div id="barFat" class="macro-bar-segment seg-fat" style="width: 30%;"></div>
+        </div>
+
+        <div class="macro-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#2563eb;"></div> Protein (<span id="pctProtein">30</span>%)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#10b981;"></div> Carbs (<span id="pctCarbs">40</span>%)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f59e0b;"></div> Fat (<span id="pctFat">30</span>%)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Science of Macronutrient Optimization: BMR Baselines, Thermic Responses, and Targeted Body Recomposition</h2>
+      <p class="seo-p">Achieving lasting body transformation—whether your objective is dropping stubborn body fat, building dense muscle tissue, or maximizing athletic endurance—requires moving beyond simple calorie restriction. While energy balance dictates overall weight fluctuation, macronutrient distribution (proteins, carbohydrates, and dietary fats) dictates body composition. By tailoring your daily macro split, you signal your metabolism to preserve lean muscle tissue during fat loss phases or fuel glycogen stores for intense training cycles.</p>
+      <p class="seo-p">This comprehensive clinical guide explores the thermic effect of food, evaluates foundational equations for calculating basal metabolic rate, examines hormonal responses to specific macro ratios, and provides clear methodologies for maintaining precise nutritional compliance.</p>
+
+      <div class="seo-callout">
+        <strong>The Energy Density Factor:</strong> Proteins and carbohydrates provide 4 kilocalories per gram, whereas dietary fats yield 9 kilocalories per gram. Alcohol supplies 7 kilocalories per gram. Maintaining strict gram calculations ensures metabolic accuracy across all diet presets.
+      </div>
+
+      <h3 class="seo-h2">The Calculation Architecture: Mifflin-St Jeor & Activity Multipliers</h3>
+      <p class="seo-p">To determine exact daily nutritional needs, our advanced client-side calculator processes your biometric data through clinically validated scientific formulas:</p>
+
+      <h4 class="seo-h3">1. Basal Metabolic Rate (BMR) Estimation</h4>
+      <p class="seo-p">We utilize the Mifflin-St Jeor equation, recognized by nutritional scientists as the most reliable predictor of resting energy expenditure across diverse populations:</p>
+      <ul class="seo-list">
+        <li><b>Men:</b> BMR = (10 × weight in kg) + (6.25 × height in cm) - (5 × age in years) + 5</li>
+        <li><b>Women:</b> BMR = (10 × weight in kg) + (6.25 × height in cm) - (5 × age in years) - 161</li>
+      </ul>
+
+      <h4 class="seo-h3">2. Total Daily Energy Expenditure (TDEE)</h4>
+      <p class="seo-p">Your BMR is multiplied by an activity factor ranging from 1.2 (sedentary office work) to 1.9 (heavy physical labor combined with daily workouts) to account for daily thermogenesis and non-exercise activity thermogenesis (NEAT).</p>
+
+      <h4 class="seo-h3">3. Goal-Specific Calorie Adjustments</h4>
+      <p class="seo-p">Depending on your selection, calories are either reduced by 20% to stimulate safe, sustainable fat mobilization, kept neutral for body maintenance, or elevated by 15% to support maximal muscle hypertrophy.</p>
+
+      <h3>Macronutrient Reference Matrix: Functional Profiles & Biological Roles</h3>
+      <p class="seo-p">Understanding the distinct physiological functions of each macronutrient helps you select the ideal diet preset for your specific training regime:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Macronutrient Class</th>
+              <th>Energy Density</th>
+              <th>Primary Biological Function</th>
+              <th>Recommended Range</th>
+              <th>Optimal Food Sources</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Protein</b></td>
+              <td>4 kcal / gram</td>
+              <td>Tissue repair, muscle protein synthesis, enzyme production, and immune defense.</td>
+              <td>25% – 40% of total calories</td>
+              <td>Lean meats, poultry, fish, eggs, dairy, whey, tofu, and legumes.</td>
+            </tr>
+            <tr>
+              <td><b>Carbohydrates</b></td>
+              <td>4 kcal / gram</td>
+              <td>Primary CNS fuel, muscular glycogen replenishment, and high-intensity workout performance.</td>
+              <td>15% – 60% of total calories</td>
+              <td>Oats, rice, potatoes, quinoa, whole grains, fruits, and fibrous vegetables.</td>
+            </tr>
+            <tr>
+              <td><b>Dietary Fat</b></td>
+              <td>9 kcal / gram</td>
+              <td>Hormone synthesis (testosterone/estrogen), cellular membrane integrity, and fat-soluble vitamin absorption.</td>
+              <td>20% – 50% of total calories</td>
+              <td>Avocados, extra virgin olive oil, nuts, seeds, fatty fish, and egg yolks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Nutritional Guidance Segment</h3>
+
+      <h3>How frequently should I recalculate my daily macronutrient targets?</h3>
+      <p class="seo-p">You should adjust your macro targets whenever your body weight changes by 3 to 5 kilograms, or if you significantly alter your weekly training volume. As body mass decreases during a fat loss phase, your absolute caloric requirements decline correspondingly.</p>
+
+      <h3>Is it necessary to weigh raw foods or cooked foods for macro tracking?</h3>
+      <p class="seo-p">For maximum nutritional accuracy, you should weigh your foods in their raw or uncooked state whenever possible. Meats, grains, and starches absorb or lose varying amounts of water during cooking, making cooked weight measurements prone to inconsistent estimates.</p>
+
+      <h3>How does data privacy work with this calculator tool?</h3>
+      <p class="seo-p">Texus Pro Tools values your personal privacy. All calculations are executed entirely within your web browser using local client-side scripts. No biometric or nutritional data is ever transmitted to or stored on external servers.</p>
+
+      <h3 class="seo-h2">Summary: Strategies for Long-Term Nutritional Adherence</h3>
+      <p class="seo-p">Consistency is far more critical than perfection when tracking macros. Focus on hitting your daily protein targets first, then balance your remaining energy budget between complex carbohydrates and healthy fats. Use our free Macro Calculator to easily adapt your nutrition plan as your fitness journey progresses.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    function calculateMacros() {
+      const age = parseFloat(document.getElementById('ageInput').value) || 25;
+      const gender = document.getElementById('genderSelect').value;
+      const weight = parseFloat(document.getElementById('weightInput').value) || 70;
+      const height = parseFloat(document.getElementById('heightInput').value) || 170;
+      const activity = parseFloat(document.getElementById('activitySelect').value) || 1.55;
+      const goal = document.getElementById('goalSelect').value;
+      const dietStyle = document.getElementById('dietStyleSelect').value;
+
+      // Mifflin-St Jeor Equation for BMR
+      let bmr = (10 * weight) + (6.25 * height) - (5 * age);
+      if (gender === 'male') {
+        bmr += 5;
+      } else {
+        bmr -= 161;
+      }
+
+      let tdee = bmr * activity;
+
+      // Goal adjustment
+      let targetCalories = tdee;
+      if (goal === 'cut') {
+        targetCalories = tdee * 0.80; // 20% deficit
+      } else if (goal === 'lean_bulk') {
+        targetCalories = tdee * 1.15; // 15% surplus
+      }
+
+      targetCalories = Math.round(targetCalories);
+
+      // Macro splits (Protein %, Carbs %, Fat %)
+      let pPct = 30, cPct = 40, fPct = 30;
+      if (dietStyle === 'high_protein') {
+        pPct = 40; cPct = 35; fPct = 25;
+      } else if (dietStyle === 'low_carb') {
+        pPct = 35; cPct = 15; fPct = 50;
+      } else if (dietStyle === 'high_carb') {
+        pPct = 25; cPct = 55; fPct = 20;
+      }
+
+      const proteinCalories = targetCalories * (pPct / 100);
+      const carbCalories = targetCalories * (cPct / 100);
+      const fatCalories = targetCalories * (fPct / 100);
+
+      const proteinGrams = Math.round(proteinCalories / 4);
+      const carbGrams = Math.round(carbCalories / 4);
+      const fatGrams = Math.round(fatCalories / 9);
+
+      // Update UI
+      document.getElementById('resCalories').innerText = targetCalories.toLocaleString() + ' kcal';
+      document.getElementById('resProtein').innerText = proteinGrams + 'g';
+      document.getElementById('resCarbs').innerText = carbGrams + 'g';
+      document.getElementById('resFat').innerText = fatGrams + 'g';
+
+      document.getElementById('barProtein').style.width = pPct + '%';
+      document.getElementById('barCarbs').style.width = cPct + '%';
+      document.getElementById('barFat').style.width = fPct + '%';
+
+      document.getElementById('pctProtein').innerText = pPct;
+      document.getElementById('pctCarbs').innerText = cPct;
+      document.getElementById('pctFat').innerText = fPct;
+
+      document.getElementById('macroResultsBox').classList.add('active');
+    }
+
+    function copyMacroResults() {
+      const calories = document.getElementById('resCalories').innerText;
+      const protein = document.getElementById('resProtein').innerText;
+      const carbs = document.getElementById('resCarbs').innerText;
+      const fat = document.getElementById('resFat').innerText;
+      
+      const textToCopy = `My Daily Macro Plan:\nCalories: ${calories}\nProtein: ${protein}\nCarbs: ${carbs}\nFat: ${fat}\nCalculated via Texus Pro Tools Macro Calculator`;
+      
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        alert('Macro results copied to clipboard!');
+      }).catch(err => {
+        console.error('Failed to copy text: ', err);
+      });
+    }
+
+    // Run calculation on load with defaults
+    window.addEventListener('DOMContentLoaded', () => {
+      calculateMacros();
+    });
+
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
