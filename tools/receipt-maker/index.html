@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Receipt Maker | Free Online Professional Receipt Generator</title>
+  <meta name="description" content="Generate clean, professional, and printable business receipts instantly with our free online Receipt Maker. Customize items, tax rates, currency, and download or print instantly." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/receipt-maker/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Receipt Maker Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "BusinessApplication",
+    "description": "An advanced online receipt generation utility allowing small businesses and freelancers to create custom itemized sales receipts with calculated totals, taxes, and instant print/download capabilities.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* RECEIPT BUILDER SPECIFIC LAYOUT */
+    .receipt-builder-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .receipt-form-column { display: flex; flex-direction: column; gap: 20px; }
+    .receipt-preview-column { background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 20px; padding: 25px; display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+    
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.82rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-control { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; font-size: 0.95rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .form-control:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    
+    /* ITEMIZED LIST BUILDER */
+    .items-container { display: flex; flex-direction: column; gap: 10px; max-height: 250px; overflow-y: auto; padding-right: 4px; }
+    .item-row { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 8px; align-items: center; background: #f1f5f9; padding: 8px; border-radius: 10px; }
+    .item-row input { padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.88rem; background: #fff; width: 100%; box-sizing: border-box; }
+    .btn-remove-item { background: #fee2e2; color: #dc2626; border: none; border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; transition: background 0.15s; }
+    .btn-remove-item:hover { background: #fecaca; }
+    
+    .btn-add-item { background: #f1f5f9; border: 1px dashed #94a3b8; color: #334155; padding: 10px; border-radius: 10px; font-weight: 600; cursor: pointer; text-align: center; font-size: 0.9rem; transition: background 0.15s; }
+    .btn-add-item:hover { background: #e2e8f0; }
+
+    /* LIVE RECEIPT PAPER PREVIEW */
+    .receipt-paper { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); font-family: 'Courier Prime', Courier, monospace; color: #0f172a; font-size: 0.9rem; line-height: 1.4; box-sizing: border-box; width: 100%; }
+    .receipt-header-prev { text-align: center; border-bottom: 1px dashed #cbd5e1; padding-bottom: 15px; margin-bottom: 15px; }
+    .receipt-header-prev h4 { font-size: 1.25rem; font-weight: 700; margin: 0 0 4px 0; color: #0f172a; }
+    .receipt-header-prev p { margin: 2px 0; font-size: 0.8rem; color: #64748b; }
+    
+    .receipt-meta-prev { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 15px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 10px; color: #334155; }
+    
+    .receipt-items-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+    .receipt-items-table th { text-align: left; font-size: 0.78rem; border-bottom: 1px solid #334155; padding-bottom: 4px; color: #334155; }
+    .receipt-items-table td { padding: 6px 0; font-size: 0.85rem; border-bottom: 1px dotted #e2e8f0; }
+    .receipt-items-table td.num, .receipt-items-table th.num { text-align: right; }
+    
+    .receipt-totals-prev { border-top: 1px dashed #cbd5e1; padding-top: 10px; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; font-size: 0.85rem; }
+    .receipt-total-line { display: flex; justify-content: space-width; width: 100%; max-width: 220px; justify-content: space-between; }
+    .receipt-total-line.grand { font-weight: 700; font-size: 1rem; border-top: 1px solid #0f172a; padding-top: 4px; margin-top: 4px; }
+    
+    .receipt-footer-prev { text-align: center; margin-top: 20px; font-size: 0.75rem; color: #64748b; border-top: 1px dashed #cbd5e1; padding-top: 12px; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 25px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 900px) {
+      .receipt-builder-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .form-row { grid-template-columns: 1fr; }
+      .item-row { grid-template-columns: 1fr; gap: 4px; padding: 10px; }
+      .btn-remove-item { width: 100%; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🧾</span> Receipt Maker</div>
+    
+    <div class="f-card">
+      <div class="receipt-builder-grid">
+        <!-- FORM COLUMN -->
+        <div class="receipt-form-column">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="companyName">Business / Store Name</label>
+              <input type="text" id="companyName" class="form-control" value="Acme Retail Co." oninput="updateReceipt()" />
+            </div>
+            <div class="form-group">
+              <label for="receiptNo">Receipt Number</label>
+              <input type="text" id="receiptNo" class="form-control" value="REC-2026-001" oninput="updateReceipt()" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="receiptDate">Date & Time</label>
+              <input type="date" id="receiptDate" class="form-control" onchange="updateReceipt()" />
+            </div>
+            <div class="form-group">
+              <label for="currencySymbol">Currency</label>
+              <select id="currencySymbol" class="form-control" onchange="updateReceipt()">
+                <option value="$">USD ($)</option>
+                <option value="€">EUR (€)</option>
+                <option value="£">GBP (£)</option>
+                <option value="₹">INR (₹)</option>
+                <option value="A$">AUD (A$)</option>
+                <option value="C$">CAD (C$)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Itemized Products / Services</label>
+            <div class="items-container" id="itemsContainer">
+              <!-- Dynamically populated via JS -->
+            </div>
+            <button type="button" class="btn-add-item" onclick="addItemRow()">+ Add Another Item</button>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="taxRate">Tax Rate (%)</label>
+              <input type="number" id="taxRate" class="form-control" value="8.5" min="0" step="0.1" oninput="updateReceipt()" />
+            </div>
+            <div class="form-group">
+              <label for="paymentMethod">Payment Method</label>
+              <select id="paymentMethod" class="form-control" onchange="updateReceipt()">
+                <option value="Credit Card">Credit Card</option>
+                <option value="Cash">Cash</option>
+                <option value="PayPal">PayPal</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cryptocurrency">Cryptocurrency</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="footerMessage">Footer Note / Message</label>
+            <input type="text" id="footerMessage" class="form-control" value="Thank you for your business! Please come again." oninput="updateReceipt()" />
+          </div>
+        </div>
+
+        <!-- PREVIEW COLUMN -->
+        <div class="receipt-preview-column">
+          <div class="receipt-paper" id="receiptPaper">
+            <div class="receipt-header-prev">
+              <h4 id="prevStoreName">Acme Retail Co.</h4>
+              <p>Sales Receipt & Tax Invoice</p>
+            </div>
+
+            <div class="receipt-meta-prev">
+              <div>
+                <div>Receipt: <span id="prevReceiptNo">REC-2026-001</span></div>
+                <div>Method: <span id="prevPaymentMethod">Credit Card</span></div>
+              </div>
+              <div style="text-align: right;">
+                <div>Date: <span id="prevDate">2026-06-06</span></div>
+              </div>
+            </div>
+
+            <table class="receipt-items-table">
+              <thead>
+                <tr>
+                  <th>Item Description</th>
+                  <th class="num">Qty</th>
+                  <th class="num">Price</th>
+                  <th class="num">Total</th>
+                </tr>
+              </thead>
+              <tbody id="prevItemsList">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+
+            <div class="receipt-totals-prev">
+              <div class="receipt-total-line">
+                <span>Subtotal:</span>
+                <span id="prevSubtotal">$0.00</span>
+              </div>
+              <div class="receipt-total-line">
+                <span>Tax (<span id="prevTaxLabel">8.5</span>%):</span>
+                <span id="prevTaxAmount">$0.00</span>
+              </div>
+              <div class="receipt-total-line grand">
+                <span>Total:</span>
+                <span id="prevGrandTotal">$0.00</span>
+              </div>
+            </div>
+
+            <div class="receipt-footer-prev" id="prevFooterMsg">
+              Thank you for your business! Please come again.
+            </div>
+          </div>
+
+          <div class="f-action-strip" style="margin-top: 20px;">
+            <button class="f-btn f-btn-convert" onclick="window.print()">🖨️ Print / Save PDF</button>
+            <button class="f-btn f-btn-copy" onclick="copyReceiptText()">📋 Copy Text</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Complete Guide to Digital Receipt Generation: Bookkeeping Compliance, Itemized Invoicing, and Small Business Automation</h2>
+      <p class="seo-p">Maintaining accurate financial records is the bedrock of any successful small business, freelance practice, or retail storefront. Whether you are selling handcrafted goods at a weekend farmers market, consulting clients online, or running a boutique service shop, issuing professional itemized receipts is essential. Receipts serve as legal proof of transaction, validate warranty conditions, streamline tax preparation, and build lasting credibility with your customers.</p>
+      <p class="seo-p">This comprehensive technical and operational manual explores the mechanics of receipt creation, analyzes compliance requirements across retail and B2B sectors, reviews tax computation methodologies, and highlights why browser-based client-side receipt generators offer unprecedented speed and security for modern entrepreneurs.</p>
+
+      <div class="seo-callout">
+        <strong>The Transaction Audit Trail:</strong> According to global accounting standards, every retail exchange requires an immutable record detailing the vendor identity, timestamp, itemized quantities, unit pricing, applicable sales tax, and settlement vector to withstand routine financial audits.
+      </div>
+
+      <h3 class="seo-h2">Anatomy of a Professional Sales Receipt: Essential Components</h3>
+      <p class="seo-p">A well-structured receipt is much more than a slip of paper; it is a legally binding summary of a commercial exchange. When designing receipts for your customers, ensure your layout includes the following core pillars:</p>
+
+      <h4 class="seo-h3">1. Vendor Identification and Contact Information</h4>
+      <p class="seo-p">Your business name, trading entity, customer service email, phone number, and physical or registered address must be prominently displayed at the top of every receipt so buyers can easily verify the transaction origin.</p>
+
+      <h4 class="seo-h3">2. Sequential Receipt Tracking Numbers</h4>
+      <p class="seo-p">Using unique, incrementing receipt numbers (e.g., REC-2026-049) prevents double-accounting errors, simplifies inventory reconciliation, and enables rapid lookup in case of returns or customer inquiries.</p>
+
+      <h4 class="seo-h3">3. Itemized Line Entries with Quantities</h4>
+      <p class="seo-p">Vague summaries like "Miscellaneous Goods" cause friction during returns and tax audits. Itemization clearly specifies product titles, individual unit prices, and purchased quantities.</p>
+
+      <h4 class="seo-h3">4. Transparent Tax and Discount Breakdowns</h4>
+      <p class="seo-p">Separating subtotal amounts from state, municipal, or value-added taxes (VAT) ensures full regulatory compliance while giving buyers complete clarity regarding where their money goes.</p>
+
+      <h3>Comparative Analysis: Digital Receipt Generators vs. Traditional Thermal Printers</h3>
+      <p class="seo-p">Traditional hardware receipt printers require dedicated power supplies, expensive thermal rolls, and proprietary driver installations. Modern web-based tools provide a flexible alternative:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Evaluation Metric</th>
+              <th>Browser-Based Receipt Maker</th>
+              <th>Legacy Thermal Hardware Printers</th>
+              <th>Manual Handwritten Receipt Books</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Setup & Deployment Speed</td>
+              <td><b>Instant (Zero Configuration)</b></td>
+              <td>Complex (Drivers & USB cables)</td>
+              <td>Immediate</td>
+            </tr>
+            <tr>
+              <td>Portability & Mobile Access</td>
+              <td>Accessible on any smartphone or tablet</td>
+              <td>Tethered to checkout counter</td>
+              <td>Requires carrying paper books</td>
+            </tr>
+            <tr>
+              <td>Tax Calculation Accuracy</td>
+              <td>Automated math formulas</td>
+              <td>Dependent on POS software</td>
+              <td>Manual mental math (prone to human error)</td>
+            </tr>
+            <tr>
+              <td>Delivery Flexibility</td>
+              <td>Print, Save as PDF, or Copy text</td>
+              <td>Paper roll only</td>
+              <td>Physical paper only</td>
+            </tr>
+            <tr>
+              <td>Maintenance Costs</td>
+              <td>100% Free (No consumables required)</td>
+              <td>High cost for thermal paper rolls</td>
+              <td>Ongoing cost for physical books</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Operational and Legal Insights</h3>
+
+      <h3>Are online-generated receipts legally binding for tax deductions?</h3>
+      <p class="seo-p">Yes. Tax authorities such as the IRS or HMRC accept itemized receipts as valid expense documentation as long as they contain verifiable vendor details, transaction dates, item descriptions, and proof of payment.</p>
+
+      <h3>How do I save my generated receipt as a PDF file?</h3>
+      <p class="seo-p">Clicking the "Print / Save PDF" button opens your browser's native print preview dialog. From there, simply select "Save as PDF" as your printer destination to download a crisp, professional document instantly.</p>
+
+      <h3>Is my business data secure when using Texus Pro Tools?</h3>
+      <p class="seo-p">Absolute data privacy is guaranteed. All receipt calculations and inputs are processed entirely within your browser's local memory. No customer names, financial figures, or itemized lists are ever transmitted to external servers.</p>
+
+      <h3 class="seo-h2">Summary: Streamlining Checkout Workflows for Modern Businesses</h3>
+      <p class="seo-p">Adopting clean, digital-first billing practices elevates your brand professionalism, eliminates arithmetic errors, and saves valuable administrative hours. Our free online Receipt Maker combines instant calculations, multi-currency support, and seamless PDF printing into a lightning-fast tool designed for modern entrepreneurs.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    // Default initial items
+    let receiptItems = [
+      { desc: 'Consulting Services (1 Hour)', qty: 2, price: 150.00 },
+      { desc: 'Custom Software License', qty: 1, price: 299.00 }
+    ];
+
+    function initReceiptMaker() {
+      // Set today's date by default
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('receiptDate').value = today;
+      renderItemsForm();
+      updateReceipt();
+    }
+
+    function renderItemsForm() {
+      const container = document.getElementById('itemsContainer');
+      container.innerHTML = '';
+      receiptItems.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'item-row';
+        row.innerHTML = `
+          <input type="text" placeholder="Item Description" value="${item.desc}" oninput="updateItem(${index}, 'desc', this.value)" />
+          <input type="number" placeholder="Qty" value="${item.qty}" min="1" oninput="updateItem(${index}, 'qty', this.value)" />
+          <input type="number" placeholder="Price" value="${item.price}" min="0" step="0.01" oninput="updateItem(${index}, 'price', this.value)" />
+          <button type="button" class="btn-remove-item" onclick="removeItem(${index})" title="Remove item">×</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function addItemRow() {
+      receiptItems.push({ desc: 'New Item', qty: 1, price: 10.00 });
+      renderItemsForm();
+      updateReceipt();
+    }
+
+    function removeItem(index) {
+      if (receiptItems.length > 1) {
+        receiptItems.splice(index, 1);
+        renderItemsForm();
+        updateReceipt();
+      }
+    }
+
+    function updateItem(index, field, value) {
+      if (field === 'qty' || field === 'price') {
+        receiptItems[index][field] = parseFloat(value) || 0;
+      } else {
+        receiptItems[index][field] = value;
+      }
+      updateReceipt();
+    }
+
+    function updateReceipt() {
+      const storeName = document.getElementById('companyName').value || 'Store Name';
+      const receiptNo = document.getElementById('receiptNo').value || 'REC-001';
+      const receiptDate = document.getElementById('receiptDate').value || new Date().toISOString().split('T')[0];
+      const currency = document.getElementById('currencySymbol').value;
+      const taxRate = parseFloat(document.getElementById('taxRate').value) || 0;
+      const paymentMethod = document.getElementById('paymentMethod').value;
+      const footerMsg = document.getElementById('footerMessage').value;
+
+      // Update preview headers
+      document.getElementById('prevStoreName').innerText = storeName;
+      document.getElementById('prevReceiptNo').innerText = receiptNo;
+      document.getElementById('prevDate').innerText = receiptDate;
+      document.getElementById('prevPaymentMethod').innerText = paymentMethod;
+      document.getElementById('prevTaxLabel').innerText = taxRate;
+      document.getElementById('prevFooterMsg').innerText = footerMsg;
+
+      // Render items table in preview
+      const prevItemsList = document.getElementById('prevItemsList');
+      prevItemsList.innerHTML = '';
+      
+      let subtotal = 0;
+      receiptItems.forEach(item => {
+        const lineTotal = item.qty * item.price;
+        subtotal += lineTotal;
+        
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${item.desc}</td>
+          <td class="num">${item.qty}</td>
+          <td class="num">${currency}${item.price.toFixed(2)}</td>
+          <td class="num">${currency}${lineTotal.toFixed(2)}</td>
+        `;
+        prevItemsList.appendChild(tr);
+      });
+
+      const taxAmount = (subtotal * taxRate) / 100;
+      const grandTotal = subtotal + taxAmount;
+
+      document.getElementById('prevSubtotal').innerText = `${currency}${subtotal.toFixed(2)}`;
+      document.getElementById('prevTaxAmount').innerText = `${currency}${taxAmount.toFixed(2)}`;
+      document.getElementById('prevGrandTotal').innerText = `${currency}${grandTotal.toFixed(2)}`;
+    }
+
+    function copyReceiptText() {
+      const paper = document.getElementById('receiptPaper').innerText;
+      navigator.clipboard.writeText(paper).then(() => {
+        alert('Receipt text copied to clipboard successfully!');
+      }).catch(err => {
+        console.error('Failed to copy text: ', err);
+      });
+    }
+
+    window.onload = initReceiptMaker;
+
+    // Component Fetcher
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
