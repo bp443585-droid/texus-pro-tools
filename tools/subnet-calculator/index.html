@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Subnet Calculator | Free IP & CIDR Network Calculator Pro</title>
+  <meta name="description" content="Calculate IPv4 subnet details, network addresses, broadcast ranges, usable host IPs, and CIDR masks instantly with our free online Subnet Calculator." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/subnet-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Subnet Calculator Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced IP subnet calculator tool to compute network masks, host ranges, broadcast addresses, and CIDR metrics cleanly.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* SUBNET CALCULATOR SPECIFIC INPUT & RESULT GRIDS */
+    .f-subnet-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 24px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-input-field, .f-select-field { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-input-field:focus, .f-select-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* RESULTS OUTPUT PANEL */
+    .subnet-results-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; margin-top: 20px; }
+    .subnet-results-title { font-size: 1.1rem; color: #0f172a; font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+    
+    .subnet-metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .metric-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; }
+    .metric-label { font-size: 0.78rem; color: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .metric-value { font-family: 'Courier New', Courier, monospace; font-size: 1.05rem; color: #0f172a; font-weight: 700; word-break: break-all; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 24px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95net; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-subnet-grid { grid-template-columns: 1fr; gap: 20px; }
+      .subnet-metrics-grid { grid-template-columns: 1fr; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🌐</span> Subnet Calculator</div>
+    
+    <div class="f-card">
+      <div class="f-subnet-grid">
+        <div class="f-panel-box">
+          <label for="ipAddressInput">IPv4 Network Address</label>
+          <input type="text" id="ipAddressInput" class="f-input-field" placeholder="e.g., 192.168.1.10" value="192.168.1.1" oninput="calculateSubnet()">
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="cidrSelect">CIDR Subnet Mask</label>
+          <select id="cidrSelect" class="f-select-field" onchange="calculateSubnet()">
+            <option value="32">/32 (255.255.255.255) - 1 Host</option>
+            <option value="31">/31 (255.255.255.254) - 2 Hosts</option>
+            <option value="30">/30 (255.255.255.252) - 4 Hosts</option>
+            <option value="29">/29 (255.255.255.248) - 8 Hosts</option>
+            <option value="28">/28 (255.255.255.240) - 16 Hosts</option>
+            <option value="27">/27 (255.255.255.224) - 32 Hosts</option>
+            <option value="26">/26 (255.255.255.192) - 64 Hosts</option>
+            <option value="25">/25 (255.255.255.128) - 128 Hosts</option>
+            <option value="24" selected>/24 (255.255.255.0) - 256 Hosts</option>
+            <option value="23">/23 (255.255.254.0) - 512 Hosts</option>
+            <option value="22">/22 (255.255.252.0) - 1.02K Hosts</option>
+            <option value="21">/21 (255.255.248.0) - 2.04K Hosts</option>
+            <option value="20">/20 (255.255.240.0) - 4.09K Hosts</option>
+            <option value="19">/19 (255.255.224.0) - 8.19K Hosts</option>
+            <option value="18">/18 (255.255.192.0) - 16.3K Hosts</option>
+            <option value="17">/17 (255.255.128.0) - 32.7K Hosts</option>
+            <option value="16">/16 (255.255.0.0) - 65.5K Hosts</option>
+            <option value="15">/15 (255.254.0.0) - 131K Hosts</option>
+            <option value="14">/14 (255.252.0.0) - 262K Hosts</option>
+            <option value="13">/13 (255.248.0.0) - 524K Hosts</option>
+            <option value="12">/12 (255.240.0.0) - 1.04M Hosts</option>
+            <option value="11">/11 (255.224.0.0) - 2.09M Hosts</option>
+            <option value="10">/10 (255.192.0.0) - 4.19M Hosts</option>
+            <option value="9">/9 (255.128.0.0) - 8.38M Hosts</option>
+            <option value="8">/8 (255.0.0.0) - 16.7M Hosts</option>
+            <option value="7">/7 (254.0.0.0) - 33.5M Hosts</option>
+            <option value="6">/6 (252.0.0.0) - 67.1M Hosts</option>
+            <option value="5">/5 (248.0.0.0) - 134M Hosts</option>
+            <option value="4">/4 (240.0.0.0) - 268M Hosts</option>
+            <option value="3">/3 (224.0.0.0) - 536M Hosts</option>
+            <option value="2">/2 (192.0.0.0) - 1.07G Hosts</option>
+            <option value="1">/1 (128.0.0.0) - 2.14G Hosts</option>
+            <option value="0">/0 (0.0.0.0) - 4.29G Hosts</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="subnet-results-box">
+        <div class="subnet-results-title"><span>📊</span> Comprehensive IPv4 Network Topology Calculations</div>
+        <div class="subnet-metrics-grid">
+          <div class="metric-item">
+            <div class="metric-label">Network Address</div>
+            <div id="resNetwork" class="metric-value">192.168.1.0</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Subnet Mask</div>
+            <div id="resMask" class="metric-value">255.255.255.0</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Broadcast Address</div>
+            <div id="resBroadcast" class="metric-value">192.168.1.255</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Total Usable Hosts</div>
+            <div id="resHosts" class="metric-value">254</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">First Usable Host IP</div>
+            <div id="resFirstHost" class="metric-value">192.168.1.1</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Last Usable Host IP</div>
+            <div id="resLastHost" class="metric-value">192.168.1.254</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Binary Subnet Mask</div>
+            <div id="resBinaryMask" class="metric-value">11111111.11111111.11111111.00000000</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">IP Class Type</div>
+            <div id="resIpClass" class="metric-value">Class C (Private)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="calculateSubnet()">Recalculate Network</button>
+        <button class="f-btn f-btn-copy" id="copySubnetBtn" onclick="copySubnetResults()">📋 Copy Calculation Summary</button>
+        <button class="f-btn f-btn-clear" onclick="clearSubnetWorkspace()">Reset</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Real-Time CIDR Resolution Engine:</span>
+        Entering any IPv4 address alongside your target CIDR prefix instantly updates network bounds, broadcast markers, and valid host ranges locally in your browser.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering IPv4 Subnetting: CIDR Notations, Bitwise Calculations, and Enterprise Network Architecture Rules</h2>
+      <p class="seo-p">Configuring enterprise network topologies, assigning virtual private cloud (VPC) subnets, or troubleshooting routing tables requires an absolute engineering understanding of IPv4 addressing, subnet masks, and Classless Inter-Domain Routing (CIDR) principles. The foundational IPv4 packet delivery protocol routes information packets across interconnected switches using 32-bit numerical identifiers split into four 8-bit octets. Without precise subnet division, local area networks would suffer from broadcast storms, inefficient IP address allocations, and severe security isolation gaps.</p>
+      <p class="seo-p">This comprehensive technical manual explores the mathematical mechanics of subnet calculations, examines network class divisions, reviews host calculation formulas, and outlines clean steps to deploy standalone IP management workflows natively inside your infrastructure.</p>
+
+      <div class="seo-callout">
+        <strong>The Subnetting Core Principle:</strong> Subnetting allows network administrators to divide a single physical network into multiple logical subnetworks by borrowing bits from the host portion of an IP address to create additional network bits, optimizing routing efficiency.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Binary Arithmetic and CIDR Bitmask Allocations</h3>
+      <p class="seo-p">When an IP address and a subnet mask pass through a high-performance client-side calculation engine, the script executes precise bitwise operations to extract network parameters:</p>
+
+      <h4 class="seo-h3">1. 32-Bit Decimal to Binary Conversion</h4>
+      <p class="seo-p">Every IPv4 address consists of 32 binary digits (bits). The calculation engine breaks down dotted-decimal strings into four 8-bit binary octets, providing complete visibility into network boundaries.</p>
+
+      <h4 class="seo-h3">2. Bitwise AND Operations</h4>
+      <p class="seo-p">To determine the exact network address, the calculator applies a bitwise AND operator between the binary IP address and the binary subnet mask. Any mismatch isolates the precise gateway routing base.</p>
+
+      <h4 class="seo-h3">3. Broadcast and Usable Host Range Determination</h4>
+      <p class="seo-p">The remaining host bits determine total available addresses. By inverting the subnet mask (wildcard mask), the engine calculates the broadcast address and isolates usable host endpoints by omitting the network ID and broadcast IP.</p>
+
+      <h3>The Statutory Reference Matrix: Standard CIDR Prefix and Subnet Allocation Table</h3>
+      <p class="seo-p">Understanding how common CIDR prefix lengths translate into dotted-decimal subnet masks and usable host capacities is vital for sizing cloud infrastructure and subnetting enterprise networks:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>CIDR Prefix</th>
+              <th>Subnet Mask (Dotted-Decimal)</th>
+              <th>Total IP Addresses</th>
+              <th>Usable Host IPs</th>
+              <th>Network Application &amp; Scale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>/30</b></td>
+              <td>255.255.255.252</td>
+              <td>4</td>
+              <td>2</td>
+              <td>Point-to-point router-to-router WAN serial links.</td>
+            </tr>
+            <tr>
+              <td><b>/29</b></td>
+              <td>255.255.255.248</td>
+              <td>8</td>
+              <td>6</td>
+              <td>Small server clusters and dedicated firewall gateways.</td>
+            </tr>
+            <tr>
+              <td><b>/28</b></td>
+              <td>255.255.255.240</td>
+              <td>16</td>
+              <td>14</td>
+              <td>Small department subnets and server farms.</td>
+            </tr>
+            <tr>
+              <td><b>/24</b></td>
+              <td>255.255.255.0</td>
+              <td>256</td>
+              <td>254</td>
+              <td>Standard office LANs and corporate floor networks.</td>
+            </tr>
+            <tr>
+              <td><b>/16</b></td>
+              <td>255.255.0.0</td>
+              <td>65,536</td>
+              <td>65,534</td>
+              <td>Large enterprise campuses and university departments.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>Why are two IP addresses subtracted from every subnet?</h3>
+      <p class="seo-p">In every standard IPv4 subnet, two IP addresses are reserved for specific networking protocols: the first address identifies the network itself (Network Address), and the final address is used to transmit data to all devices on the segment (Broadcast Address). Consequently, usable host capacities equal $2^{(32 - \text{CIDR})} - 2$.</p>
+
+      <h3>What differentiates public IPv4 addresses from private ranges?</h3>
+      <p class="seo-p">Private IP ranges (such as `10.0.0.0/8`, `172.16.0.0/12`, and `192.168.0.0/16`) are designated for internal local area networks and are not routable across the public internet. Network Address Translation (NAT) gateways translate these private IPs into public IP addresses for internet connectivity.</p>
+
+      <h3>How does local device calculation ensure data privacy?</h3>
+      <p class="seo-p">Texus Pro Tools values your data privacy above everything else. The subnet calculation utilities execute entirely inside your device's local browser memory. No network topologies, server IPs, or corporate configurations ever traverse external server networks—establishing a private sandbox environment for your IT planning.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Network Subnetting Management</h3>
+      <p class="seo-p">To optimize enterprise network architectures, plan your CIDR allocations carefully to avoid IP exhaustion while maintaining logical segmentation. Leverage clear network metric panels to audit routing boundaries easily, monitor host counts to prevent broadcast congestion, and use real-time calculators to streamline infrastructure provisioning.</p>
+      <p class="seo-p">Our Advanced Subnet Calculator suite automates all these computational extraction routines instantly, providing clear visibility into your network topologies across any mobile or desktop device cleanly.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+
+    // SUBNET CALCULATOR ENGINE LOGIC
+    function ipToInt(ip) {
+      return ip.split('.').reduce((acc, octet) => ((acc << 8) + parseInt(octet, 10)) >>> 0, 0);
+    }
+
+    function intToIp(int) {
+      return [
+        (int >>> 24) & 255,
+        (int >>> 16) & 255,
+        (int >>> 8) & 255,
+        int & 255
+      ].join('.');
+    }
+
+    function getBinaryMask(cidr) {
+      let mask = '';
+      for (let i = 0; i < 32; i++) {
+        mask += (i < cidr ? '1' : '0');
+        if ((i + 1) % 8 === 0 && i < 31) mask += '.';
+      }
+      return mask;
+    }
+
+    function getIpClass(firstOctet) {
+      if (firstOctet >= 1 && firstOctet <= 126) return 'Class A (Public)';
+      if (firstOctet === 10) return 'Class A (Private)';
+      if (firstOctet >= 128 && firstOctet <= 191) return 'Class B (Public)';
+      if (firstOctet === 172) return 'Class B (Private)';
+      if (firstOctet >= 192 && firstOctet <= 223) return 'Class C (Public)';
+      if (firstOctet === 192) return 'Class C (Private)';
+      if (firstOctet >= 224 && firstOctet <= 239) return 'Class D (Multicast)';
+      if (firstOctet >= 240 && firstOctet <= 255) return 'Class E (Experimental)';
+      return 'Standard IPv4 Network';
+    }
+
+    function calculateSubnet() {
+      const ipInput = document.getElementById('ipAddressInput').value.trim();
+      const cidr = parseInt(document.getElementById('cidrSelect').value, 10);
+
+      const ipParts = ipInput.split('.');
+      if (ipParts.length !== 4 || ipParts.some(p => isNaN(p) || p < 0 || p > 255)) {
+        document.getElementById('resNetwork').innerText = 'Invalid IPv4 Address';
+        document.getElementById('resMask').innerText = '---';
+        document.getElementById('resBroadcast').innerText = '---';
+        document.getElementById('resHosts').innerText = '---';
+        document.getElementById('resFirstHost').innerText = '---';
+        document.getElementById('resLastHost').innerText = '---';
+        document.getElementById('resBinaryMask').innerText = '---';
+        document.getElementById('resIpClass').innerText = '---';
+        return;
+      }
+
+      const ipInt = ipToInt(ipInput);
+      const wildcardMask = cidr === 32 ? 0 : Math.pow(2, 32 - cidr) - 1;
+      const subnetMaskInt = (~wildcardMask) >>> 0;
+      
+      const networkInt = (ipInt & subnetMaskInt) >>> 0;
+      const broadcastInt = (networkInt | wildcardMask) >>> 0;
+      
+      let totalHosts, firstHostInt, lastHostInt;
+      if (cidr === 32) {
+        totalHosts = 1;
+        firstHostInt = networkInt;
+        lastHostInt = networkInt;
+      } else if (cidr === 31) {
+        totalHosts = 2;
+        firstHostInt = networkInt;
+        lastHostInt = broadcastInt;
+      } else {
+        totalHosts = Math.max(0, Math.pow(2, 32 - cidr) - 2);
+        firstHostInt = networkInt + 1;
+        lastHostInt = broadcastInt - 1;
+      }
+
+      const networkStr = intToIp(networkInt);
+      const maskStr = intToIp(subnetMaskInt);
+      const broadcastStr = intToIp(broadcastInt);
+      const firstHostStr = intToIp(firstHostInt);
+      const lastHostStr = intToIp(lastHostInt);
+      const binaryMaskStr = getBinaryMask(cidr);
+      const ipClassStr = getIpClass(parseInt(ipParts[0], 10));
+
+      document.getElementById('resNetwork').innerText = networkStr;
+      document.getElementById('resMask').innerText = maskStr;
+      document.getElementById('resBroadcast').innerText = broadcastStr;
+      document.getElementById('resHosts').innerText = totalHosts.toLocaleString();
+      document.getElementById('resFirstHost').innerText = firstHostStr;
+      document.getElementById('resLastHost').innerText = lastHostStr;
+      document.getElementById('resBinaryMask').innerText = binaryMaskStr;
+      document.getElementById('resIpClass').innerText = ipClassStr;
+    }
+
+    function clearSubnetWorkspace() {
+      document.getElementById('ipAddressInput').value = '192.168.1.1';
+      document.getElementById('cidrSelect').value = '24';
+      calculateSubnet();
+    }
+
+    function copySubnetResults() {
+      const summary = `Subnet Calculation Summary:
+Network Address: ${document.getElementById('resNetwork').innerText}
+Subnet Mask: ${document.getElementById('resMask').innerText}
+Broadcast Address: ${document.getElementById('resBroadcast').innerText}
+Total Usable Hosts: ${document.getElementById('resHosts').innerText}
+First Usable Host: ${document.getElementById('resFirstHost').innerText}
+Last Usable Host: ${document.getElementById('resLastHost').innerText}
+Binary Subnet Mask: ${document.getElementById('resBinaryMask').innerText}
+IP Class Type: ${document.getElementById('resIpClass').innerText}`;
+
+      navigator.clipboard.writeText(summary).then(() => {
+        const btn = document.getElementById('copySubnetBtn');
+        const orig = btn
