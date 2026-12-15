@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CSS Flexbox Playground | Interactive Visual Layout Generator & Code Builder</title>
+  <meta name="description" content="Test, visualize, and generate CSS Flexbox layouts in real-time. Experiment with flex-direction, justify-content, align-items, and copy clean CSS instantly." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/css-flexbox-playground/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSS Flexbox Playground Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "DeveloperApplication",
+    "description": "An advanced interactive visual sandbox for designing, testing, and exporting production-ready CSS Flexbox rulesets and responsive container grids.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* FLEXBOX PLAYGROUND SPECIFIC INTERACTIVE GRID */
+    .flex-builder-layout { display: grid; grid-template-columns: 340px 1fr; gap: 30px; margin-bottom: 25px; align-items: start; }
+    .flex-controls-panel { display: flex; flex-direction: column; gap: 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; }
+    .flex-control-group { display: flex; flex-direction: column; gap: 6px; }
+    .flex-control-group label { font-size: 0.8rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .flex-control-group select, .flex-control-group input[type="range"] { width: 100%; padding: 10px 12px; background: #ffffff; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .flex-control-group select:focus { border-color: #2563eb; }
+    .flex-control-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; font-weight: 600; color: #334155; }
+    
+    .flex-preview-wrapper { display: flex; flex-direction: column; gap: 16px; }
+    .flex-stage { width: 100%; min-height: 380px; background: #f1f5f9; border: 2px dashed #cbd5e1; border-radius: 16px; padding: 20px; box-sizing: border-box; display: flex; transition: all 0.25s ease; position: relative; overflow: hidden; }
+    
+    /* DYNAMIC ITEM STYLING */
+    .flex-item { background: #2563eb; color: #ffffff; font-weight: 700; font-size: 1rem; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 20px; min-width: 70px; min-height: 70px; box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2); transition: all 0.2s; cursor: pointer; border: 2px solid transparent; user-select: none; }
+    .flex-item:hover { background: #1d4ed8; transform: translateY(-2px); }
+    .flex-item.active-item { border-color: #fbbf24; box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.3); }
+
+    /* CODE OUTPUT PANEL */
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; margin-top: 15px; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-textarea-field { width: 100%; height: 140px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.95rem; font-family: 'Courier New', Courier, monospace; font-weight: 600; color: #0f172a; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 15px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 140px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+      .flex-builder-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .flex-stage { min-height: 280px; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>📐</span> CSS Flexbox Playground</div>
+    
+    <div class="f-card">
+      <div class="flex-builder-layout">
+        <!-- CONTROLS PANEL -->
+        <div class="flex-controls-panel">
+          <div style="font-size: 0.9rem; font-weight: 800; color: #0f172a; text-transform: uppercase; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 4px;">Container Properties</div>
+          
+          <div class="flex-control-group">
+            <label for="flexDirection">flex-direction</label>
+            <select id="flexDirection" onchange="updatePlayground()">
+              <option value="row">row (default)</option>
+              <option value="row-reverse">row-reverse</option>
+              <option value="column">column</option>
+              <option value="column-reverse">column-reverse</option>
+            </select>
+          </div>
+
+          <div class="flex-control-group">
+            <label for="justifyContent">justify-content</label>
+            <select id="justifyContent" onchange="updatePlayground()">
+              <option value="flex-start">flex-start (default)</option>
+              <option value="flex-end">flex-end</option>
+              <option value="center">center</option>
+              <option value="space-between">space-between</option>
+              <option value="space-around">space-around</option>
+              <option value="space-evenly">space-evenly</option>
+            </select>
+          </div>
+
+          <div class="flex-control-group">
+            <label for="alignItems">align-items</label>
+            <select id="alignItems" onchange="updatePlayground()">
+              <option value="stretch">stretch (default)</option>
+              <option value="flex-start">flex-start</option>
+              <option value="flex-end">flex-end</option>
+              <option value="center">center</option>
+              <option value="baseline">baseline</option>
+            </select>
+          </div>
+
+          <div class="flex-control-group">
+            <label for="flexWrap">flex-wrap</label>
+            <select id="flexWrap" onchange="updatePlayground()">
+              <option value="nowrap">nowrap (default)</option>
+              <option value="wrap">wrap</option>
+              <option value="wrap-reverse">wrap-reverse</option>
+            </select>
+          </div>
+
+          <div class="flex-control-group">
+            <div class="flex-control-row">
+              <label for="gapRange">gap</label>
+              <span id="gapVal">16px</span>
+            </div>
+            <input type="range" id="gapRange" min="0" max="48" value="16" oninput="updatePlayground()">
+          </div>
+
+          <div style="font-size: 0.9rem; font-weight: 800; color: #0f172a; text-transform: uppercase; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; margin: 12px 0 4px 0;">Child Management</div>
+          <div style="display: flex; gap: 8px;">
+            <button class="f-btn f-btn-copy" onclick="addItem()" style="padding: 10px; font-size: 0.8rem;">➕ Add Item</button>
+            <button class="f-btn f-btn-clear" onclick="removeItem()" style="padding: 10px; font-size: 0.8rem; max-width: none;">➖ Remove</button>
+          </div>
+        </div>
+
+        <!-- VISUAL PREVIEW STAGE -->
+        <div class="flex-preview-wrapper">
+          <div class="flex-control-row" style="padding: 0 4px;">
+            <span style="font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase;">Live Render Stage</span>
+            <span style="font-size: 0.8rem; color: #2563eb; font-weight: 600;" id="itemCountStatus">4 Items Active</span>
+          </div>
+          
+          <div id="flexStage" class="flex-stage">
+            <div class="flex-item">1</div>
+            <div class="flex-item">2</div>
+            <div class="flex-item">3</div>
+            <div class="flex-item">4</div>
+          </div>
+
+          <div class="f-panel-box" style="margin-top: 0;">
+            <label for="cssCodeOutput">Generated Production CSS Ruleset</label>
+            <textarea id="cssCodeOutput" class="f-textarea-field" readonly>.container {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 16px;
+}</textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="resetPlayground()">Reset Default</button>
+        <button class="f-btn f-btn-copy" id="copyCssBtn" onclick="copyCssToClipboard()">📋 Copy CSS Code</button>
+        <button class="f-btn f-btn-clear" onclick="clearPlaygroundItems()">Clear Stage</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Interactive Visual Binding Enabled:</span>
+        Adjust any dropdown or slider value above to instantly manipulate container property matrices and generate clean CSS blocks ready for your stylesheets.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering Modern Web Layouts: The Comprehensive Guide to CSS Flexbox Architecture, Alignment Mechanics, and Responsive Design Systems</h2>
+      <p class="seo-p">The evolution of frontend web engineering shifted dramatically with the introduction of the CSS Flexible Box Layout Module, commonly known as Flexbox. Before flexbox, developers relied on cumbersome floats, inline-block hacks, and absolute positioning calculations to build multi-column interfaces. Today, flexbox provides a highly efficient, predictable layout model designed specifically to distribute space along a single primary axis and align complex item collections seamlessly across all screen sizes and mobile viewports.</p>
+      <p class="seo-p">This extensive reference manual explores the core mechanics of flex containers and flex items, details axis management rules, compares justify-content against align-items properties, and offers expert workflows to accelerate modern web design workflows.</p>
+
+      <div class="seo-callout">
+        <strong>The Axis Principle:</strong> Flexbox operates along two perpendicular axes simultaneously—the <b>Main Axis</b> defined by the `flex-direction` property, and the <b>Cross Axis</b> running perpendicular to it. All alignment and spacing calculations reference these directional axes.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Container Properties and Item Distribution</h3>
+      <p class="seo-p">Building robust responsive layouts requires a firm grasp of how container properties govern child element behavior:</p>
+
+      <h4 class="seo-h3">1. Directional Axis Control (`flex-direction`)</h4>
+      <p class="seo-p">The `flex-direction` property establishes the main axis, defining the direction flex items place themselves inside the container. Options include `row` (left to right in LTR languages), `row-reverse`, `column` (top to bottom), and `column-reverse`.</p>
+
+      <h4 class="seo-h3">2. Primary Alignment (`justify-content`)</h4>
+      <p class="seo-p">This property dictates how browser engines distribute extra free space between and around flex items along the main axis. Values like `space-between`, `space-around`, and `space-evenly` automate complex mathematical padding distributions instantly.</p>
+
+      <h4 class="seo-h3">3. Secondary Alignment (`align-items`)</h4>
+      <p class="seo-p">While justify-content handles the main axis, `align-items` manages how items line up along the cross axis. Whether stretching elements to fill container heights (`stretch`) or centering items vertically (`center`), this property ensures polished visual balance.</p>
+
+      <h3>The Statutory Reference Matrix: Core Flexbox Properties and Behavioral Mapping</h3>
+      <p class="seo-p">Reviewing standard container rules and property values helps developers construct clean, maintainable stylesheets:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Flexbox Property Name</th>
+              <th>Accepted Standard Values</th>
+              <th>Primary Axis Scope</th>
+              <th>Functional Behavior and UI Target</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>`flex-direction`</td>
+              <td>`row`, `row-reverse`, `column`, `column-reverse`</td>
+              <td>Main Axis Definition</td>
+              <td>Determines whether items flow horizontally or vertically across the stage.</td>
+            </tr>
+            <tr>
+              <td>`justify-content`</td>
+              <td>`flex-start`, `flex-end`, `center`, `space-between`, `space-around`, `space-evenly`</td>
+              <td>Main Axis Distribution</td>
+              <td>Manages whitespace distribution and alignment among items along the main axis.</td>
+            </tr>
+            <tr>
+              <td>`align-items`</td>
+              <td>`stretch`, `flex-start`, `flex-end`, `center`, `baseline`</td>
+              <td>Cross Axis Alignment</td>
+              <td>Aligns items perpendicular to the main axis across container tracks.</td>
+            </tr>
+            <tr>
+              <td>`flex-wrap`</td>
+              <td>`nowrap`, `wrap`, `wrap-reverse`</td>
+              <td>Multi-Line Wrapping</td>
+              <td>Controls whether items force themselves onto a single line or wrap onto multiple rows.</td>
+            </tr>
+            <tr>
+              <td>`gap`</td>
+              <td>`0px` to `100px+`</td>
+              <td>Grid Spacing Matrix</td>
+              <td>Defines precise gutters between flex items without requiring outer margin hacks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>What is the primary difference between CSS Flexbox and CSS Grid?</h3>
+      <p class="seo-p">Flexbox is designed primarily for one-dimensional layouts—either a single row or a single column at a time. CSS Grid, on the other hand, is built for two-dimensional layouts, controlling both rows and columns simultaneously. Developers frequently combine both models: using Grid for overall page macro-layouts and Flexbox for component micro-alignments.</p>
+
+      <h3>Why do flex items overflow container boundaries when text is long?</h3>
+      <p class="seo-p">By default, flex items have an implicit `min-width: auto` setting, which prevents them from shrinking below the minimum size of their content. To allow flexible items to shrink fully or wrap properly inside constrained containers, apply `min-width: 0` or adjust the `flex-shrink` property.</p>
+
+      <h3>How does local device script execution ensure code privacy?</h3>
+      <p class="seo-p">Texus Pro Tools prioritizes your workflow security. All interactive playground calculations and CSS code generations occur entirely within your browser's local memory. No styling variables or project data are ever transmitted to external servers.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Flexbox Layout Management</h3>
+      <p class="seo-p">To build resilient user interfaces, leverage shorthand properties, embrace modern gap gutters instead of legacy margins, test layouts across various viewport widths, and utilize real-time visual playgrounds to prototype complex alignment configurations quickly.</p>
+      <p class="seo-p">Our Advanced CSS Flexbox Playground suite automates all these computational layout simulations instantly, giving you precise control over your frontend code across any mobile or desktop device.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    /* INTERACTIVE PLAYGROUND SCRIPT */
+    let itemCount = 4;
+
+    function updatePlayground() {
+      const flexDirection = document.getElementById('flexDirection').value;
+      const justifyContent = document.getElementById('justifyContent').value;
+      const alignItems = document.getElementById('alignItems').value;
+      const flexWrap = document.getElementById('flexWrap').value;
+      const gapVal = document.getElementById('gapRange').value + 'px';
+
+      document.getElementById('gapVal').textContent = gapVal;
+
+      const stage = document.getElementById('flexStage');
+      stage.style.flexDirection = flexDirection;
+      stage.style.justifyContent = justifyContent;
+      stage.style.alignItems = alignItems;
+      stage.style.flexWrap = flexWrap;
+      stage.style.gap = gapVal;
+
+      const cssOutput = `.container {
+  display: flex;
+  flex-direction: ${flexDirection};
+  justify-content: ${justifyContent};
+  align-items: ${alignItems};
+  flex-wrap: ${flexWrap};
+  gap: ${gapVal};
+}`;
+
+      document.getElementById('cssCodeOutput').value = cssOutput;
+      document.getElementById('itemCountStatus').textContent = itemCount + ' Items Active';
+    }
+
+    function addItem() {
+      if (itemCount >= 12) return;
+      itemCount++;
+      const stage = document.getElementById('flexStage');
+      const newItem = document.createElement('div');
+      newItem.className = 'flex-item';
+      newItem.textContent = itemCount;
+      stage.appendChild(newItem);
+      updatePlayground();
+    }
+
+    function removeItem() {
+      if (itemCount <= 1) return;
+      const stage = document.getElementById('flexStage');
+      stage.removeChild(stage.lastElementChild);
+      itemCount--;
+      updatePlayground();
+    }
+
+    function clearPlaygroundItems() {
+      const stage = document.getElementById('flexStage');
+      stage.innerHTML = '';
+      itemCount = 0;
+      updatePlayground();
+    }
+
+    function resetPlayground() {
+      document.getElementById('flexDirection').value = 'row';
+      document.getElementById('justifyContent').value = 'flex-start';
+      document.getElementById('alignItems').value = 'stretch';
+      document.getElementById('flexWrap').value = 'nowrap';
+      document.getElementById('gapRange').value = 16;
+      
+      const stage = document.getElementById('flexStage');
+      stage.innerHTML = `
+        <div class="flex-item">1</div>
+        <div class="flex-item">2</div>
+        <div class="flex-item">3</div>
+        <div class="flex-item">4</div>
+      `;
+      itemCount = 4;
+      updatePlayground();
+    }
+
+    function copyCssToClipboard() {
+      const textarea = document.getElementById('cssCodeOutput');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        const btn = document.getElementById('copyCssBtn');
+        const originalText = btn.textContent;
+        btn.textContent = '✅ Copied to Clipboard!';
+        btn.style.background = '#22c55e';
+        btn.style.color = '#ffffff';
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 2000);
+      });
+    }
+
+    /* COMPONENT LOADERS */
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
