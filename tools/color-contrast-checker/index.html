@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Color Contrast Checker | WCAG Accessibility Ratio Analyzer</title>
+  <meta name="description" content="Calculate WCAG contrast ratios instantly with our free online Color Contrast Checker. Ensure AA & AAA compliance for your web design and typography." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/color-contrast-checker/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Color Contrast Checker Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced web accessibility tool to evaluate foreground and background color combinations against WCAG 2.1 contrast standards.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* INTERACTIVE GRID & TOOL SPECIFIC STYLES */
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 25px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .color-input-wrapper { display: flex; align-items: center; gap: 12px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 10px 16px; box-sizing: border-box; transition: all 0.2s; }
+    .color-input-wrapper:focus-within { border-color: #2563eb; background: #ffffff; }
+    .color-picker-native { -webkit-appearance: none; border: none; width: 40px; height: 40px; border-radius: 10px; cursor: pointer; background: transparent; }
+    .color-picker-native::-webkit-color-swatch-wrapper { padding: 0; }
+    .color-picker-native::-webkit-color-swatch { border: 1px solid #cbd5e1; border-radius: 10px; }
+    
+    .color-text-input { width: 100%; border: none; background: transparent; font-size: 1.1rem; font-family: 'Courier New', Courier, monospace; font-weight: 700; color: #0f172a; outline: none; }
+
+    /* PREVIEW BOX STYLING */
+    .preview-box { border-radius: 16px; padding: 30px; text-align: center; margin-bottom: 25px; border: 1px solid #cbd5e1; transition: background 0.3s, color 0.3s; }
+    .preview-title { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; opacity: 0.8; }
+    .preview-sample-large { font-size: 1.8rem; font-weight: 800; margin-bottom: 10px; line-height: 1.2; }
+    .preview-sample-normal { font-size: 1rem; font-weight: 500; line-height: 1.5; }
+
+    /* RESULTS METRICS CARDS */
+    .metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 25px; }
+    .metric-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; text-align: center; }
+    .metric-label { font-size: 0.8rem; color: #64748b; font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
+    .metric-value { font-size: 1.8rem; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .badge-pass { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .badge-fail { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 140px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🎨</span> Color Contrast Checker</div>
+    
+    <div class="f-card">
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="fgTextInput">Foreground Text Color</label>
+          <div class="color-input-wrapper">
+            <input type="color" id="fgColorPicker" class="color-picker-native" value="#0f172a" oninput="syncColor('fg', 'picker')">
+            <input type="text" id="fgTextInput" class="color-text-input" value="#0f172a" maxlength="7" oninput="syncColor('fg', 'text')" placeholder="#0f172a">
+          </div>
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="bgTextInput">Background Container Color</label>
+          <div class="color-input-wrapper">
+            <input type="color" id="bgColorPicker" class="color-picker-native" value="#ffffff" oninput="syncColor('bg', 'picker')">
+            <input type="text" id="bgTextInput" class="color-text-input" value="#ffffff" maxlength="7" oninput="syncColor('bg', 'text')" placeholder="#ffffff">
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE PREVIEW AREA -->
+      <div id="livePreviewBox" class="preview-box" style="background-color: #ffffff; color: #0f172a;">
+        <div class="preview-title">Live Accessibility Preview Box</div>
+        <div class="preview-sample-large">The quick brown fox jumps over the lazy dog</div>
+        <div class="preview-sample-normal">Evaluating readable interface contrast levels for universal UI compliance.</div>
+      </div>
+
+      <!-- WCAG METRICS GRID -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Contrast Ratio</div>
+          <div id="ratioDisplay" class="metric-value">21.00:1</div>
+          <div id="ratioRating" class="badge badge-pass">Maximum Contrast</div>
+        </div>
+        
+        <div class="metric-card">
+          <div class="metric-label">WCAG AA Standard</div>
+          <div id="aaStatus" class="metric-value" style="font-size: 1.2rem; margin-top: 10px;">
+            <span class="badge badge-pass">Pass (Normal & Large)</span>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-label">WCAG AAA Standard</div>
+          <div id="aaaStatus" class="metric-value" style="font-size: 1.2rem; margin-top: 10px;">
+            <span class="badge badge-pass">Pass (Normal & Large)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="swapColors()">🔄 Swap Colors</button>
+        <button class="f-btn f-btn-copy" id="copyResultBtn" onclick="copyContrastReport()">📋 Copy Contrast Report</button>
+        <button class="f-btn f-btn-clear" onclick="resetDefaultColors()">Reset Defaults</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ WCAG 2.1 Compliance Engine:</span>
+        Calculates relative luminance values instantly to verify contrast ratios against international web accessibility guidelines (ISO/IEC 40500).
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Science of Web Accessibility: Understanding WCAG Contrast Ratios, Relative Luminance, and Inclusive Design Standards</h2>
+      <p class="seo-p">Designing digital products that remain fully legible across diverse hardware displays, aging human eyes, and varying lighting conditions requires strict adherence to web accessibility standards. At the core of inclusive interface design lies color contrast—the mathematical difference in light intensity between foreground text elements and their background containers. When contrast ratios fall below standardized thresholds, users with visual impairments, color vision deficiencies (color blindness), or low-vision conditions struggle to parse content, creating barriers to digital communication.</p>
+      <p class="seo-p">This extensive technical guide explores the mathematical foundations of relative luminance, examines Web Content Accessibility Guidelines (WCAG) 2.1 specifications for AA and AAA compliance, reviews common pitfalls in color selection, and outlines best practices for implementing accessible design systems across modern web applications.</p>
+
+      <div class="seo-callout">
+        <strong>The Luminance Formula Factor:</strong> WCAG contrast calculations are not based on simple color subtraction. Instead, they apply sRGB gamma correction algorithms to convert digital color codes into physical linear luminance values before calculating relative contrast ratios.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Relative Luminance and Contrast Calculation Mathematics</h3>
+      <p class="seo-p">To evaluate whether a color combination meets international accessibility benchmarks, our high-performance client-side calculation engine executes precise mathematical transformations:</p>
+
+      <h4 class="seo-h3">1. sRGB Gamma Correction and Linearization</h4>
+      <p class="seo-p">Digital color values stored in hex or RGB formats (ranging from 0 to 255) are nonlinear because computer displays use gamma encoding. The algorithm divides each RGB channel by 255 and applies a conditional gamma correction formula:</p>
+      <ul class="seo-list">
+        <li>If channel &le; 0.04045, divide by 12.92.</li>
+        <li>If channel &gt; 0.04045, apply ((channel + 0.055) / 1.055)<sup>2.4</sup>.</li>
+      </ul>
+
+      <h4 class="seo-h3">2. Relative Luminance Derivation</h4>
+      <p class="seo-p">Once linear color values are established, relative luminance ($L$) is calculated by weighting red, green, and blue channels according to human eye sensitivity:</p>
+      <p class="seo-p"><code>L = 0.2126 * R + 0.7152 * G + 0.0722 * B</code></p>
+
+      <h4 class="seo-h3">3. Contrast Ratio Equation</h4>
+      <p class="seo-p">The contrast ratio is computed by taking the lighter luminance ($L_1$), adding 0.05, and dividing it by the darker luminance ($L_2$) plus 0.05:</p>
+      <p class="seo-p"><code>Contrast Ratio = (L1 + 0.05) / (L2 + 0.05)</code></p>
+      <p class="seo-p">This produces a final numerical score ranging from 1:1 (identical colors, no contrast) up to 21:1 (pure black text on a pure white background).</p>
+
+      <h3>The Statutory Reference Matrix: WCAG 2.1 Compliance Thresholds</h3>
+      <p class="seo-p">Understanding the specific scoring brackets required for standard text, large text, and graphical components is essential for passing accessibility audits and legal compliance checks:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Compliance Tier</th>
+              <th>Target Element Type</th>
+              <th>Minimum Contrast Ratio</th>
+              <th>Regulatory Specification</th>
+              <th>Practical Design Impact</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>WCAG AA</td>
+              <td>Normal Text (&lt; 18pt / 24px)</td>
+              <td><b>4.5:1</b></td>
+              <td>WCAG 2.1 Success Criterion 1.4.3</td>
+              <td>Standard body copy, form labels, and interactive button text must meet this threshold.</td>
+            </tr>
+            <tr>
+              <td>WCAG AA</td>
+              <td>Large Text (&ge; 18pt or 14pt Bold)</td>
+              <td><b>3.0:1</b></td>
+              <td>WCAG 2.1 Success Criterion 1.4.3</td>
+              <td>Headings, major navigation titles, and prominent callout phrases.</td>
+            </tr>
+            <tr>
+              <td>WCAG AAA</td>
+              <td>Normal Text (&lt; 18pt / 24px)</td>
+              <td><b>7.0:1</b></td>
+              <td>WCAG 2.1 Success Criterion 1.4.6</td>
+              <td>Enhanced accessibility standard for government, educational, and healthcare portals.</td>
+            </tr>
+            <tr>
+              <td>WCAG AAA</td>
+              <td>Large Text (&ge; 18pt or 14pt Bold)</td>
+              <td><b>4.5:1</b></td>
+              <td>WCAG 2.1 Success Criterion 1.4.6</td>
+              <td>High-contrast large typography for strict enterprise accessibility requirements.</td>
+            </tr>
+            <tr>
+              <td>WCAG AA</td>
+              <td>UI Components &amp; Icons</td>
+              <td><b>3.0:1</b></td>
+              <td>WCAG 2.1 Success Criterion 1.4.11</td>
+              <td>Form input borders, toggle switches, focus indicators, and meaningful icons.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>What is considered "Large Text" under WCAG guidelines?</h3>
+      <p class="seo-p">Under WCAG 2.1 specifications, large text is defined as text that is at least 18pt (typically 24px) or 14pt (typically 18.66px) if it is set in bold weight. Text smaller than these dimensions is classified as normal text and requires higher contrast thresholds (4.5:1 for AA) to ensure legibility.</p>
+
+      <h3>Why do some pastel color combinations fail contrast checks despite looking readable to me?</h3>
+      <p class="seo-p">Human perception of brightness is subjective and easily influenced by surrounding colors and ambient screen lighting. Pastel colors often share similar relative luminance values, resulting in low mathematical contrast ratios even when they appear distinct on high-end calibrated monitors.</p>
+
+      <h3>How does local device calculation protect user privacy and project confidentiality?</h3>
+      <p class="seo-p">Texus Pro Tools values your data privacy. All color contrast calculations execute directly inside your browser's JavaScript engine. No design tokens, brand color palettes, or proprietary hex codes are ever transmitted to external servers.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Accessible UI Design</h3>
+      <p class="seo-p">To build robust, inclusive digital experiences, integrate contrast checking early in your design workflow. Test brand color palettes against WCAG requirements before writing code, ensure form inputs and focus states maintain clear visual boundaries, and use automated diagnostic tools to verify compliance across all viewports.</p>
+      <p class="seo-p">Our Advanced Color Contrast Checker suite automates relative luminance calculations instantly, giving you clear pass/fail feedback to keep your web applications accessible and compliant.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    // CLIENT-SIDE COLOR CONTRAST LOGIC
+    function hexToRgb(hex) {
+      let cleanHex = hex.replace('#', '');
+      if (cleanHex.length === 3) {
+        cleanHex = cleanHex.split('').map(char => char + char).join('');
+      }
+      const num = parseInt(cleanHex, 16);
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function getLinearChannel(channelVal) {
+      const channel = channelVal / 255;
+      return channel <= 0.04045 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4);
+    }
+
+    function getLuminance(r, g, b) {
+      const lr = getLinearChannel(r);
+      const lg = getLinearChannel(g);
+      const lb = getLinearChannel(b);
+      return 0.2126 * lr + 0.7152 * lg + 0.0722 * lb;
+    }
+
+    function calculateContrastRatio(hex1, hex2) {
+      try {
+        const rgb1 = hexToRgb(hex1);
+        const rgb2 = hexToRgb(hex2);
+        const lum1 = getLuminance(rgb1.r, rgb1.g, rgb1.b);
+        const lum2 = getLuminance(rgb2.r, rgb2.g, rgb2.b);
+        const brightest = Math.max(lum1, lum2);
+        const darkest = Math.min(lum1, lum2);
+        return (brightest + 0.05) / (darkest + 0.05);
+      } catch (e) {
+        return 1.0;
+      }
+    }
+
+    function isValidHex(hex) {
+      return /^#([0-9A-F]{3}){1,2}$/i.test(hex);
+    }
+
+    function syncColor(target, source) {
+      let picker = document.getElementById(target + 'ColorPicker');
+      let textInput = document.getElementById(target + 'TextInput');
+      
+      let val = source === 'picker' ? picker.value : textInput.value;
+      if (source === 'text' && !val.startsWith('#') && val.length > 0) {
+        val = '#' + val;
+      }
+      
+      if (source === 'picker') {
+        textInput.value = val;
+      } else if (isValidHex(val)) {
+        picker.value = val;
+      }
+      
+      updateContrastResults();
+    }
+
+    function updateContrastResults() {
+      const fgHex = document.getElementById('fgTextInput').value;
+      const bgHex = document.getElementById('bgTextInput').value;
+      
+      const previewBox = document.getElementById('livePreviewBox');
+      if (isValidHex(fgHex)) previewBox.style.color = fgHex;
+      if (isValidHex(bgHex)) previewBox.style.backgroundColor = bgHex;
+
+      if (!isValidHex(fgHex) || !isValidHex(bgHex)) {
+        document.getElementById('ratioDisplay').innerText = 'Invalid';
+        document.getElementById('ratioRating').className = 'badge badge-fail';
+        document.getElementById('ratioRating').innerText = 'Check Hex Code';
+        return;
+      }
+
+      const ratio = calculateContrastRatio(fgHex, bgHex);
+      const ratioStr = ratio.toFixed(2) + ':1';
+      document.getElementById('ratioDisplay').innerText = ratioStr;
+
+      const ratingBadge = document.getElementById('ratioRating');
+      if (ratio >= 7) {
+        ratingBadge.className = 'badge badge-pass';
+        ratingBadge.innerText = 'Exceptional Ratio';
+      } else if (ratio >= 4.5) {
+        ratingBadge.className = 'badge badge-pass';
+        ratingBadge.innerText = 'Good Contrast';
+      } else if (ratio >= 3) {
+        ratingBadge.className = 'badge badge-fail';
+        ratingBadge.innerText = 'Large Text Only';
+      } else {
+        ratingBadge.className = 'badge badge-fail';
+        ratingBadge.innerText = 'Fail WCAG';
+      }
+
+      // WCAG AA
+      const aaNormal = ratio >= 4.5;
+      const aaLarge = ratio >= 3.0;
+      const aaStatusEl = document.getElementById('aaStatus');
+      if (aaNormal) {
+        aaStatusEl.innerHTML = '<span class="badge badge-pass">Pass (Normal & Large)</span>';
+      } else if (aaLarge) {
+        aaStatusEl.innerHTML = '<span class="badge badge-pass">Pass (Large Text Only)</span>';
+      } else {
+        aaStatusEl.innerHTML = '<span class="badge badge-fail">Fail All Text Sizes</span>';
+      }
+
+      // WCAG AAA
+      const aaaNormal = ratio >= 7.0;
+      const aaaLarge = ratio >= 4.5;
+      const aaaStatusEl = document.getElementById('aaaStatus');
+      if (aaaNormal) {
+        aaaStatusEl.innerHTML = '<span class="badge badge-pass">Pass (Normal & Large)</span>';
+      } else if (aaaLarge) {
+        aaaStatusEl.innerHTML = '<span class="badge badge-pass">Pass (Large Text Only)</span>';
+      } else {
+        aaaStatusEl.innerHTML = '<span class="badge badge-fail">Fail AAA Standard</span>';
+      }
+    }
+
+    function swapColors() {
+      const fgText = document.getElementById('fgTextInput').value;
+      const bgText = document.getElementById('bgTextInput').value;
+
+      document.getElementById('fgTextInput').value = bgText;
+      document.getElementById('bgTextInput').value = fgText;
+
+      document.getElementById('fgColorPicker').value = isValidHex(bgText) ? bgText : '#0f172a';
+      document.getElementById('bgColorPicker').value = isValidHex(fgText) ? fgText : '#ffffff';
+
+      updateContrastResults();
+    }
+
+    function resetDefaultColors() {
+      document.getElementById('fgTextInput').value = '#0f172a';
+      document.getElementById('fgColorPicker').value = '#0f172a';
+      document.getElementById('bgTextInput').value = '#ffffff';
+      document.getElementById('bgColorPicker').value = '#ffffff';
+      updateContrastResults();
+    }
+
+    function copyContrastReport() {
+      const ratio = document.getElementById('ratioDisplay').innerText;
+      const fg = document.getElementById('fgTextInput').value;
+      const bg = document.getElementById('bgTextInput').value;
+      const report = `Color Contrast Report:\nForeground: ${fg}\nBackground: ${bg}\nContrast Ratio: ${ratio}\nGenerated via Texus Pro Tools`;
+      
+      navigator.clipboard.writeText(report).then(() => {
+        const btn = document.getElementById('copyResultBtn');
+        btn.innerText = '✓ Report Copied!';
+        setTimeout(() => { btn.innerText = '📋 Copy Contrast Report'; }, 2000);
+      });
+    }
+
+    // Initialize on load
+    updateContrastResults();
+
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
