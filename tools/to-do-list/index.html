@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Online To-do List | Free Task Manager & Planner</title>
+  <meta name="description" content="Organize your daily tasks, boost productivity, and manage projects instantly with our free online To-do List tool with local storage." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/to-do-list/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "To-do List Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced online task manager and planner designed to boost productivity, track daily activities, and store tasks securely in your browser.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* TO-DO SPECIFIC APP UI STYLES */
+    .todo-input-row { display: flex; gap: 12px; margin-bottom: 24px; }
+    .todo-input { flex: 1; height: 50px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 0 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .todo-input:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .todo-select { width: 160px; height: 50px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 0 12px; font-size: 0.95rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; cursor: pointer; box-sizing: border-box; }
+    .todo-select:focus { border-color: #2563eb; background: #ffffff; }
+
+    .f-btn { font-weight: 700; padding: 14px 24px; border-radius: 14px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; height: 50px; display: flex; align-items: center; justify-content: center; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; white-space: nowrap; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    
+    .todo-stats-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 12px 18px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 0.9rem; color: #475569; font-weight: 600; }
+    .todo-filters { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid #e2e8f0; padding-bottom: 16px; }
+    .filter-btn { background: #f1f5f9; border: none; padding: 8px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; color: #475569; cursor: pointer; transition: all 0.2s; }
+    .filter-btn.active { background: #2563eb; color: #ffffff; }
+
+    .todo-list-container { display: flex; flex-direction: column; gap: 12px; max-height: 450px; overflow-y: auto; padding-right: 4px; }
+    .todo-item { display: flex; align-items: center; justify-content: space-between; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 18px; transition: all 0.2s; }
+    .todo-item:hover { border-color: #cbd5e1; box-shadow: 0 2px 4px rgba(0,0,0,0.01); }
+    .todo-item.completed { background: #f8fafc; opacity: 0.75; }
+    .todo-item.completed .todo-text { text-decoration: line-through; color: #94a3b8; }
+    
+    .todo-left { display: flex; align-items: center; gap: 14px; flex: 1; word-break: break-all; }
+    .todo-checkbox { width: 22px; height: 22px; cursor: pointer; accent-color: #2563eb; border-radius: 6px; }
+    .todo-text { font-size: 1.02rem; color: #1e293b; font-weight: 500; }
+    
+    .todo-right { display: flex; align-items: center; gap: 12px; }
+    .todo-priority { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; padding: 4px 8px; border-radius: 6px; letter-spacing: 0.5px; }
+    .priority-high { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .priority-medium { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
+    .priority-low { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+    
+    .todo-delete-btn { background: transparent; border: none; color: #94a3b8; cursor: pointer; font-size: 1.1rem; padding: 4px; transition: color 0.15s; }
+    .todo-delete-btn:hover { color: #dc2626; }
+
+    .todo-empty-state { text-align: center; padding: 40px 20px; color: #94a3b8; font-style: italic; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 24px; border-top: 1px solid #e2e8f0; padding-top: 20px; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; flex: 1; }
+    .f-btn-clear:hover { background: #fee2e2; }
+    .f-btn-export { background: #f8fafc; border: 1px solid #cbd5e1; color: #475569; flex: 1; }
+    .f-btn-export:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .todo-input-row { flex-direction: column; gap: 10px; }
+      .todo-select { width: 100%; }
+      .f-btn { width: 100% !important; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>📝</span> Online To-do List & Task Manager</div>
+    
+    <div class="f-card">
+      <div class="todo-input-row">
+        <input type="text" id="todoInput" class="todo-input" placeholder="What needs to be done today? (e.g., Review project milestone)..." onkeypress="handleKeypress(event)" />
+        <select id="todoPriority" class="todo-select">
+          <option value="low">Low Priority</option>
+          <option value="medium" selected>Medium Priority</option>
+          <option value="high">High Priority</option>
+        </select>
+        <button class="f-btn f-btn-convert" onclick="addTodoTask()">Add Task</button>
+      </div>
+
+      <div class="todo-stats-bar">
+        <span id="taskCounter">0 tasks remaining</span>
+        <span id="completionRate">0% completed</span>
+      </div>
+
+      <div class="todo-filters">
+        <button class="filter-btn active" onclick="setFilter('all')">All Tasks</button>
+        <button class="filter-btn" onclick="setFilter('active')">Active</button>
+        <button class="filter-btn" onclick="setFilter('completed')">Completed</button>
+      </div>
+
+      <div id="todoListContainer" class="todo-list-container">
+        <!-- Dynamic Task Items Render Here -->
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-export" onclick="exportTasksList()">📥 Export JSON</button>
+        <button class="f-btn f-btn-clear" onclick="clearCompletedTasks()">Clear Completed</button>
+        <button class="f-btn f-btn-clear" onclick="clearAllTasks()" style="background:#fff5f5;">Reset All</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Secure Browser Persistence Active:</span>
+        Your tasks are automatically saved to your local browser storage. No account registration is required, ensuring complete data privacy for your daily workflows.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Psychology of Task Management: Boosting Productivity, Structuring Daily Workflows, and Maximizing Cognitive Output</h2>
+      <p class="seo-p">In an era marked by constant digital notifications, shifting priorities, and overflowing inboxes, maintaining cognitive clarity requires robust structural frameworks. Task management tools like a structured To-do List act as external cognitive buffers, relieving working memory of mental clutter and organizing daily goals into actionable steps. Effective prioritization transforms overwhelming schedules into manageable milestones.</p>
+      <p class="seo-p">This extensive computing and productivity manual explores the psychological impact of task offloading, examines prioritization methodologies like the Eisenhower Matrix, reviews digital persistence architectures, and outlines best practices for maintaining peak efficiency across personal and professional projects.</p>
+
+      <div class="seo-callout">
+        <strong>The Zeigarnik Effect in Action:</strong> Human brains naturally retain uncompleted tasks longer than finished ones, often causing cognitive fatigue. Writing down action items signals closure to the subconscious mind, restoring focus and reducing mental stress.
+      </div>
+
+      <h3 class="seo-h2">The Core Framework: Prioritization and Structured Task Execution</h3>
+      <p class="seo-p">When organizing daily schedules through a high-performance web task manager, applying verified productivity methodologies ensures steady progress:</p>
+
+      <h4 class="seo-h3">1. Granular Task Decomposition</h4>
+      <p class="seo-p">Large projects often trigger procrastination because their scope feels too vast. Breaking daunting objectives into specific, bite-sized tasks (`e.g., Draft outline` instead of `Write book`) transforms abstract goals into concrete execution items.</p>
+
+      <h4 class="seo-h3">2. Priority Tagging and Triage</h4>
+      <p class="seo-p">Categorizing tasks by urgency (High, Medium, Low) prevents trivial administrative duties from overshadowing mission-critical projects. Aligning daily energy levels with priority flags ensures high-impact tasks receive optimal focus.</p>
+
+      <h4 class="seo-h3">3. Local State Persistence</h4>
+      <p class="seo-p">Modern web utilities leverage client-side storage layers like `localStorage` to retain state without requiring cumbersome server authentication. This guarantees instant data access while safeguarding user privacy.</p>
+
+      <h3>The Statutory Reference Matrix: Productivity Methodology Comparison</h3>
+      <p class="seo-p">Understanding how various task management frameworks align with digital planning tools helps optimize daily work routines and project deadlines:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Methodology Class</th>
+              <th>Core Organizing Principle</th>
+              <th>Primary Target Audience</th>
+              <th>Digital Implementation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Eisenhower Matrix</td>
+              <td>Classifying tasks by Urgency versus Importance.</td>
+              <td>Executives, Managers, Project Leaders</td>
+              <td>High/Medium priority tags and sorting filters.</td>
+            </tr>
+            <tr>
+              <td>Kanban Boards</td>
+              <td>Visualizing workflow stages from To-Do to Done.</td>
+              <td>Software Engineers, Creative Teams</td>
+              <td>Status toggles and completion rate metrics.</td>
+            </tr>
+            <tr>
+              <td>Time Boxing</td>
+              <td>Allocating fixed time blocks for specific task clusters.</td>
+              <td>Students, Freelancers, Researchers</td>
+              <td>Daily sequential checklists with priority grading.</td>
+            </tr>
+            <tr>
+              <td>Ivy Lee Method</td>
+              <td>Limiting daily focus to exactly six critical tasks.</td>
+              <td>General Professionals seeking deep focus</td>
+              <td>Curated task lists with clear completion counters.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>Where are my tasks stored when I use this online To-do List?</h3>
+      <p class="seo-p">Your tasks are securely stored directly inside your browser's local storage memory (`localStorage`). No information or task data ever leaves your device or travels to external cloud servers, guaranteeing 100% data privacy.</p>
+
+      <h3>Can I access my task list across multiple devices?</h3>
+      <p class="seo-p">Because data is saved locally on your current device for privacy reasons, lists do not automatically sync across separate computers or phones unless you use the JSON Export function to transfer your task backup file manually.</p>
+
+      <h3>How do priority tags improve daily workflow efficiency?</h3>
+      <p class="seo-p">Priority tags (High, Medium, Low) help you identify high-leverage tasks immediately. Tackling high-priority items during your peak energy hours ensures you accomplish critical goals even if unexpected interruptions occur later in the day.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Daily Task Management</h3>
+      <p class="seo-p">To maintain peak productivity, review your task list every morning, remove outdated items regularly, assign clear priority markers, and break down complex projects into simple, actionable steps. Our free Online To-do List suite automates task organization instantly, keeping your daily workflows streamlined across all desktop and mobile devices.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    // To-do List Core State & Logic Engine
+    let todos = JSON.parse(localStorage.getItem('texus_todos') || '[]');
+    let currentFilter = 'all';
+
+    function saveTodos() {
+      localStorage.setItem('texus_todos', JSON.stringify(todos));
+      renderTodos();
+    }
+
+    function addTodoTask() {
+      const input = document.getElementById('todoInput');
+      const prioritySelect = document.getElementById('todoPriority');
+      const text = input.value.trim();
+      
+      if (!text) {
+        input.focus();
+        return;
+      }
+
+      const newTask = {
+        id: Date.now(),
+        text: text,
+        priority: prioritySelect.value,
+        completed: false,
+        createdAt: new Date().toLocaleDateString()
+      };
+
+      todos.unshift(newTask);
+      input.value = '';
+      input.focus();
+      saveTodos();
+    }
+
+    function handleKeypress(event) {
+      if (event.key === 'Enter') {
+        addTodoTask();
+      }
+    }
+
+    function toggleTodoStatus(id) {
+      todos = todos.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
+      saveTodos();
+    }
+
+    function deleteTodoTask(id) {
+      todos = todos.filter(t => t.id !== id);
+      saveTodos();
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      renderTodos();
+    }
+
+    function clearCompletedTasks() {
+      todos = todos.filter(t => !t.completed);
+      saveTodos();
+    }
+
+    function clearAllTasks() {
+      if (confirm('Are you sure you want to reset all tasks?')) {
+        todos = [];
+        saveTodos();
+      }
+    }
+
+    function exportTasksList() {
+      if (todos.length === 0) {
+        alert('No tasks available to export.');
+        return;
+      }
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(todos, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", "texus-todos-backup.json");
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    function renderTodos() {
+      const container = document.getElementById('todoListContainer');
+      const counterEl = document.getElementById('taskCounter');
+      const rateEl = document.getElementById('completionRate');
+
+      let filtered = todos;
+      if (currentFilter === 'active') {
+        filtered = todos.filter(t => !t.completed);
+      } else if (currentFilter === 'completed') {
+        filtered = todos.filter(t => t.completed);
+      }
+
+      const activeCount = todos.filter(t => !t.completed).length;
+      const completedCount = todos.filter(t => t.completed).length;
+      const totalCount = todos.length;
+      const rate = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+
+      counterEl.textContent = `${activeCount} task${activeCount === 1 ? '' : 's'} remaining`;
+      rateEl.textContent = `${rate}% completed`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="todo-empty-state">No tasks found in this view. Add a task above to get started!</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(t => `
+        <div class="todo-item ${t.completed ? 'completed' : ''}">
+          <div class="todo-left">
+            <input type="checkbox" class="todo-checkbox" ${t.completed ? 'checked' : ''} onchange="toggleTodoStatus(${t.id})" />
+            <span class="todo-text">${escapeHtml(t.text)}</span>
+          </div>
+          <div class="todo-right">
+            <span class="todo-priority priority-${t.priority}">${t.priority}</span>
+            <button class="todo-delete-btn" onclick="deleteTodoTask(${t.id})" title="Delete Task">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    // Initial render
+    renderTodos();
+
+    // Standard header & footer loaders
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
