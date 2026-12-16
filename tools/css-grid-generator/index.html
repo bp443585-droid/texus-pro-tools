@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CSS Grid Generator | Interactive Layout Creator & Code Export</title>
+  <meta name="description" content="Design custom CSS Grid layouts visually with our free online CSS Grid Generator. Customize rows, columns, gaps, alignment, and export clean production CSS & HTML instantly." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/css-grid-generator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSS Grid Generator Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "DeveloperApplication",
+    "description": "An advanced visual CSS Grid layout tool to configure rows, columns, gutters, and generate production-ready code.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* GRID BUILDER CONTROLS */
+    .grid-builder-layout { display: grid; grid-template-columns: 320px 1fr; gap: 30px; }
+    .control-sidebar { display: flex; flex-direction: column; gap: 20px; background: #f8fafc; padding: 24px; border-radius: 16px; border: 1px solid #e2e8f0; }
+    .control-group { display: flex; flex-direction: column; gap: 8px; }
+    .control-group label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center; }
+    .control-group label span { color: #2563eb; font-weight: 800; }
+    .control-input, .control-select { width: 100%; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 12px; padding: 10px 14px; font-size: 1rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .control-input:focus, .control-select:focus { border-color: #2563eb; }
+
+    /* PREVIEW & CODE PANELS */
+    .preview-main-panel { display: flex; flex-direction: column; gap: 20px; }
+    .preview-canvas-box { background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 16px; padding: 24px; min-height: 350px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; box-sizing: border-box; }
+    
+    .dynamic-grid-container { width: 100%; height: 100%; min-height: 300px; transition: all 0.2s ease; }
+    .grid-cell-item { background: #eff6ff; border: 2px solid #2563eb; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; color: #1e40af; font-size: 0.95rem; box-shadow: 0 2px 4px rgba(37,99,235,0.06); transition: all 0.15s ease; cursor: pointer; }
+    .grid-cell-item:hover { background: #dbeafe; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(37,99,235,0.12); }
+    .grid-cell-item span { font-size: 0.75rem; color: #60a5fa; font-weight: 500; margin-top: 4px; }
+
+    /* CODE EXPORT AREA */
+    .code-export-box { display: flex; flex-direction: column; gap: 8px; }
+    .code-export-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-textarea-field { width: 100%; height: 140px; background: #0f172a; border: 2px solid #1e293b; border-radius: 16px; padding: 16px; font-size: 0.95rem; font-family: 'Courier New', Courier, monospace; color: #38bdf8; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+      .grid-builder-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>📐</span> CSS Grid Generator</div>
+    
+    <div class="f-card">
+      <div class="grid-builder-layout">
+        <!-- SIDEBAR CONTROLS -->
+        <div class="control-sidebar">
+          <div class="control-group">
+            <label for="colCount">Columns: <span id="colCountVal">3</span></label>
+            <input type="range" id="colCount" class="control-input" min="1" max="12" value="3" oninput="updateGridBuilder()">
+          </div>
+
+          <div class="control-group">
+            <label for="rowCount">Rows: <span id="rowCountVal">3</span></label>
+            <input type="range" id="rowCount" class="control-input" min="1" max="12" value="3" oninput="updateGridBuilder()">
+          </div>
+
+          <div class="control-group">
+            <label for="colGap">Column Gap (px): <span id="colGapVal">15</span></label>
+            <input type="range" id="colGap" class="control-input" min="0" max="50" value="15" oninput="updateGridBuilder()">
+          </div>
+
+          <div class="control-group">
+            <label for="rowGap">Row Gap (px): <span id="rowGapVal">15</span></label>
+            <input type="range" id="rowGap" class="control-input" min="0" max="50" value="15" oninput="updateGridBuilder()">
+          </div>
+
+          <div class="control-group">
+            <label for="justifyItems">Justify Items</label>
+            <select id="justifyItems" class="control-select" onchange="updateGridBuilder()">
+              <option value="stretch">stretch</option>
+              <option value="start">start</option>
+              <option value="end">end</option>
+              <option value="center">center</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="alignItems">Align Items</label>
+            <select id="alignItems" class="control-select" onchange="updateGridBuilder()">
+              <option value="stretch">stretch</option>
+              <option value="start">start</option>
+              <option value="end">end</option>
+              <option value="center">center</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- PREVIEW & CODE MAIN -->
+        <div class="preview-main-panel">
+          <div class="preview-canvas-box">
+            <div id="liveGridContainer" class="dynamic-grid-container"></div>
+          </div>
+
+          <div class="code-export-box">
+            <label for="cssOutputCode">Generated CSS Output</label>
+            <textarea id="cssOutputCode" class="f-textarea-field" readonly></textarea>
+          </div>
+
+          <div class="f-action-strip">
+            <button class="f-btn f-btn-convert" onclick="updateGridBuilder()">Refresh Preview</button>
+            <button class="f-btn f-btn-copy" onclick="copyCssToClipboard()">📋 Copy CSS Code</button>
+            <button class="f-btn f-btn-clear" onclick="resetGridBuilder()">Reset</button>
+          </div>
+        </div>
+      </div>
+      
+      <div style="margin-top: 20px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Interactive Layout Automation Engine:</span>
+        Adjust sliders and alignment dropdowns to instantly visualize your CSS Grid matrix and generate pristine production-ready stylesheet code.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering CSS Grid Layouts: Advanced Two-Dimensional Web Architecture, Flexible Track Sizing, and Responsive UI Design Patterns</h2>
+      <p class="seo-p">Building modern, adaptable user interfaces requires precise control over page geometry. Unlike older layout methods like floats and inline-block containers, CSS Grid Layout introduces a powerful two-dimensional system designed to handle both columns and rows simultaneously. Whether you are constructing complex dashboard grids, asymmetric editorial layouts, or responsive mobile card lists, CSS Grid provides the structural power and flexibility needed to replace heavy JavaScript layout libraries.</p>
+      <p class="seo-p">This comprehensive technical guide explores the core principles of CSS Grid, analyzes explicit versus implicit tracks, examines fractional units, and provides best practices for integrating generated stylesheets into high-performance web applications.</p>
+
+      <div class="seo-callout">
+        <strong>The Two-Dimensional Advantage:</strong> While Flexbox excels at one-dimensional distribution (either a row or a column), CSS Grid commands total two-dimensional mastery, allowing developers to align items across both axes simultaneously with absolute structural integrity.
+      </div>
+
+      <h3 class="seo-h2">Core Architecture: Understanding Tracks, Gutters, and Fractional Units</h3>
+      <p class="seo-p">When configuring grid systems using our interactive generator, several fundamental CSS properties dictate how the browser renders your structural nodes:</p>
+
+      <h4 class="seo-h3">1. Grid Containers and Items</h4>
+      <p class="seo-p">Applying `display: grid;` to a parent wrapper transforms all its direct children into grid items. You can then define how many columns and rows occupy the container using `grid-template-columns` and `grid-template-rows`.</p>
+
+      <h4 class="seo-h3">2. The Fractional (`fr`) Unit</h4>
+      <p class="seo-p">The introduction of the `fr` unit revolutionized flexible layout design. Instead of relying on unpredictable percentage calculations that break when adding padding or borders, `1fr` represents a fraction of the available space in the grid container, allowing effortless proportional resizing.</p>
+
+      <h4 class="seo-h3">3. Gutters and Gap Properties</h4>
+      <p class="seo-p">Using `column-gap` and `row-gap` (or the shorthand `gap` property) creates clean separation spaces between cells without requiring complex margin hacks on individual child elements.</p>
+
+      <h3>Comparative Reference Matrix: CSS Grid vs. Traditional Layout Strategies</h3>
+      <p class="seo-p">Evaluating layout engines helps engineers select the right tool for specific UI design challenges across different viewports:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Layout Metric Class</th>
+              <th>CSS Grid Layout</th>
+              <th>Flexbox Layout Engine</th>
+              <th>Legacy Float / Block</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Dimensional Axis Control</td>
+              <td><b>Two-Dimensional</b> (Rows & Columns simultaneously)</td>
+              <td><b>One-Dimensional</b> (Single Row or Column)</td>
+              <td>One-dimensional inline/block stacking</td>
+            </tr>
+            <tr>
+              <td>Gutters & Spacing</td>
+              <td>Native `gap` property support</td>
+              <td>Requires margin hacks or gap support</td>
+              <td>Manual negative margins & padding</td>
+            </tr>
+            <tr>
+              <td>Item Overlapping</td>
+              <td>Supported natively via grid line placement</td>
+              <td>Requires absolute positioning workarounds</td>
+              <td>Requires absolute positioning hacks</td>
+            </tr>
+            <tr>
+              <td>Responsive Adaptability</td>
+              <td>`repeat()`, `minmax()`, and auto-fit tracks</td>
+              <td>`flex-wrap` with media queries</td>
+              <td>Strict percentage media queries</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Technical Troubleshooting</h3>
+
+      <h3>How do I make my CSS Grid fully responsive without media queries?</h3>
+      <p class="seo-p">You can create fully responsive grids using `grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));`. This tells the browser to fit as many 250px-wide columns as possible into the container, automatically wrapping items onto new rows when space runs out.</p>
+
+      <h3>What is the difference between `align-items` and `justify-items`?</h3>
+      <p class="seo-p">`justify-items` controls how grid items are aligned along the inline (horizontal) axis within their grid cells, whereas `align-items` controls alignment along the block (vertical) axis.</p>
+
+      <h3>Is client-side code generation secure and private?</h3>
+      <p class="seo-p">Yes. All grid calculations, preview renderings, and CSS code generation execute locally inside your browser memory. No data ever transmits to external servers, ensuring complete security and instant performance.</p>
+
+      <h3 class="seo-h2">Summary: Streamlining Modern Frontend Workflows</h3>
+      <p class="seo-p">Mastering CSS Grid empowers developers to build bulletproof, scalable layouts with minimal code. By leveraging visual generators to prototype tracks and export clean stylesheets, you eliminate guesswork and accelerate frontend development.</p>
+      <p class="seo-p">Our free CSS Grid Generator streamlines this entire process, allowing you to design, test, and copy production-ready code in seconds.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+
+    // CSS Grid Generator Interactive Logic
+    function updateGridBuilder() {
+      const cols = parseInt(document.getElementById('colCount').value);
+      const rows = parseInt(document.getElementById('rowCount').value);
+      const colGap = parseInt(document.getElementById('colGap').value);
+      const rowGap = parseInt(document.getElementById('rowGap').value);
+      const justify = document.getElementById('justifyItems').value;
+      const align = document.getElementById('alignItems').value;
+
+      document.getElementById('colCountVal').textContent = cols;
+      document.getElementById('rowCountVal').textContent = rows;
+      document.getElementById('colGapVal').textContent = colGap;
+      document.getElementById('rowGapVal').textContent = rowGap;
+
+      const container = document.getElementById('liveGridContainer');
+      container.style.display = 'grid';
+      container.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+      container.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+      container.style.gap = `${rowGap}px ${colGap}px`;
+      container.style.justifyItems = justify;
+      container.style.alignItems = align;
+
+      container.innerHTML = '';
+      const totalCells = cols * rows;
+      for (let i = 1; i <= totalCells; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'grid-cell-item';
+        cell.innerHTML = `Item ${i}<span>Cell ${Math.ceil(i/cols)}, ${(i-1)%cols + 1}</span>`;
+        container.appendChild(cell);
+      }
+
+      const cssCode = `.grid-container {
+  display: grid;
+  grid-template-columns: repeat(${cols}, 1fr);
+  grid-template-rows: repeat(${rows}, 1fr);
+  gap: ${rowGap}px ${colGap}px;
+  justify-items: ${justify};
+  align-items: ${align};
+}`;
+
+      document.getElementById('cssOutputCode').value = cssCode;
+    }
+
+    function resetGridBuilder() {
+      document.getElementById('colCount').value = 3;
+      document.getElementById('rowCount').value = 3;
+      document.getElementById('colGap').value = 15;
+      document.getElementById('rowGap').value = 15;
+      document.getElementById('justifyItems').value = 'stretch';
+      document.getElementById('alignItems').value = 'stretch';
+      updateGridBuilder();
+    }
+
+    function copyCssToClipboard() {
+      const textarea = document.getElementById('cssOutputCode');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        const btn = document.querySelector('.f-btn-copy');
+        const originalText = btn.textContent;
+        btn.textContent = '✅ CSS Copied!';
+        setTimeout(() => { btn.textContent = originalText; }, 2000);
+      });
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', updateGridBuilder);
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
