@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Word Frequency & Keyword Repetition Map | Content Density Analyzer</title>
+  <meta name="description" content="Analyze word frequency, keyword repetition density, and term weights instantly. Optimize SEO content structures and prevent keyword stuffing with our free online tool." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/word-frequency-keyword-repetition-map/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Word Frequency & Keyword Repetition Map Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced textual analysis utility to evaluate keyword frequency, word repetition metrics, token density distributions, and phrase occurrences.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* DOUBLE BOX INTERACTIVE GRID SYSTEM */
+    .f-io-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-textarea-field { width: 100%; height: 220px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* CONTROLS & METRICS GRID */
+    .f-controls-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; background: #f8fafc; padding: 20px; border-radius: 16px; border: 1px solid #e2e8f0; }
+    .f-control-group { display: flex; flex-direction: column; gap: 6px; }
+    .f-control-group label { font-size: 0.78rem; font-weight: 700; color: #475569; text-transform: uppercase; }
+    .f-control-group select, .f-control-group input { padding: 10px 12px; border-radius: 10px; border: 1px solid #cbd5e1; font-family: inherit; font-size: 0.9rem; background: #ffffff; color: #1e293b; outline: none; }
+    .f-control-group select:focus, .f-control-group input:focus { border-color: #2563eb; }
+
+    /* METRICS BADGES ROW */
+    .metrics-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+    @media(max-width: 768px) { .metrics-summary { grid-template-columns: repeat(2, 1fr); } }
+    .metric-card { background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; text-align: center; }
+    .metric-card .m-value { font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+    .metric-card .m-label { font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* FREQUENCY TABLE CONTAINER */
+    .freq-results-box { margin-top: 25px; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; background: #ffffff; }
+    .freq-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .freq-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 12px 16px; font-weight: 700; color: #0f172a; font-size: 0.85rem; text-transform: uppercase; }
+    .freq-table td { border-bottom: 1px solid #f1f5f9; padding: 12px 16px; color: #334155; font-size: 0.95rem; }
+    .freq-table tr:last-child td { border-bottom: none; }
+    .freq-table tr:hover { background: #f8fafc; }
+    .density-bar-wrap { width: 100%; background: #e2e8f0; border-radius: 6px; height: 8px; overflow: hidden; margin-top: 4px; }
+    .density-bar-fill { background: #2563eb; height: 100%; border-radius: 6px; transition: width 0.3s ease; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-textarea-field { height: 160px; font-size: 1rem; }
+      .f-controls-grid { grid-template-columns: 1fr; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>📊</span> Word Frequency & Keyword Repetition Map</div>
+    
+    <div class="f-card">
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="sourceTextInput">Paste Article or Content Document Below</label>
+          <textarea id="sourceTextInput" class="f-textarea-field" placeholder="Paste your article, blog post, or manuscript here to analyze word counts, keyword density, and repetition distribution..." oninput="analyzeWordFrequency()"></textarea>
+        </div>
+      </div>
+
+      <div class="f-controls-grid">
+        <div class="f-control-group">
+          <label for="ngramSelect">Token Phrase Length</label>
+          <select id="ngramSelect" onchange="analyzeWordFrequency()">
+            <option value="1">1 Word (Unigrams)</option>
+            <option value="2">2 Words (Bigrams)</option>
+            <option value="3">3 Words (Trigrams)</option>
+          </select>
+        </div>
+        <div class="f-control-group">
+          <label for="stopWordsToggle">Filter Stop Words</label>
+          <select id="stopWordsToggle" onchange="analyzeWordFrequency()">
+            <option value="yes">Yes (Exclude Common Words)</option>
+            <option value="no">No (Include All Words)</option>
+          </select>
+        </div>
+        <div class="f-control-group">
+          <label for="minLenInput">Minimum Word Length</label>
+          <input type="number" id="minLenInput" value="2" min="1" max="10" oninput="analyzeWordFrequency()">
+        </div>
+      </div>
+
+      <div class="metrics-summary">
+        <div class="metric-card">
+          <div class="m-value" id="statTotalWords">0</div>
+          <div class="m-label">Total Words</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-value" id="statUniqueWords">0</div>
+          <div class="m-label">Unique Words</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-value" id="statSentences">0</div>
+          <div class="m-label">Sentence Count</div>
+        </div>
+        <div class="metric-card">
+          <div class="m-value" id="statReadTime">0s</div>
+          <div class="m-label">Est. Read Time</div>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="analyzeWordFrequency()">🔄 Refresh Frequency Map</button>
+        <button class="f-btn f-btn-copy" onclick="copyFrequencyCsv()">📋 Copy CSV Table</button>
+        <button class="f-btn f-btn-clear" onclick="clearWorkspace()">Clear</button>
+      </div>
+
+      <div class="freq-results-box">
+        <table class="freq-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Keyword / Phrase</th>
+              <th>Count</th>
+              <th>Density (%)</th>
+            </tr>
+          </thead>
+          <tbody id="freqTableBody">
+            <tr>
+              <td colspan="4" style="text-align: center; color: #94a3b8; padding: 30px;">Awaiting text input to map keyword frequency and repetition metrics...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Quantitative Science of Content Optimization: Word Frequency, Keyword Repetition Mapping, and Semantic Density Laws</h2>
+      <p class="seo-p">Creating high-performing digital content, publishing authoritative research papers, or auditing copy for search engine optimization requires an absolute mathematical understanding of keyword frequency distribution and term weight metrics. Search engine crawlers and modern natural language processing (NLP) algorithms evaluate document relevance by calculating how frequently key phrases appear in relation to total word count. Unchecked repetition harms user experience and triggers search engine penalties for keyword stuffing, while balanced keyword density signals topical authority.</p>
+      <p class="seo-p">This extensive technical manual explores the mechanics of lexical tokenization, examines n-gram phrase clustering algorithms, reviews standard keyword density parameters across modern publishing platforms, and outlines actionable strategies to optimize your writing pipeline using local client-side analysis tools.</p>
+
+      <div class="seo-callout">
+        <strong>The Density Balancing Principle:</strong> Optimal primary keyword density generally falls between <b>1.0% and 2.5%</b> of total text volume. Exceeding 3.5% dramatically raises the risk of over-optimization and unnatural readability penalties.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Lexical Token Extraction and N-Gram Calculations</h3>
+      <p class="seo-p">When raw textual data passes through our high-performance analysis pipeline, the processing engine executes a structured series of computational steps to isolate meaningful keywords:</p>
+
+      <h4 class="seo-h3">1. Normalization and Tokenization</h4>
+      <p class="seo-p">The program converts all characters to lowercase and strips out standard punctuation marks, hyphens, and special symbols. This prevents variations like "Data", "data", and "DATA" from being recorded as separate distinct entities.</p>
+
+      <h4 class="seo-h3">2. Stop-Word Filtering Arrays</h4>
+      <p class="seo-p">Common structural words (such as "the", "and", "is", "at", "which", and "on") make up over 50% of standard English prose. By engaging our stop-word filter, the analyzer strips these high-frequency filler terms so that core semantic keywords emerge clearly in top rankings.</p>
+
+      <h4 class="seo-h3">3. N-Gram Phrase Grouping</h4>
+      <p class="seo-p">Beyond single words (unigrams), professional SEO auditing requires evaluating multi-word phrases. Our algorithm supports customizable n-gram clustering, allowing writers to map two-word (bigram) and three-word (trigram) repetitions instantly.</p>
+
+      <h3>The Statutory Reference Matrix: Keyword Density Benchmarks & Impact Guidelines</h3>
+      <p class="seo-p">Understanding how term frequency impacts search visibility and readability helps maintain balanced, high-converting copy across digital channels:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Metric Classification</th>
+              <th>Target Range / Benchmark</th>
+              <th>SEO & Readability Implication</th>
+              <th>Corrective Action for Content Editors</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Primary Keyword Density</td>
+              <td><b>1.0% - 2.0%</b></td>
+              <td>Signals clear topical focus to search crawlers without triggering over-optimization filters.</td>
+              <td>Incorporate primary phrase naturally in headings, introduction, and conclusion.</td>
+            </tr>
+            <tr>
+              <td>Secondary Keyword Density</td>
+              <td><b>0.5% - 1.2%</b></td>
+              <td>Builds semantic context and reinforces related subtopics for modern search engines.</td>
+              <td>Distribute synonyms and related industry terminology throughout body paragraphs.</td>
+            </tr>
+            <tr>
+              <td>Unfiltered Stop-Word Ratio</td>
+              <td><b>45% - 55%</b></td>
+              <td>Represents standard grammatical connectivity required for natural human readability.</td>
+              <td>Do not attempt to eliminate stop words from actual prose sentences.</td>
+            </tr>
+            <tr>
+              <td>Keyword Stuffing Threshold</td>
+              <td><b>&gt; 3.5%</b></td>
+              <td>Triggers algorithmic penalties for unnatural language patterns and spammy optimization.</td>
+              <td>Replace repetitive keyword strings with pronouns, brand names, or synonyms.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>What is the formula for calculating keyword density percentage?</h3>
+      <p class="seo-p">Keyword density is calculated by dividing the total number of times a specific keyword or phrase appears in the text by the total word count of the document, then multiplying the result by 100. For example, if a 1,000-word article features a target keyword 15 times, the density is (15 / 1,000) * 100 = 1.5%.</p>
+
+      <h3>Why is filtering stop words crucial for accurate keyword analysis?</h3>
+      <p class="seo-p">Without stop-word filtering, common articles, prepositions, and pronouns ("the", "to", "of", "a") always dominate the top of any frequency list. Excluding these filler terms exposes the true semantic core and subject matter of your written content.</p>
+
+      <h3>How does local device processing ensure data confidentiality?</h3>
+      <p class="seo-p">Texus Pro Tools values your data privacy. All text analysis, string parsing, and frequency counts execute entirely inside your browser's local memory. No manuscripts, proprietary notes, or drafts ever leave your device or touch an external server.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Content Repetition Management</h3>
+      <p class="seo-p">To maximize search visibility while protecting reader engagement, audit your drafts regularly using multi-word n-gram analysis, maintain healthy keyword density ranges, vary your vocabulary with rich synonyms, and verify readability metrics across every device.</p>
+      <p class="seo-p">Our Advanced Word Frequency & Keyword Repetition Map suite automates all these computational text parsing routines instantly, providing clear visibility into your content structures across any mobile or desktop screen.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const stopWordsList = new Set([
+      "a","about","above","after","again","against","all","am","an","and","any","are","arent","as","at",
+      "be","because","been","before","being","below","between","both","but","by","cant","cannot","could",
+      "couldnt","did","didnt","do","does","doesnt","doing","dont","down","during","each","few","for",
+      "from","further","had","hadnt","has","hasnt","have","havent","having","he","hed","hell","hes",
+      "her","here","heres","hers","herself","him","himself","his","how","hows","i","id","ill","im",
+      "ive","if","in","into","is","isnt","it","its","itself","lets","me","more","most","mustnt","my",
+      "myself","no","nor","not","of","off","on","once","only","or","other","ought","our","ours",
+      "ourselves","out","over","own","same","shant","she","shed","shell","shes","should","shouldnt",
+      "so","some","such","than","that","thats","the","their","theirs","them","themselves","then",
+      "there","theres","these","they","theyd","theyll","theyre","theyve","this","those","through",
+      "to","too","under","until","up","very","was","wasnt","we","wed","well","were","weve",
+      "werent","what","whats","when","whens","where","wheres","which","while","who","whos","whom",
+      "why","whys","with","wont","would","wouldnt","you","youd","youll","youre","youve","your",
+      "yours","yourself","yourselves"
+    ]);
+
+    function analyzeWordFrequency() {
+      const text = document.getElementById('sourceTextInput').value;
+      const nParam = parseInt(document.getElementById('ngramSelect').value) || 1;
+      const filterStopWords = document.getElementById('stopWordsToggle').value === 'yes';
+      const minLen = parseInt(document.getElementById('minLenInput').value) || 1;
+
+      // Clean and tokenize text
+      const cleanText = text.toLowerCase().replace(/['']/g, "'");
+      // Split by non-word characters except apostrophes inside words
+      const rawTokens = cleanText.split(/[^a-z0-9']+/).filter(Boolean);
+
+      // Filter out pure punctuation or standalone apostrophes
+      const tokens = rawTokens.map(t => t.replace(/^'+|'+$/g, '')).filter(t => t.length > 0);
+
+      // Total words
+      const totalWords = tokens.length;
+
+      // Unique words
+      const uniqueWordsSet = new Set(tokens);
+      const uniqueWords = uniqueWordsSet.size;
+
+      // Sentences count
+      const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
+
+      // Estimated read time (avg 225 words per min)
+      const readSeconds = Math.round((totalWords / 225) * 60);
+      const readTimeStr = readSeconds < 60 ? `${readSeconds}s` : `${Math.ceil(readSeconds / 60)}m`;
+
+      // Update metrics
+      document.getElementById('statTotalWords').textContent = totalWords.toLocaleString();
+      document.getElementById('statUniqueWords').textContent = uniqueWords.toLocaleString();
+      document.getElementById('statSentences').textContent = sentences.toLocaleString();
+      document.getElementById('statReadTime').textContent = readTimeStr;
+
+      if (totalWords === 0) {
+        document.getElementById('freqTableBody').innerHTML = `<tr><td colspan="4" style="text-align: center; color: #94a3b8; padding: 30px;">Awaiting text input to map keyword frequency and repetition metrics...</td></tr>`;
+        return;
+      }
+
+      // Generate N-Grams
+      const nGrams = [];
+      for (let i = 0; i <= tokens.length - nParam; i++) {
+        const slice = tokens.slice(i, i + nParam);
+        
+        // Check conditions
+        let skip = false;
+        if (filterStopWords) {
+          // If any word in the n-gram is a stop word, skip
+          if (slice.some(w => stopWordsList.has(w))) {
+            skip = true;
+          }
+        }
+        
+        // Check minimum length for unigrams
+        if (nParam === 1 && slice[0].length < minLen) {
+          skip = true;
+        }
+
+        if (!skip) {
+          nGrams.push(slice.join(' '));
+        }
+      }
+
+      // Count frequencies
+      const freqMap = {};
+      nGrams.forEach(gram => {
+        freqMap[gram] = (freqMap[gram] || 0) + 1;
+      });
+
+      // Sort by frequency descending, then alphabetically
+      const sortedFreq = Object.entries(freqMap).sort((a, b) => {
+        if (b[1] !== a[1]) return b[1] - a[1];
+        return a[0].localeCompare(b[0]);
+      });
+
+      const tbody = document.getElementById('freqTableBody');
+      if (sortedFreq.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #94a3b8; padding: 30px;">No keywords found matching the selected filters.</td></tr>`;
+        return;
+      }
+
+      const maxCount = sortedFreq[0][1];
+      let html = '';
+
+      sortedFreq.slice(0, 100).forEach(([phrase, count], idx) => {
+        const density = ((count / totalWords) * 100).toFixed(2);
+        const barWidth = Math.round((count / maxCount) * 100);
+        html += `
+          <tr>
+            <td style="font-weight: 700; color: #64748b;">#${idx + 1}</td>
+            <td style="font-weight: 600; color: #0f172a; text-transform: capitalize;">${escapeHtml(phrase)}</td>
+            <td><strong>${count}</strong></td>
+            <td>
+              ${density}%
+              <div class="density-bar-wrap">
+                <div class="density-bar-fill" style="width: ${barWidth}%;"></div>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    function copyFrequencyCsv() {
+      const rows = document.querySelectorAll('.freq-table tr');
+      if (rows.length <= 1) {
+        alert('No data available to copy.');
+        return;
+      }
+      let csv = [];
+      rows.forEach(row => {
+        const cols = row.querySelectorAll('th, td');
+        const data = Array.from(cols).slice(0, 4).map(c => `"${c.innerText.replace(/\n.*/g, '').trim()}"`);
+        csv.push(data.join(','));
+      });
+      navigator.clipboard.writeText(csv.join('\n')).then(() => {
+        alert('Frequency table copied to clipboard as CSV successfully!');
+      }).catch(err => {
+        console.error('Copy failed:', err);
+      });
+    }
+
+    function clearWorkspace() {
+      document.getElementById('sourceTextInput').value = '';
+      analyzeWordFrequency();
+    }
+
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
