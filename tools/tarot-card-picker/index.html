@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tarot Card Picker | Free Online Tarot Reading & Spread Generator</title>
+  <meta name="description" content="Draw interactive Tarot cards instantly with our free online Tarot Card Picker. Explore Major and Minor Arcana spreads for love, career, and daily guidance." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/tarot-card-picker/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Tarot Card Picker Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An interactive digital tarot card drawing application offering instant card selection, automated interpretation generation, and multi-card spread layouts.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* TAROT WORKSPACE STYLING */
+    .tarot-controls { display: flex; flex-direction: column; gap: 20px; margin-bottom: 30px; }
+    .tarot-row { display: flex; gap: 15px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .tarot-group { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 220px; }
+    .tarot-group label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .tarot-select, .tarot-input { width: 100%; padding: 12px 16px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 1rem; color: #1e293b; outline: none; font-family: inherit; transition: all 0.2s; }
+    .tarot-select:focus, .tarot-input:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* SPREAD DISPLAY AREA */
+    .tarot-deck-area { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 250px; background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 20px; padding: 30px; box-sizing: border-box; text-align: center; margin-bottom: 24px; }
+    .tarot-prompt-text { font-size: 1.1rem; color: #64748b; font-weight: 600; margin-bottom: 15px; }
+    
+    .cards-grid { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; width: 100%; }
+    .tarot-card-item { width: 160px; height: 260px; background: #1e293b; border-radius: 16px; border: 3px solid #3b82f6; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 15px; box-sizing: border-box; color: #ffffff; cursor: pointer; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); position: relative; overflow: hidden; }
+    .tarot-card-item:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15); }
+    .tarot-card-item.reversed { border-color: #ef4444; }
+    .tarot-card-item.reversed .card-symbol { transform: rotate(180deg); }
+    
+    .card-top-info { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: #94a3b8; font-weight: 700; }
+    .card-symbol { font-size: 3rem; margin: auto 0; }
+    .card-name { font-size: 0.95rem; font-weight: 700; text-align: center; line-height: 1.2; color: #f8fafc; }
+    .card-orientation { font-size: 0.75rem; padding: 3px 8px; border-radius: 6px; background: rgba(255,255,255,0.1); font-weight: 600; }
+    .tarot-card-item.reversed .card-orientation { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+    /* INTERPRETATION OUTPUT PANEL */
+    .interpretation-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 25px; margin-top: 20px; display: none; text-align: left; }
+    .interpretation-box h4 { font-size: 1.25rem; color: #0f172a; margin-top: 0; margin-bottom: 12px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .interpretation-box p { font-size: 1rem; color: #475569; line-height: 1.6; margin-bottom: 12px; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 20px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .tarot-row { flex-direction: column; gap: 12px; }
+      .tarot-group { width: 100%; }
+      .cards-grid { gap: 12px; }
+      .tarot-card-item { width: 130px; height: 220px; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+      .tarot-card-item { width: 110px; height: 190px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🔮</span> Tarot Card Picker</div>
+    
+    <div class="f-card">
+      <div class="tarot-controls">
+        <div class="tarot-row">
+          <div class="tarot-group">
+            <label for="spreadType">Select Spread Layout</label>
+            <select id="spreadType" class="tarot-select" onchange="updateSpreadConfig()">
+              <option value="1">Single Card (Daily Guidance / Quick Answer)</option>
+              <option value="3" selected>Three-Card Spread (Past, Present, Future)</option>
+              <option value="5">Five-Card Spread (Situation, Obstacle, Advice, Outcome)</option>
+            </select>
+          </div>
+          <div class="tarot-group">
+            <label for="focusIntent">Focus / Intention</label>
+            <input type="text" id="focusIntent" class="tarot-input" placeholder="e.g., Career growth, Love, Inner peace..." />
+          </div>
+        </div>
+      </div>
+
+      <div class="tarot-deck-area" id="tarotDeckArea">
+        <div class="tarot-prompt-text">Shuffle your deck and draw your cards to begin your reading.</div>
+        <div class="cards-grid" id="cardsGridContainer">
+          <!-- Dynamically populated cards appear here -->
+        </div>
+      </div>
+
+      <div class="interpretation-box" id="interpretationBox">
+        <h4><span>📜</span> Reading Interpretation & Synthesis</h4>
+        <div id="interpretationContent"></div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="drawTarotCards()">✨ Draw Tarot Cards</button>
+        <button class="f-btn f-btn-copy" id="copyReadingBtn" onclick="copyReadingToClipboard()" disabled>📋 Copy Reading</button>
+        <button class="f-btn f-btn-clear" onclick="clearTarotWorkspace()">Reset</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Interactive Card Randomizer & Archetype Engine:</span>
+        Each draw shuffles the complete deck of Major and Minor Arcana cards, assigning random upright or reversed orientations with contextual positional interpretations.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Art and Practice of Tarot Card Picking: Archetypal Imagery, Spread Mechanics, and Intuitive Interpretation</h2>
+      <p class="seo-p">For centuries, seekers have turned to Tarot cards as mirrors of the subconscious mind, structural blueprints for decision-making, and profound tools for introspection. Whether you are navigating a complex career crossroads, evaluating relationship dynamics, or simply seeking daily mindfulness cues, a structured Tarot card picker provides immediate access to ancient archetypes and symbolic wisdom. Modern digital Tarot tools combine randomized algorithmic shuffling with classic cartomancy traditions to deliver unbiased, focused spreads instantly.</p>
+      <p class="seo-p">This extensive guide explores the history of Tarot decks, the mechanical differences between Major and Minor Arcana, structural layout spreads, and how digital tools empower daily contemplative rituals securely within your browser.</p>
+
+      <div class="seo-callout">
+        <strong>The Synchronicity Principle:</strong> Carl Jung described synchronicity as meaningful coincidences that cannot be explained by cause and effect. Drawing a Tarot card often taps into this exact psychological phenomenon, aligning current mental states with visual symbols.
+      </div>
+
+      <h3 class="seo-h2">Anatomy of a Tarot Deck: Major Arcana vs. Minor Arcana</h3>
+      <p class="seo-p">A traditional Tarot deck consists of 78 cards divided into two distinct structural categories:</p>
+
+      <h4 class="seo-h3">1. The Major Arcana (22 Cards)</h4>
+      <p class="seo-p">Representing life's spiritual lessons, major karmic influences, and overarching archetypal journeys from The Fool to The World, these cards highlight significant life milestones, transformative shifts, and major turning points.</p>
+
+      <h4 class="seo-h3">2. The Minor Arcana (56 Cards)</h4>
+      <p class="seo-p">Divided into four suits—Cups (emotions/relationships), Pentacles (material world/finances), Swords (intellect/conflict), and Wands (creativity/passion)—the Minor Arcana addresses the day-to-day nuances, practical challenges, and immediate experiences of daily living.</p>
+
+      <h4 class="seo-h3">3. Upright vs. Reversed Meanings</h4>
+      <p class="seo-p">When a card appears upright, its energy flows directly and harmoniously. When reversed (inverted), it often suggests blocked energy, internal reflection, or a call to re-examine the theme from an alternate perspective rather than indicating a strictly negative outcome.</p>
+
+      <h3>Common Tarot Spreads and Layout Methodologies</h3>
+      <p class="seo-p">Choosing the right spread depends entirely on the depth of inquiry required for your current situation:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Spread Type</th>
+              <th>Card Count</th>
+              <th>Positional Layout Breakdown</th>
+              <th>Recommended Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Single Card Draw</td>
+              <td>1 Card</td>
+              <td>Core Message / Daily Theme</td>
+              <td>Daily mindfulness, quick decision-making, morning intention setting.</td>
+            </tr>
+            <tr>
+              <td>Three-Card Spread</td>
+              <td>3 Cards</td>
+              <td>1. Past / Foundation<br>2. Present / Current State<br>3. Future / Potential Outcome</td>
+              <td>Understanding timeline progression, evaluating current trajectory.</td>
+            </tr>
+            <tr>
+              <td>Five-Card Spread</td>
+              <td>5 Cards</td>
+              <td>1. Immediate Situation<br>2. Hidden Obstacle<br>3. Underlying Root<br>4. Recommended Action<br>5. Probable Outcome</td>
+              <td>Complex problem-solving, deep psychological exploration, strategic planning.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Tarot Card Insights</h3>
+
+      <h3>How does a digital Tarot card picker work compared to a physical deck?</h3>
+      <p class="seo-p">Digital Tarot pickers utilize pseudorandom number generators (PRNG) to shuffle an array representing all 78 Tarot cards. This computational randomization mirrors physical shuffling, ensuring every draw is independent, unbiased, and completely random.</p>
+
+      <h3>Can I trust online Tarot readings for major life decisions?</h3>
+      <p class="seo-p">Tarot readings are designed as tools for self-reflection and brainstorming rather than absolute prophecies. They help illuminate blind spots, clarify emotions, and organize thoughts, empowering you to make your own informed decisions.</p>
+
+      <h3>What should I do if a card appears reversed in my spread?</h3>
+      <p class="seo-p">Reversed cards should not cause alarm. They often signify internal resistance, delayed timing, or a reminder to look inward. Treat them as constructive feedback rather than bad omens.</p>
+
+      <h3 class="seo-h2">Summary: Enhancing Your Intuitive Practice Daily</h3>
+      <p class="seo-p">Using our free online Tarot Card Picker allows you to explore archetypal wisdom anywhere, anytime. Combine intentional focus with open-minded reflection to unlock fresh perspectives and navigate life's journeys with clarity.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const tarotDatabase = [
+      { name: "The Fool", arcana: "Major", symbol: "🃏", upright: "New beginnings, innocence, spontaneity, a free spirit.", reversed: "Recklessness, risk-taking, hesitation, poor judgment." },
+      { name: "The Magician", arcana: "Major", symbol: "🪄", upright: "Manifestation, resourcefulness, power, inspired action.", reversed: "Manipulation, poor planning, untapped talents, illusions." },
+      { name: "The High Priestess", arcana: "Major", symbol: "📜", upright: "Intuition, sacred knowledge, divine feminine, subconscious.", reversed: "Secrets, disconnected intuition, superficiality, hidden agendas." },
+      { name: "The Empress", arcana: "Major", symbol: "👑", upright: "Femininity, beauty, nature, nurturing, abundance.", reversed: "Creative block, dependence on others, emptiness, smothering." },
+      { name: "The Emperor", arcana: "Major", symbol: "🏛️", upright: "Authority, structure, control, father figure, solid foundation.", reversed: "Tyranny, rigidity, coldness, lack of discipline, abuse of power." },
+      { name: "The Hierophant", arcana: "Major", symbol: "🗝️", upright: "Spiritual wisdom, religious beliefs, conformity, tradition.", reversed: "Personal beliefs, challenging status quo, unorthodox approaches." },
+      { name: "The Lovers", arcana: "Major", symbol: "❤️", upright: "Love, harmony, vital choices, alignment of values, partnerships.", reversed: "Disharmony, imbalance, misalignment of values, bad choices." },
+      { name: "The Chariot", arcana: "Major", symbol: "🏎️", upright: "Control, willpower, success, action, determination, focus.", reversed: "Self-discipline lack, opposition, directionless movement." },
+      { name: "Strength", arcana: "Major", symbol: "🦁", upright: "Courage, persuasion, influence, compassion, inner fortitude.", reversed: "Self-doubt, raw emotion, weakness, lack of confidence." },
+      { name: "The Hermit", arcana: "Major", symbol: "🏮", upright: "Soul-searching, introspection, being alone, inner guidance.", reversed: "Isolation, loneliness, withdrawal, antisocial tendencies." },
+      { name: "Wheel of Fortune", arcana: "Major", symbol: "🎡", upright: "Good luck, karma, life cycles, destiny, inevitable turning point.", reversed: "Bad luck, resistance to change, breaking cycles, negative turns." },
+      { name: "Justice", arcana: "Major", symbol: "⚖️", upright: "Fairness, truth, cause and effect, law, accountability.", reversed: "Dishonesty, lack of accountability, unfairness, corruption." },
+      { name: "The Hanged Man", arcana: "Major", symbol: "🙃", upright: "Pause, surrender, letting go, new perspectives, patience.", reversed: "Stalling, needless sacrifice, fear of sacrifice, martyrdom." },
+      { name: "Death", arcana: "Major", symbol: "🦋", upright: "Endings, change, transformation, transition, rebirth.", reversed: "Resistance to change, holding on, stagnation, decay." },
+      { name: "Temperance", arcana: "Major", symbol: "🏺", upright: "Balance, moderation, patience, purpose, divine intervention.", reversed: "Imbalance, excess, extremity, lack of patience, discord." },
+      { name: "The Devil", arcana: "Major", symbol: "⛓️", upright: "Shadow self, attachment, addiction, restriction, sexuality.", reversed: "Reclaiming power, breaking addiction, freedom, release." },
+      { name: "The Tower", arcana: "Major", symbol: "⚡", upright: "Sudden change, upheaval, chaos, revelation, awakening.", reversed: "Disaster avoided, delaying the inevitable, fear of suffering." },
+      { name: "The Star", arcana: "Major", symbol: "🌟", upright: "Hope, faith, purpose, renewal, spirituality, inspiration.", reversed: "Hopelessness, despair, negative thinking, lack of faith." },
+      { name: "The Moon", arcana: "Major", symbol: "🌙", upright: "Illusion, fear, anxiety, subconscious, intuition, deception.", reversed: "Release of fear, repressed emotion, uncovering secrets, clarity." },
+      { name: "The Sun", arcana: "Major", symbol: "☀️", upright: "Positivity, fun, warmth, success, vitality, joy, celebration.", reversed: "Temporary depression, overly optimistic, inner child wounds." },
+      { name: "Judgment", arcana: "Major", symbol: "📯", upright: "Judgement, rebirth, inner calling, absolution, awakening.", reversed: "Self-doubt, harsh self-judgment, ignoring the call." },
+      { name: "The World", arcana: "Major", symbol: "🌍", upright: "Completion, accomplishment, travel, fulfillment, wholeness.", reversed: "Lack of closure, emptiness, shortcuts, unfulfilled goals." },
+      { name: "Ace of Wands", arcana: "Minor", symbol: "🪵", upright: "Inspiration, power, creation, new initiative, potential.", reversed: "Delays, lack of motivation, creative blocks, hesitation." },
+      { name: "Ace of Cups", arcana: "Minor", symbol: "🏆", upright: "Love, compassion, creativity, overwhelming emotion, new feelings.", reversed: "Emotional vulnerability, blocked feelings, sadness." },
+      { name: "Ace of Swords", arcana: "Minor", symbol: "🗡️", upright: "Breakthrough, clarity, sharp mind, intellectual power, truth.", reversed: "Confusion, hostility, miscommunication, clouded judgment." },
+      { name: "Ace of Pentacles", arcana: "Minor", symbol: "🪙", upright: "New financial opportunity, abundance, security, manifest start.", reversed: "Lost financial opportunity, bad investment, scarcity mindset." }
+    ];
+
+    const spreadPositions = {
+      "1": ["Core Guidance & Focus"],
+      "3": ["Past / Foundation", "Present / Current State", "Future / Potential Outcome"],
+      "5": ["Immediate Situation", "Hidden Obstacle", "Underlying Root", "Recommended Action", "Probable Outcome"]
+    };
+
+    let currentReadingResult = "";
+
+    function updateSpreadConfig() {
+      clearTarotWorkspace();
+    }
+
+    function drawTarotCards() {
+      const spreadCount = parseInt(document.getElementById('spreadType').value);
+      const focus = document.getElementById('focusIntent').value.trim() || "General Life Path";
+      const container = document.getElementById('cardsGridContainer');
+      const promptText = document.querySelector('.tarot-prompt-text');
+      
+      container.innerHTML = "";
+      promptText.style.display = "none";
+
+      // Shuffle deck
+      const shuffled = [...tarotDatabase].sort(() => 0.5 - Math.random());
+      const selectedCards = shuffled.slice(0, spreadCount);
+      const positions = spreadPositions[spreadCount];
+
+      let readingSummary = `🔮 TAROT READING REPORT\nFocus: ${focus}\nSpread Type: ${spreadCount}-Card Spread\n----------------------------------------\n\n`;
+
+      selectedCards.forEach((card, index) => {
+        const isReversed = Math.random() < 0.35; // 35% chance reversed
+        const orientation = isReversed ? "Reversed" : "Upright";
+        const meaning = isReversed ? card.reversed : card.upright;
+        const posTitle = positions[index];
+
+        readingSummary += `Position ${index + 1}: ${posTitle}\nCard: ${card.name} (${orientation})\nMeaning: ${meaning}\n\n`;
+
+        const cardEl = document.createElement('div');
+        cardEl.className = `tarot-card-item ${isReversed ? 'reversed' : ''}`;
+        cardEl.innerHTML = `
+          <div class="card-top-info">#${index + 1} ${posTitle}</div>
+          <div class="card-symbol">${card.symbol}</div>
+          <div>
+            <div class="card-name">${card.name}</div>
+            <div class="card-orientation">${orientation}</div>
+          </div>
+        `;
+        container.appendChild(cardEl);
+      });
+
+      currentReadingResult = readingSummary;
+      document.getElementById('copyReadingBtn').removeAttribute('disabled');
+
+      // Generate interpretation text
+      const interpBox = document.getElementById('interpretationBox');
+      const interpContent = document.getElementById('interpretationContent');
+      
+      let htmlInterp = `<p><strong>Focus:</strong> ${escapeHtml(focus)}</p>`;
+      selectedCards.forEach((card, index) => {
+        const isReversed = card._isReversed;
+        const orientation = cardElOrientation(isReversed);
+        htmlInterp += `<p><strong>${positions[index]}:</strong> <em>${card.name} (${orientation})</em> — ${isReversed ? card.reversed : card.upright}</p>`;
+      });
+
+      interpContent.innerHTML = htmlInterp;
+      interpBox.style.display = "block";
+    }
+
+    function cardElOrientation(isRev) {
+      return isRev ? "Reversed" : "Upright";
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+    }
+
+    function copyReadingToClipboard() {
+      if (!currentReadingResult) return;
+      navigator.clipboard.writeText(currentReadingResult).then(() => {
+        const btn = document.getElementById('copyReadingBtn');
+        const origText = btn.innerText;
+        btn.innerText = "✅ Copied to Clipboard!";
+        setTimeout(() => { btn.innerText = origText; }, 2000);
+      });
+    }
+
+    function clearTarotWorkspace() {
+      document.getElementById('cardsGridContainer').innerHTML = "";
+      document.querySelector('.tarot-prompt-text').style.display = "block";
+      document.getElementById('interpretationBox').style.display = "none";
+      document.getElementById('interpretationContent').innerHTML = "";
+      document.getElementById('focusIntent').value = "";
+      document.getElementById('copyReadingBtn').setAttribute('disabled', 'true');
+      currentReadingResult = "";
+    }
+
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
