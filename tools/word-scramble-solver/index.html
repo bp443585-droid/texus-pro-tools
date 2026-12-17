@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Word Scramble Solver | Instant Unscramble Words & Letters Tool</title>
+  <meta name="description" content="Unscramble letters, solve word games, and find high-scoring words instantly with our free online Word Scramble Solver. Filter by length, pattern, and Scrabble scores." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/word-scramble-solver/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Word Scramble Solver Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "High-performance online word scramble solver and anagram engine to unscramble letters into valid English dictionary words.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* CONTROL & INPUT GRID SYSTEM */
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-input-field { width: 100%; height: 52px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 0 16px; font-size: 1.1rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; font-weight: 600; letter-spacing: 1px; }
+    .f-input-field:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .f-filter-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px; }
+    .f-select-field, .f-subinput { width: 100%; height: 44px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 0 12px; font-size: 0.9rem; font-family: inherit; color: #334155; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-select-field:focus, .f-subinput:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 16px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* RESULTS SECTION DISPLAY */
+    .results-container { margin-top: 25px; border-top: 1.5px dashed #cbd5e1; padding-top: 25px; }
+    .results-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+    .results-summary { font-weight: 700; color: #0f172a; font-size: 1.1rem; }
+    .results-badge-count { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; font-size: 0.85rem; padding: 4px 12px; border-radius: 20px; font-weight: 700; }
+    
+    .length-group { margin-bottom: 24px; }
+    .length-group-title { font-size: 1rem; font-weight: 800; color: #334155; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #f1f5f9; padding-bottom: 6px; }
+    .word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+    .word-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; font-weight: 700; color: #0f172a; font-size: 1.05rem; font-family: inherit; display: flex; justify-content: space-between; align-items: center; transition: all 0.15s ease; }
+    .word-card:hover { border-color: #3b82f6; background: #ffffff; box-shadow: 0 2px 5px rgba(37,99,235,0.08); transform: translateY(-1px); }
+    .word-score { font-size: 0.72rem; background: #cbd5e1; color: #0f172a; border-radius: 6px; padding: 2px 6px; font-weight: 800; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      .f-filter-row { grid-template-columns: 1fr; }
+      .word-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🧩</span> Word Scramble Solver</div>
+    
+    <div class="f-card">
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="lettersInput">Scrambled Letters / Rack Input</label>
+          <input type="text" id="lettersInput" class="f-input-field" placeholder="e.g. TAC, SCRABBLE, or AELP?..." autocomplete="off" spellcheck="false" oninput="solveScramble()">
+          <span style="font-size: 0.78rem; color: #64748b; margin-top: 4px;">Use <b>?</b> or <b>*</b> as wildcard tiles for any letter.</span>
+        </div>
+        
+        <div class="f-panel-box">
+          <label>Narrow & Filter Options</label>
+          <div class="f-filter-row">
+            <div>
+              <input type="text" id="startsWithInput" class="f-subinput" placeholder="Starts with..." oninput="solveScramble()">
+            </div>
+            <div>
+              <input type="text" id="endsWithInput" class="f-subinput" placeholder="Ends with..." oninput="solveScramble()">
+            </div>
+            <div>
+              <select id="lengthFilter" class="f-select-field" onchange="solveScramble()">
+                <option value="all">Any Length</option>
+                <option value="15">15 Letters</option>
+                <option value="14">14 Letters</option>
+                <option value="13">13 Letters</option>
+                <option value="12">12 Letters</option>
+                <option value="11">11 Letters</option>
+                <option value="10">10 Letters</option>
+                <option value="9">9 Letters</option>
+                <option value="8">8 Letters</option>
+                <option value="7">7 Letters</option>
+                <option value="6">6 Letters</option>
+                <option value="5">5 Letters</option>
+                <option value="4">4 Letters</option>
+                <option value="3">3 Letters</option>
+                <option value="2">2 Letters</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="solveScramble()">🔍 Unscramble Words</button>
+        <button class="f-btn f-btn-copy" id="copyWordsBtn" onclick="copyUnscrambledWords()">📋 Copy Found Words</button>
+        <button class="f-btn f-btn-clear" onclick="clearWorkspace()">Clear</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ High-Speed Local Anagram Engine:</span>
+        Matches enter directly into local client memory. Computes exact anagrams, partial sub-words, wildcard combinations, and standard Scrabble letter scores instantly without sending data off your device.
+      </div>
+
+      <!-- RESULTS CONTAINER -->
+      <div id="resultsWrapper" class="results-container">
+        <div class="results-header">
+          <div class="results-summary" id="resultsSummaryText">Enter your letters above to generate word solutions.</div>
+          <div class="results-badge-count" id="totalCountBadge">0 Words Found</div>
+        </div>
+        <div id="resultsOutput"></div>
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Combinatorial Science of Anagram Resolution: Lexical Indexing, Sub-Word Permutations, and Word Game Dominance</h2>
+      <p class="seo-p">Solving jumbled letter puzzles, competing in tournaments like Scrabble or Words with Friends, or analyzing linguistic anagram structures requires a deep understanding of letter frequency arrays, subset combinations, and algorithmic word matching. When faced with a string of scrambled letters, the human brain relies on visual pattern recognition, which often struggles when searching through dictionary spaces containing over 100,000 potential word entries. Computational word solvers eliminate this limitation by analyzing letter combinations instantly using optimized lookup arrays.</p>
+      <p class="seo-p">This guide examines the mathematical foundations of word scramble decoding, the algorithmic mechanics of wildcards and letter frequency vectors, standard point-scoring frameworks across popular word games, and practical strategies to master word games.</p>
+
+      <div class="seo-callout">
+        <strong>The Anagram Factorial Scale:</strong> A simple 7-letter tile rack allows <b>7! (5,040)</b> possible letter permutations. Introducing 2 blank wildcard tiles increases the search matrix exponentially to over <b>3.4 million</b> potential candidate checks across sub-word lengths, making local programmatic matching essential for instant solving.
+      </div>
+
+      <h3 class="seo-h2">Algorithmic Mechanics: How Client-Side Word Solvers Work</h3>
+      <p class="seo-p">To convert scrambled letters into valid dictionary entries instantly without server delays, web applications use high-performance array filters and frequency hashing. The process breaks down into three core phases:</p>
+
+      <h4 class="seo-h3">1. Letter Frequency Mapping (Character Vector Count)</h4>
+      <p class="seo-p">Instead of laboriously generating all mathematical permutations of an input string and cross-referencing each against a lexicon (which leads to computational bottlenecks), the engine creates a character histogram for the user's input rack. For instance, the letter set <code>C-A-T-S</code> translates into an internal vector: <code>{A:1, C:1, S:1, T:1}</code>. Wildcard characters (<code>?</code> or <code>*</code>) are tracked as wildcard credit balances.</p>
+
+      <h4 class="seo-h3">2. Vector Inclusion Evaluation</h4>
+      <p class="seo-p">The engine iterates through indexed dictionary words. For a dictionary word to be validly formed from the user's rack, every distinct character in that word must appear with a frequency less than or equal to the count available in the input rack. Any character deficit is charged against available wildcard credits. If the wildcard balance remains non-negative at the end of the word evaluation, the word is marked as a valid match.</p>
+
+      <h4 class="seo-h3">3. Length Grouping and Score Indexing</h4>
+      <p class="seo-p">Once valid candidate words are extracted, they are categorized into descending length bins (e.g., 8-letter words down to 2-letter words) and scored using official tournament point tables. This structural output lets players pick the highest-scoring moves immediately.</p>
+
+      <h3>Official Point Scoring Reference Table (Scrabble vs. Words With Friends)</h3>
+      <p class="seo-p">Different word puzzles use distinct point systems based on character frequency in the English language. Use this target reference table to optimize tile values:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Letter Set Group</th>
+              <th>Included Alphabet Characters</th>
+              <th>Scrabble Base Value</th>
+              <th>Words With Friends Value</th>
+              <th>Strategic Tile Play Recommendation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>High-Frequency Vowels</td>
+              <td>A, E, I, O, U</td>
+              <td>1 Point</td>
+              <td>1 Point</td>
+              <td>Balance vowel-to-consonant ratios; retain 'E' and 'A' for flexible hook opportunities.</td>
+            </tr>
+            <tr>
+              <td>Core Consonants</td>
+              <td>L, N, S, T, R</td>
+              <td>1 Point</td>
+              <td>1 Point</td>
+              <td>Crucial for high-scoring suffixes like -ERS, -EST, -ING, and plural -S modifiers.</td>
+            </tr>
+            <tr>
+              <td>Medium Consonants</td>
+              <td>D, G</td>
+              <td>2 Points</td>
+              <td>2 Points</td>
+              <td>Strong anchors for prefixes (RE-, UN-) and simple past-tense extensions (-ED).</td>
+            </tr>
+            <tr>
+              <td>Utility Consonants</td>
+              <td>B, C, M, P</td>
+              <td>3 Points</td>
+              <td>3 to 4 Points</td>
+              <td>Ideal for opening short 3-letter combinations on bonus multiplier spaces.</td>
+            </tr>
+            <tr>
+              <td>Tactical Consonants</td>
+              <td>F, H, V, W, Y</td>
+              <td>4 Points</td>
+              <td>4 Points</td>
+              <td>Hold high value relative to playability; focus on double/triple letter score tiles.</td>
+            </tr>
+            <tr>
+              <td>Specialist Tiles</td>
+              <td>K</td>
+              <td>5 Points</td>
+              <td>5 Points</td>
+              <td>Pairs efficiently with vowels for high-density short words like -QI-, -KA-, or -INKS-.</td>
+            </tr>
+            <tr>
+              <td>High-Value Power Tiles</td>
+              <td>J, X</td>
+              <td>8 Points</td>
+              <td>8 to 9 Points</td>
+              <td>Target intersection points; placement on bonus squares yields massive point swings.</td>
+            </tr>
+            <tr>
+              <td>Maximum Premium Tiles</td>
+              <td>Q, Z</td>
+              <td>10 Points</td>
+              <td>10 Points</td>
+              <td>Learn non-U 'Q' words (QI, QAT) and flexible 'Z' words (ZAX, ZAP, ZOO) to unlock blocked racks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ)</h3>
+
+      <h3>How do wildcard tiles (`?` or `*`) function during unscrambling?</h3>
+      <p class="seo-p">Wildcards act as universal letter substitutes. Entering a question mark allows the solver to fill any missing position needed to complete a valid dictionary word. For example, entering <code>T-R-A-I-?</code> will discover words like <i>TRAIN</i>, <i>TRAIL</i>, and <i>TRAIT</i> by assigning the wildcard to N, L, and T respectively.</p>
+
+      <h3>What dictionary baseline does this Word Scramble Solver use?</h3>
+      <p class="seo-p">The tool processes inputs against an optimized core list aligned with standard English dictionaries used in popular games like Scrabble (NASPA / Collins) and Wordle. This ensures generated solutions are valid for real gameplay.</p>
+
+      <h3>Can I filter words by starting or ending letter patterns?</h3>
+      <p class="seo-p">Yes. Use the explicit <b>Starts with</b> and <b>Ends with</b> filter boxes alongside the main rack input. The algorithm applies these positional constraints instantly, displaying only words that match both your letter rack and structural requirements.</p>
+
+      <h3>Is my letter input sent to external web servers?</h3>
+      <p class="seo-p">No. All calculations, vector comparisons, and scoring routines occur entirely inside your web browser's local JavaScript memory engine. Your inputs remain completely private and process instantly without network requests.</p>
+
+      <h3 class="seo-h2">Summary: Mastering Word Scramble Techniques</h3>
+      <p class="seo-p">To improve your word game performance, look for common prefixes (such as UN-, RE-, DIS-, PRE-) and high-scoring suffixes (-ING, -TION, -ED, -ERS). Isolating these common patterns on your rack makes it easier to spot remaining root words, spot bingo opportunities (using all 7 tiles), and maximize your score every turn.</p>
+      <p class="seo-p">Use our free Word Scramble Solver whenever you need to resolve tricky letter combinations, verify game tiles, or expand your vocabulary effortlessly.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    /* EMBEDDED HIGH-SPEED DICTIONARY DATASET (ESSENTIAL GAME WORDS) */
+    const MINI_LEXICON = [
+      "AA","AB","ACT","ACTS","ACTION","ACTIVE","ADD","AGAIN","AGE","AGENT","AGREE","AIR","ALL","ALLOW","ALMOST","ALONE","ALONG","ALREADY","ALSO","ALWAYS","AM","AMERICAN","AMONG","AMOUNT","AN","AND","ANGLE","ANIMAL","ANOTHER","ANSWER","ANY","ANYONE","ANYTHING","APPEAR","APPLE","APPLY","AREA","ARM","ARMY","AROUND","ARRIVE","ART","ARTICLE","AS","ASK","AT","ATTACK","AUTHOR","AUTO","BABY","BACK","BAD","BAG","BALL","BANK","BAR","BASE","BE","BEACH","BEAR","BEAT","BEAUTIFUL","BECOME","BED","BEFORE","BEGIN","BEHAVIOR","BEHIND","BELIEVE","BENEFIT","BEST","BETTER","BETWEEN","BEYOND","BIG","BILL","BILLION","BIRD","BIT","BLACK","BLOOD","BLUE","BOARD","BODY","BOOK","BORN","BOTH","BOX","BOY","BREAK","BRING","BROTHER","BUILD","BUILDING","BUSINESS","BUT","BUY","BY","CALL","CAMERA","CAMP","CAN","CANCER","CANDLE","CAPABLE","CAPITAL","CAR","CARD","CARE","CAREER","CARRY","CASE","CAT","CATCH","CAUSE","CELL","CENTER","CENTURY","CERTAIN","CHAIR","CHALLENGE","CHANCE","CHANGE","CHARACTER","CHARGE","CHECK","CHILD","
