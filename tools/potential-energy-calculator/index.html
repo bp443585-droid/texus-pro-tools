@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Potential Energy Calculator | Gravitational & Elastic Energy</title>
+  <meta name="description" content="Calculate gravitational and elastic potential energy instantly with our free online calculator. Supports multiple units, custom gravity presets, and step-by-step physics solutions." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/potential-energy-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Potential Energy Calculator Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "EducationalApplication",
+    "description": "An interactive physics calculation engine to compute gravitational and elastic potential energy with multi-unit conversion and step-by-step mathematical breakdowns.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* MODE SELECTOR TABS */
+    .mode-tab-group { display: flex; gap: 10px; margin-bottom: 28px; background: #f1f5f9; padding: 6px; border-radius: 14px; }
+    .mode-tab-btn { flex: 1; padding: 12px 18px; border: none; background: transparent; border-radius: 10px; font-weight: 700; font-size: 0.95rem; color: #64748b; cursor: pointer; transition: all 0.2s ease; font-family: inherit; }
+    .mode-tab-btn.active { background: #ffffff; color: #2563eb; box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
+
+    /* DOUBLE BOX INTERACTIVE GRID SYSTEM */
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .input-unit-row { display: flex; gap: 8px; }
+    .f-input-field { flex: 1; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-input-field:focus { border-color: #2563eb; background: #ffffff; }
+    .f-select-field { width: 130px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; font-size: 0.95rem; font-weight: 600; color: #334155; outline: none; cursor: pointer; transition: all 0.2s; }
+    .f-select-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* RESULTS CONSOLE */
+    .result-display-panel { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 24px; margin-top: 10px; }
+    .result-hero { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 2px solid #e2e8f0; padding-bottom: 16px; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+    .result-hero-title { font-size: 0.9rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
+    .result-hero-val { font-size: 2.2rem; font-weight: 800; color: #0f172a; font-family: 'Courier New', Courier, monospace; }
+    .result-hero-val span { font-size: 1.2rem; color: #2563eb; font-weight: 700; margin-left: 6px; }
+
+    .equiv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .equiv-card { background: #ffffff; border: 1px solid #e2e8f0; padding: 10px 14px; border-radius: 10px; }
+    .equiv-label { font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; }
+    .equiv-val { font-size: 1rem; color: #0f172a; font-weight: 700; font-family: 'Courier New', Courier, monospace; margin-top: 2px; }
+
+    .breakdown-box { background: #ffffff; border: 1px dashed #cbd5e1; border-radius: 12px; padding: 14px 18px; font-family: 'Courier New', Courier, monospace; font-size: 0.95rem; color: #334155; line-height: 1.6; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 24px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; font-family: inherit; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 16px; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+      .result-hero-val { font-size: 1.8rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+      .input-unit-row { flex-direction: column; }
+      .f-select-field { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>⚡</span> Potential Energy Calculator</div>
+    
+    <div class="f-card">
+      <div class="mode-tab-group">
+        <button type="button" class="mode-tab-btn active" id="tabGrav" onclick="switchMode('gravitational')">Gravitational Potential Energy (mgh)</button>
+        <button type="button" class="mode-tab-btn" id="tabElastic" onclick="switchMode('elastic')">Elastic / Spring Energy (&frac12;kx&sup2;)</button>
+      </div>
+
+      <!-- GRAVITATIONAL INPUT PANEL -->
+      <div id="gravitationalSection">
+        <div class="f-io-grid">
+          <div class="f-panel-box">
+            <label for="gravMass">Object Mass (m)</label>
+            <div class="input-unit-row">
+              <input type="number" step="any" id="gravMass" class="f-input-field" placeholder="e.g., 25" value="25" oninput="calculateEnergy()">
+              <select id="gravMassUnit" class="f-select-field" onchange="calculateEnergy()">
+                <option value="1" selected>kg</option>
+                <option value="0.001">g</option>
+                <option value="0.45359237">lb</option>
+                <option value="0.0283495">oz</option>
+                <option value="1000">metric tons</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="f-panel-box">
+            <label for="gravHeight">Vertical Elevation / Height (h)</label>
+            <div class="input-unit-row">
+              <input type="number" step="any" id="gravHeight" class="f-input-field" placeholder="e.g., 10" value="10" oninput="calculateEnergy()">
+              <select id="gravHeightUnit" class="f-select-field" onchange="calculateEnergy()">
+                <option value="1" selected>meters (m)</option>
+                <option value="0.01">cm</option>
+                <option value="0.001">mm</option>
+                <option value="0.3048">feet (ft)</option>
+                <option value="0.0254">inches (in)</option>
+                <option value="0.9144">yards (yd)</option>
+                <option value="1000">kilometers (km)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="f-io-grid" style="margin-top: 4px;">
+          <div class="f-panel-box">
+            <label for="gravPreset">Gravitational Field Acceleration (g)</label>
+            <select id="gravPreset" class="f-input-field" onchange="onGravityPresetChange()">
+              <option value="9.80665" selected>Earth Surface (9.807 m/s&sup2;)</option>
+              <option value="1.62">Moon (1.620 m/s&sup2;)</option>
+              <option value="3.71">Mars (3.710 m/s&sup2;)</option>
+              <option value="24.79">Jupiter (24.790 m/s&sup2;)</option>
+              <option value="8.87">Venus (8.870 m/s&sup2;)</option>
+              <option value="9.82">Standard Geo-survey (9.820 m/s&sup2;)</option>
+              <option value="custom">Custom Value...</option>
+            </select>
+          </div>
+          <div class="f-panel-box" id="customGravityBox" style="display: none;">
+            <label for="customGravity">Custom Gravity (m/s&sup2;)</label>
+            <input type="number" step="any" id="customGravity" class="f-input-field" placeholder="Enter g in m/s²" value="9.80665" oninput="calculateEnergy()">
+          </div>
+        </div>
+      </div>
+
+      <!-- ELASTIC INPUT PANEL -->
+      <div id="elasticSection" style="display: none;">
+        <div class="f-io-grid">
+          <div class="f-panel-box">
+            <label for="springConstant">Spring Constant (k)</label>
+            <div class="input-unit-row">
+              <input type="number" step="any" id="springConstant" class="f-input-field" placeholder="e.g., 350" value="350" oninput="calculateEnergy()">
+              <select id="springConstantUnit" class="f-select-field" onchange="calculateEnergy()">
+                <option value="1" selected>N/m</option>
+                <option value="1000">kN/m</option>
+                <option value="100">N/cm</option>
+                <option value="175.1268">lbf/in</option>
+                <option value="14.5939">lbf/ft</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="f-panel-box">
+            <label for="displacement">Displacement / Stretch (x)</label>
+            <div class="input-unit-row">
+              <input type="number" step="any" id="displacement" class="f-input-field" placeholder="e.g., 0.25" value="0.25" oninput="calculateEnergy()">
+              <select id="displacementUnit" class="f-select-field" onchange="calculateEnergy()">
+                <option value="1" selected>meters (m)</option>
+                <option value="0.01">cm</option>
+                <option value="0.001">mm</option>
+                <option value="0.3048">feet (ft)</option>
+                <option value="0.0254">inches (in)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DYNAMIC CALCULATION RESULTS -->
+      <div class="result-display-panel">
+        <div class="result-hero">
+          <div>
+            <div class="result-hero-title">Calculated Potential Energy (U)</div>
+            <div class="result-hero-val" id="primaryEnergyVal">0.0000 <span>Joules (J)</span></div>
+          </div>
+        </div>
+
+        <div class="equiv-grid">
+          <div class="equiv-card">
+            <div class="equiv-label">Kilojoules (kJ)</div>
+            <div class="equiv-val" id="valKj">0.0000</div>
+          </div>
+          <div class="equiv-card">
+            <div class="equiv-label">Foot-Pounds (ft&middot;lbf)</div>
+            <div class="equiv-val" id="valFtlbf">0.0000</div>
+          </div>
+          <div class="equiv-card">
+            <div class="equiv-label">Watt-Hours (Wh)</div>
+            <div class="equiv-val" id="valWh">0.0000</div>
+          </div>
+          <div class="equiv-card">
+            <div class="equiv-label">Calories (cal)</div>
+            <div class="equiv-val" id="valCal">0.0000</div>
+          </div>
+        </div>
+
+        <div class="breakdown-box" id="formulaDerivationBox">
+          Evaluating formula parameters...
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button type="button" class="f-btn f-btn-convert" onclick="calculateEnergy()">Recalculate Energy</button>
+        <button type="button" class="f-btn f-btn-copy" id="copyBtn" onclick="copyEnergyResult()">📋 Copy Result</button>
+        <button type="button" class="f-btn f-btn-clear" onclick="resetForm()">Clear</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Real-time Classical Mechanics Engine:</span>
+        Computations evaluate instantaneously upon input or unit adjustment using full IEEE-754 double precision mathematics. All conversions respect International System of Units (SI) baseline standards.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Physics of Stored Work: Classical Gravitation, Elasticity Tensors, and the Universal Conservation of Mechanical Energy</h2>
+      <p class="seo-p">Potential energy is among the foundational tenets of Newtonian dynamics and modern Lagrangian mechanics. Defined conceptually as the energy stored within a physical system by virtue of the spatial configuration or relative positioning of its constituent elements, potential energy quantifies the latent capacity of an object to execute mechanical work. Unlike kinetic energy—which represents the dynamic consequence of instantaneous velocity—potential energy reflects the cumulative conservative work exerted against an ambient field or internal restoring tension.</p>
+      <p class="seo-p">Whether evaluating the civil engineering load on a hydroelectric storage basin, architecting shock-absorption suspension dampening for automotive chassis, or analyzing orbital trajectory transfer dynamics, precise computational determination of potential energy serves as an indispensable prerequisite. This manual examines both primary branches: Gravitational Potential Energy within localized and planetary reference datums, and Elastic Potential Energy across compliant restorative media.</p>
+
+      <div class="seo-callout">
+        <strong>The Fundamental Definition of Work and Conservative Fields:</strong> The change in potential energy (&Delta;U) is mathematically formalized as the negative of the work performed by a conservative force along any arbitrary displacement trajectory: <b>&Delta;U = -W = -&int; F &middot; dr</b>. Because conservative forces are path-independent, energy depends exclusively on initial and final states.
+      </div>
+
+      <h3 class="seo-h2">1. Gravitational Potential Energy: Mechanics and Atmospheric Reference Frames</h3>
+      <p class="seo-p">Near the surface of a planetary body where the local acceleration field is assumed uniform, gravitational potential energy ($PE_g$ or $U_g$) is expressed through the canonical linear formulation:</p>
+      <div class="seo-callout" style="border-left-color: #059669; background: #ecfdf5;">
+        <b>U_g = m &middot; g &middot; h</b><br>
+        Where:<br>
+        &bull; <b>m</b> = Mass of the physical object (kilograms, kg)<br>
+        &bull; <b>g</b> = Local gravitational acceleration (Earth nominal standard: 9.80665 m/s&sup2;)<br>
+        &bull; <b>h</b> = Vertical displacement elevated relative to a zero-datum reference plane (meters, m)
+      </div>
+
+      <h4 class="seo-h3">Arbitrary Reference Datums and Relative Potential</h4>
+      <p class="seo-p">A crucial physical realization in gravitational analysis is that absolute potential energy has no unique standalone zero point; only changes in potential energy (&Delta;U) hold observable physical consequences. Setting the floor of a laboratory as $h = 0$ yields a distinct potential value compared to choosing sea level or the Earth's center. However, when an object falls between two defined elevations, the total kinetic energy liberated ($&Delta;K = -&Delta;U$) remains strictly identical regardless of where the coordinate zero point was established.</p>
+
+      <h4 class="seo-h3">Variations in Gravitational Fields (Planetary Bodies)</h4>
+      <p class="seo-p">Because the gravitational constant $g$ varies based on celestial radius and planetary density, equivalent masses hoisted to identical altitudes store wildly divergent mechanical potentials across different environments:</p>
+      <ul class="seo-list">
+        <li><b>Earth Sea Level:</b> Nominal average acceleration is standardized at $9.80665 \text{ m/s}^2$.</li>
+        <li><b>The Moon:</b> Surface gravity is approximately $1.62 \text{ m/s}^2$ (~16.5% of Earth's field), meaning an identical mass suspended on the Moon possesses less than one-sixth the potential energy.</li>
+        <li><b>Mars:</b> Surface gravity sits at $3.71 \text{ m/s}^2$ (~37.8% of terrestrial gravity).</li>
+        <li><b>Jupiter (Cloud Deck Datum):</b> Extreme mass yields a staggering acceleration of $24.79 \text{ m/s}^2$ (~252.8% of Earth).</li>
+      </ul>
+
+      <h3 class="seo-h2">2. Elastic Potential Energy: Hookean Restorative Mechanics</h3>
+      <p class="seo-p">When mechanical deformation occurs within a linearly elastic material—such as a coiled helical steel spring, an archery bow limb, or an elastomer damper—energy is sequestered electrostatically within the intermolecular crystal lattices. Governing this behavior is Hooke's Law, which states that restoring force is linearly proportional to instantaneous axial displacement:</p>
+      <div class="seo-callout" style="border-left-color: #d97706; background: #fffbeb;">
+        <b>F_s = -k &middot; x</b> &nbsp;&rarr;&nbsp; <b>U_e = &frac12; &middot; k &middot; x&sup2;</b><br>
+        Where:<br>
+        &bull; <b>k</b> = Spring stiffness constant or elasticity gradient (Newtons per meter, N/m)<br>
+        &bull; <b>x</b> = Linear displacement from the resting equilibrium position (meters, m)
+      </div>
+      <p class="seo-p">Because the required force scales continuously from zero to $kx$ during elongation or compression, the total integrated work is the triangular area beneath the force-displacement gradient, introducing the characteristic factor of $\frac{1}{2}$. Note that because displacement $x$ is squared, both compressive (negative displacement) and tensile (positive displacement) deformations result in strictly positive stored potential energy.</p>
+
+      <h3 class="seo-h2">Comparative Matrix: Energy Storage Configurations and Systems</h3>
+      <p class="seo-p">The following table juxtaposes fundamental configurations of potential energy across classical, celestial, and industrial domains:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Classification</th>
+              <th>Underlying Conservative Field</th>
+              <th>Standard Mathematical Expression</th>
+              <th>SI Unit</th>
+              <th>Typical Real-World Engineering Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Terrestrial Gravitational</b></td>
+              <td>Uniform planetary gravity field</td>
+              <td>`U = m &middot; g &middot; h`</td>
+              <td>Joule (J = N&middot;m)</td>
+              <td>Pumped-storage hydroelectric reservoirs (e.g., Bath County Pumped Storage).</td>
+            </tr>
+            <tr>
