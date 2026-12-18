@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Momentum Calculator | Physics & Mechanics Tool</title>
+  <meta name="description" content="Calculate linear momentum, mass, or velocity instantly with our free online momentum calculator. Perfect for physics students, educators, and engineers." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/momentum-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Momentum Calculator Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "EducationalApplication",
+    "description": "An advanced physics calculator to compute linear momentum ($p = m \times v$), mass, or velocity with customizable unit conversions.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* INTERACTIVE GRID & FORM CONTROLS */
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-input-field, .f-select-field { width: 100%; height: 50px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 0 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-input-field:focus, .f-select-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    .calc-mode-selector { display: flex; gap: 10px; margin-bottom: 24px; background: #f1f5f9; padding: 6px; border-radius: 14px; }
+    .mode-btn { flex: 1; padding: 12px; border: none; background: transparent; font-weight: 700; font-size: 0.9rem; color: #475569; border-radius: 10px; cursor: pointer; transition: all 0.2s; }
+    .mode-btn.active { background: #ffffff; color: #2563eb; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+
+    .result-display-box { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 24px; margin-top: 20px; text-align: center; }
+    .result-title { font-size: 0.85rem; text-transform: uppercase; color: #64748b; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .result-value { font-size: 2.5rem; font-weight: 800; color: #0f172a; word-break: break-all; }
+    .result-unit { font-size: 1.2rem; color: #2563eb; font-weight: 700; margin-left: 6px; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 20px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>⚡</span> Momentum Calculator</div>
+    
+    <div class="f-card">
+      <div class="calc-mode-selector">
+        <button class="mode-btn active" id="modeBtnMom" onclick="setCalcMode('momentum')">Calculate Momentum ($p$)</button>
+        <button class="mode-btn" id="modeBtnMass" onclick="setCalcMode('mass')">Calculate Mass ($m$)</button>
+        <button class="mode-btn" id="modeBtnVel" onclick="setCalcMode('velocity')">Calculate Velocity ($v$)</button>
+      </div>
+
+      <div class="f-io-grid">
+        <div class="f-panel-box" id="inputBox1">
+          <label id="label1" for="val1">Mass ($m$)</label>
+          <input type="number" id="val1" class="f-input-field" placeholder="Enter mass..." oninput="calculateMomentum()" value="10">
+        </div>
+        
+        <div class="f-panel-box" id="inputBox2">
+          <label id="label2" for="val2">Velocity ($v$)</label>
+          <input type="number" id="val2" class="f-input-field" placeholder="Enter velocity..." oninput="calculateMomentum()" value="15">
+        </div>
+
+        <div class="f-panel-box" id="unitBox1">
+          <label for="unit1">Mass Unit</label>
+          <select id="unit1" class="f-select-field" onchange="calculateMomentum()">
+            <option value="kg" selected>Kilograms (kg)</option>
+            <option value="g">Grams (g)</option>
+            <option value="lb">Pounds (lbs)</option>
+          </select>
+        </div>
+
+        <div class="f-panel-box" id="unitBox2">
+          <label for="unit2">Velocity Unit</label>
+          <select id="unit2" class="f-select-field" onchange="calculateMomentum()">
+            <option value="mps" selected>Meters per second (m/s)</option>
+            <option value="kph">Kilometers per hour (km/h)</option>
+            <option value="mph">Miles per hour (mph)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result-display-box">
+        <div class="result-title" id="resultTitle">Calculated Linear Momentum ($p$)</div>
+        <div>
+          <span class="result-value" id="resultOutput">150.00</span>
+          <span class="result-unit" id="resultUnitLabel">kg·m/s</span>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="calculateMomentum()">Compute Result</button>
+        <button class="f-btn f-btn-copy" id="copyResultBtn" onclick="copyResultToClipboard()">📋 Copy Result</button>
+        <button class="f-btn f-btn-clear" onclick="clearCalculator()">Reset</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Interactive Physics Engine Active:</span>
+        Switch between momentum, mass, and velocity modes effortlessly. All units automatically normalize to SI standards (kg and m/s) before performing calculations.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Mechanics of Linear Momentum: Principles, Conservation Laws, and Vector Calculations in Physics</h2>
+      <p class="seo-p">In classical mechanics, linear momentum (often simply called momentum) is a fundamental vector quantity defined as the product of an object's mass and its velocity. Expressed mathematically as $\mathbf{p} = m\mathbf{v}$, momentum measures how difficult it is to stop a moving body. Whether analyzing vehicular collisions, calculating ballistic trajectories, or studying subatomic particle interactions, understanding momentum is critical for engineers, physicists, and students alike.</p>
+      <p class="seo-p">This comprehensive technical guide explores the mathematical foundations of momentum, examines the Law of Conservation of Momentum in closed systems, reviews kinetic relationships, and highlights practical applications across engineering and sports science.</p>
+
+      <div class="seo-callout">
+        <strong>The Vector Nature of Momentum:</strong> Because velocity is a vector possessing both magnitude and direction, momentum is also a vector quantity pointing in the exact same direction as the object's motion vector.
+      </div>
+
+      <h3 class="seo-h2">Core Equations and Variable Relationships</h3>
+      <p class="seo-p">Depending on what parameters are available from your experimental setup or physics problem, our dynamic calculator allows you to solve for any of the three core variables in the momentum formula:</p>
+
+      <h4 class="seo-h3">1. Calculating Momentum ($p = m \times v$)</h4>
+      <p class="seo-p">When you know an object's mass and its velocity, multiplying them yields total linear momentum. The standard SI unit is kilogram-meters per second ($\text{kg}\cdot\text{m/s}$), which is equivalent to Newton-seconds ($\text{N}\cdot\text{s}$).</p>
+
+      <h4 class="seo-h3">2. Calculating Mass ($m = p / v$)</h4>
+      <p class="seo-p">If you observe an object experiencing a specific momentum at a known velocity, dividing its momentum magnitude by its velocity determines its inertial mass.</p>
+
+      <h4 class="seo-h3">3. Calculating Velocity ($v = p / m$)</h4>
+      <p class="seo-p">By dividing a known momentum value by the object's mass, you instantly compute how fast the object is travelling in meters per second or alternative speed metrics.</p>
+
+      <h3>The Law of Conservation of Momentum</h3>
+      <p class="seo-p">One of the most powerful principles in physics is the <strong>Law of Conservation of Linear Momentum</strong>. It states that within an isolated system (where no external net forces act), the total momentum remains constant. This law underpins the analysis of elastic and inelastic collisions:</p>
+
+      <ul class="seo-list">
+        <li><b>Elastic Collisions:</b> Both momentum and kinetic energy are conserved. Objects bounce off each other without loss of total system energy (e.g., ideal billiard ball impacts).</li>
+        <li><b>Inelastic Collisions:</b> Momentum is conserved, but kinetic energy is transformed into thermal energy, sound, or structural deformation. In perfectly inelastic collisions, objects stick together upon impact.</li>
+        <li><b>Explosions and Recoil:</b> A stationary object breaks apart into multiple fragments. Because initial momentum is zero, the vector sum of all resulting fragment momenta equals zero.</li>
+      </ul>
+
+      <h3 class="seo-h2">Momentum Unit Reference Matrix</h3>
+      <p class="seo-p">Different engineering fields utilize diverse measurement standards. Our calculator automatically handles conversions across these common units:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Physical Quantity</th>
+              <th>Primary SI Unit</th>
+              <th>Alternative Unit Options</th>
+              <th>Conversion Factor to SI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mass ($m$)</td>
+              <td>Kilogram ($\text{kg}$)</td>
+              <td>Gram ($\text{g}$), Pound ($\text{lb}$)</td>
+              <td>$1\text{ kg} = 1000\text{ g} = 0.453592\text{ lb}$</td>
+            </tr>
+            <tr>
+              <td>Velocity ($v$)</td>
+              <td>Meters per second ($\text{m/s}$)</td>
+              <td>Kilometers/hour ($\text{km/h}$), Miles/hour ($\text{mph}$)</td>
+              <td>$1\text{ m/s} = 3.6\text{ km/h} = 2.23694\text{ mph}$</td>
+            </tr>
+            <tr>
+              <td>Momentum ($p$)</td>
+              <td>$\text{kg}\cdot\text{m/s}$</td>
+              <td>$\text{g}\cdot\text{cm/s}$, $\text{lb}\cdot\text{ft/s}$</td>
+              <td>$1\text{ kg}\cdot\text{m/s} = 10^5\text{ g}\cdot\text{cm/s}$</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ)</h3>
+
+      <h3>What is the difference between momentum and kinetic energy?</h3>
+      <p class="seo-p">While both depend on mass and velocity, momentum ($p = mv$) is a vector directly proportional to velocity, whereas kinetic energy ($KE = \frac{1}{2}mv^2$) is a scalar proportional to the square of velocity. This means doubling an object's speed doubles its momentum but quadruples its kinetic energy.</p>
+
+      <h3>How does impulse relate to momentum?</h3>
+      <p class="seo-p">Impulse is defined as the product of force and the time interval over which it acts ($\mathbf{J} = \mathbf{F}\Delta t$). According to the impulse-momentum theorem, an impulse applied to an object produces an equivalent change in its linear momentum ($\mathbf{J} = \Delta \mathbf{p}$).</p>
+
+      <h3>Is momentum calculator data processed securely?</h3>
+      <p class="seo-p">Yes! All calculations are performed entirely client-side inside your browser using JavaScript. No physics inputs or personal parameters ever leave your device, ensuring complete privacy.</p>
+
+      <h3 class="seo-h2">Summary: Mastering Mechanical Calculations</h3>
+      <p class="seo-p">Whether you are solving high school physics homework, designing safety systems in automotive engineering, or analyzing sports projectiles, our online Momentum Calculator provides rapid, precise calculations across multiple unit systems.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script>
+    let currentMode = 'momentum';
+
+    function setCalcMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+      
+      if (mode === 'momentum') {
+        document.getElementById('modeBtnMom').classList.add('active');
+        document.getElementById('label1').innerHTML = 'Mass ($m$)';
+        document.getElementById('label2').innerHTML = 'Velocity ($v$)';
+        document.getElementById('inputBox1').style.display = 'flex';
+        document.getElementById('inputBox2').style.display = 'flex';
+        document.getElementById('unitBox1').style.display = 'flex';
+        document.getElementById('unitBox2').style.display = 'flex';
+        document.getElementById('resultTitle').innerHTML = 'Calculated Linear Momentum ($p$)';
+      } else if (mode === 'mass') {
+        document.getElementById('modeBtnMass').classList.add('active');
+        document.getElementById('label1').innerHTML = 'Momentum ($p$)';
+        document.getElementById('label2').innerHTML = 'Velocity ($v$)';
+        document.getElementById('inputBox1').style.display = 'flex';
+        document.getElementById('inputBox2').style.display = 'flex';
+        document.getElementById('unitBox1').style.display = 'none';
+        document.getElementById('unitBox2').style.display = 'flex';
+        document.getElementById('resultTitle').innerHTML = 'Calculated Mass ($m$)';
+      } else if (mode === 'velocity') {
+        document.getElementById('modeBtnVel').classList.add('active');
+        document.getElementById('label1').innerHTML = 'Momentum ($p$)';
+        document.getElementById('label2').innerHTML = 'Mass ($m$)';
+        document.getElementById('inputBox1').style.display = 'flex';
+        document.getElementById('inputBox2').style.display = 'flex';
+        document.getElementById('unitBox1').style.display = 'flex';
+        document.getElementById('unitBox2').style.display = 'none';
+        document.getElementById('resultTitle').innerHTML = 'Calculated Velocity ($v$)';
+      }
+      calculateMomentum();
+    }
+
+    function calculateMomentum() {
+      const val1 = parseFloat(document.getElementById('val1').value) || 0;
+      const val2 = parseFloat(document.getElementById('val2').value) || 0;
+      const unit1 = document.getElementById('unit1').value;
+      const unit2 = document.getElementById('unit2').value;
+
+      let result = 0;
+      let unitLabel = '';
+
+      if (currentMode === 'momentum') {
+        // Convert mass to kg
+        let massKg = val1;
+        if (unit1 === 'g') massKg = val1 / 1000;
+        else if (unit1 === 'lb') massKg = val1 * 0.45359237;
+
+        // Convert velocity to m/s
+        let velMps = val2;
+        if (unit2 === 'kph') velMps = val2 / 3.6;
+        else if (unit2 === 'mph') velMps = val2 / 2.23693629;
+
+        result = massKg * velMps;
+        unitLabel = 'kg·m/s';
+      } else if (currentMode === 'mass') {
+        // val1 is Momentum in kg*m/s, val2 is Velocity
+        let velMps = val2;
+        if (unit2 === 'kph') velMps = val2 / 3.6;
+        else if (unit2 === 'mph') velMps = val2 / 2.23693629;
+
+        if (velMps === 0) {
+          result = 0;
+        } else {
+          result = val1 / velMps;
+        }
+        unitLabel = 'kg';
+      } else if (currentMode === 'velocity') {
+        // val1 is Momentum in kg*m/s, val1 mass unit
+        let massKg = val2;
+        if (unit1 === 'g') massKg = val2 / 1000;
+        else if (unit1 === 'lb') massKg = val2 * 0.45359237;
+
+        if (massKg === 0) {
+          result = 0;
+        } else {
+          result = val1 / massKg;
+        }
+        unitLabel = 'm/s';
+      }
+
+      document.getElementById('resultOutput').innerText = result.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+      document.getElementById('resultUnitLabel').innerText = unitLabel;
+    }
+
+    function clearCalculator() {
+      document.getElementById('val1').value = '10';
+      document.getElementById('val2').value = '15';
+      calculateMomentum();
+    }
+
+    function copyResultToClipboard() {
+      const outputText = document.getElementById('resultOutput').innerText + ' ' + document.getElementById('resultUnitLabel').innerText;
+      navigator.clipboard.writeText(outputText).then(() => {
+        const btn = document.getElementById('copyResultBtn');
+        btn.innerText = '✅ Copied!';
+        setTimeout(() => { btn.innerText = '📋 Copy Result'; }, 2000);
+      });
+    }
+
+    // Initial calculation trigger
+    window.onload = function() {
+      calculateMomentum();
+    };
+  </script>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
