@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SVG Polygon Maker | Create & Export Custom Vector Polygons Online</title>
+  <meta name="description" content="Design and customize SVG polygons interactively. Adjust points, colors, stroke width, and scale in real-time, then export clean vector code instantly." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/svg-polygon-maker/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SVG Polygon Maker Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "DeveloperApplication",
+    "description": "An advanced web utility designed to generate, manipulate, and export fully customizable SVG polygon vector graphics with real-time coordinate rendering.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* INTERACTIVE TOOL GRID SYSTEM */
+    .f-tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    /* CANVAS VIEWPORT STYLING */
+    .polygon-canvas-container { width: 100%; height: 350px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; box-sizing: border-box; cursor: crosshair; }
+    .polygon-canvas-container svg { width: 100%; height: 100%; }
+
+    .f-textarea-field { width: 100%; height: 180px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.95rem; font-family: 'Courier New', Courier, monospace; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; font-weight: 600; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* CONTROLS BAR STYLING */
+    .controls-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 15px; background: #f8fafc; padding: 16px; border-radius: 16px; border: 1px solid #e2e8f0; }
+    .control-group { display: flex; flex-direction: column; gap: 6px; }
+    .control-group label { font-size: 0.78rem; font-weight: 700; color: #475569; text-transform: uppercase; }
+    .control-group input[type="range"] { width: 100%; accent-color: #2563eb; cursor: pointer; }
+    .control-group input[type="color"] { width: 100%; height: 36px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; cursor: pointer; padding: 2px; }
+    .control-group select { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; font-family: inherit; font-size: 0.9rem; font-weight: 600; color: #1e293b; outline: none; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 20px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 140px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-tool-grid { grid-template-columns: 1fr; gap: 20px; }
+      .controls-row { grid-template-columns: 1fr; }
+      .polygon-canvas-container { height: 260px; }
+      .f-textarea-field { height: 140px; font-size: 0.9rem; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>📐</span> SVG Polygon Maker</div>
+    
+    <div class="f-card">
+      <div class="f-tool-grid">
+        <div class="f-panel-box">
+          <label>Interactive Canvas Viewport (Click to Add Points)</label>
+          <div class="polygon-canvas-container" id="canvasContainer">
+            <svg id="svgPreview" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+              <polygon id="renderPolygon" points="200,50 350,300 50,300" fill="#2563eb" stroke="#0f172a" stroke-width="4"></polygon>
+              <g id="vertexHandles"></g>
+            </svg>
+          </div>
+          
+          <div class="controls-row">
+            <div class="control-group">
+              <label for="fillColorPicker">Fill Color</label>
+              <input type="color" id="fillColorPicker" value="#2563eb" oninput="updatePolygonAttributes()">
+            </div>
+            <div class="control-group">
+              <label for="strokeColorPicker">Stroke Color</label>
+              <input type="color" id="strokeColorPicker" value="#0f172a" oninput="updatePolygonAttributes()">
+            </div>
+            <div class="control-group">
+              <label for="strokeWidthSlider">Stroke Width: <span id="strokeWidthVal">4</span>px</label>
+              <input type="range" id="strokeWidthSlider" min="0" max="20" value="4" oninput="updatePolygonAttributes()">
+            </div>
+            <div class="control-group">
+              <label for="presetSelector">Preset Shapes</label>
+              <select id="presetSelector" onchange="loadPresetShape(this.value)">
+                <option value="triangle">Triangle</option>
+                <option value="square" selected>Square / Rectangle</option>
+                <option value="pentagon">Pentagon</option>
+                <option value="hexagon">Hexagon</option>
+                <option value="star">Starburst</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="svgCodeOutput">Generated Clean SVG Code</label>
+          <textarea id="svgCodeOutput" class="f-textarea-field" readonly placeholder="Awaiting polygon coordinate calculation..."></textarea>
+          
+          <div style="margin-top: 10px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+            <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Interactive Vector Engine Active:</span>
+            Click anywhere inside the left workspace canvas to append vertices instantly. Drag existing handles or use quick presets to shape customized mathematical polygons.
+          </div>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="resetPolygonVertices()">Reset Default</button>
+        <button class="f-btn f-btn-copy" id="copySvgBtn" onclick="copySvgCodeToClipboard()">📋 Copy SVG Code</button>
+        <button class="f-btn f-btn-clear" onclick="clearPolygonCanvas()">Clear All</button>
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Geometry of Scalable Vector Graphics: SVG Polygon Mathematics, XML Markup Structures, and Web Performance Optimization</h2>
+      <p class="seo-p">Scalable Vector Graphics (SVG) have revolutionized modern web design by replacing raster image formats like JPEG and PNG with crisp, resolution-independent vector shapes. Among the most versatile primitives in the SVG specification is the `&lt;polygon&gt;` element. By defining a closed shape made up of connected straight line segments, developers can create anything from simple UI badges and geometric backgrounds to complex data visualizations and responsive icons without increasing page load times or pixelating on high-density retina displays.</p>
+      <p class="seo-p">This comprehensive technical manual explores the mathematical foundations of vector polygons, analyzes the underlying XML markup specifications, reviews browser rendering pipelines, and details optimal workflows for generating production-ready vector assets directly within client-side browser environments.</p>
+
+      <div class="seo-callout">
+        <strong>The Vector Coordinate Principle:Unlike bitmap raster graphics that store color information for every individual pixel, SVG polygons store mathematical coordinates (`x,y` point pairs). This allows rendering engines to dynamically recalculate paths instantly across any viewport size or resolution scale.</strong>
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Syntax, Coordinate Spaces, and Rendering Attributes</h3>
+      <p class="seo-p">When raw polygon structures are processed by modern web browsers, the rendering engine relies on strict attributes to compute and paint shapes onto the DOM surface:</p>
+
+      <h4 class="seo-h3">1. The `points` Attribute Specification</h4>
+      <p class="seo-p">The core of any SVG polygon is its `points` attribute. This string consists of alternating horizontal (`x`) and vertical (`y`) coordinate pairs separated by commas and spaces (e.g., `points="100,50 200,150 50,150"`). The browser automatically connects the final coordinate pair back to the first point to form a fully closed shape.</p>
+
+      <h4 class="seo-h3">2. Styling via Fill and Stroke Properties</h4>
+      <p class="seo-p">Polygons support standard CSS presentation attributes such as `fill` (for interior color or gradients), `stroke` (for border color), and `stroke-width` (for border thickness). These properties can be styled inline within the SVG markup or controlled externally through global cascading stylesheets.</p>
+
+      <h4 class="seo-h3">3. ViewBox Scalability Mechanics</h4>
+      <p class="seo-p">By wrapping polygons inside an SVG container with a defined `viewBox` (e.g., `viewBox="0 0 400 400"`), the graphic scales fluidly to fit parent container elements while maintaining sharp, mathematically precise boundary lines.</p>
+
+      <h3>The Statutory Reference Matrix: Core SVG Polygon Attributes &amp; Properties</h3>
+      <p class="seo-p">Understanding the fundamental parameters that govern SVG polygon generation ensures robust cross-browser compatibility and clean asset management:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Attribute / Property</th>
+              <th>Data Type / Format</th>
+              <th>Default Value</th>
+              <th>Functional Description &amp; Browser Behavior</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>`points`</td>
+              <td>Coordinate List (`x,y`)</td>
+              <td>None (Required)</td>
+              <td>Defines the sequence of vertices connected by straight line segments to form the closed polygon shape.</td>
+            </tr>
+            <tr>
+              <td>`fill`</td>
+              <td>Color, Hex, RGB, URL</td>
+              <td>`black` (`#000000`)</td>
+              <td>Sets the interior background color or gradient fill of the enclosed polygon area.</td>
+            </tr>
+            <tr>
+              <td>`stroke`</td>
+              <td>Color, Hex, RGB</td>
+              <td>`none`</td>
+              <td>Determines the border color applied along the outer perimeter of the polygon path.</td>
+            </tr>
+            <tr>
+              <td>`stroke-width`</td>
+              <td>Length / Pixels</td>
+              <td>`1`</td>
+              <td>Specifies the thickness of the stroke border in user coordinate units.</td>
+            </tr>
+            <tr>
+              <td>`viewBox`</td>
+              <td>`min-x min-y width height`</td>
+              <td>None</td>
+              <td>Establishes the internal coordinate system and aspect ratio scaling behavior for the SVG container.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Core Diagnostic Segment</h3>
+
+      <h3>What is the primary difference between an SVG `&lt;polygon&gt;` and an SVG `&lt;path&gt;` element?</h3>
+      <p class="seo-p">An SVG `&lt;polygon&gt;` is specifically designed for closed shapes made of straight connected lines defined simply by coordinate pairs in the `points` attribute. In contrast, an SVG `&lt;path&gt;` is a universal drawing tool capable of rendering complex curves (bézier curves, arcs), open lines, and multi-segment shapes using specialized command letters like `M`, `L`, `C`, and `Z`.</p>
+
+      <h3>Can SVG polygons be animated using CSS or JavaScript?</h3>
+      <p class="seo-p">Yes! Because SVG elements exist as standard DOM nodes, you can easily animate fill colors, stroke widths, and even individual coordinate points in the `points` attribute using CSS transitions, keyframe animations, or JavaScript event listeners for interactive graphics.</p>
+
+      <h3>How does client-side polygon generation protect user data privacy?</h3>
+      <p class="seo-p">Texus Pro Tools executes all vector calculation and rendering routines entirely inside your web browser using native client-side JavaScript. No shape coordinates, color variables, or exported code payloads ever leave your device or pass through external servers.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Vector Asset Optimization</h3>
+      <p class="seo-p">To maintain optimal web performance, always strip unnecessary metadata, comments, and editor-specific attributes from your SVG code before embedding it in production templates. Utilizing lightweight geometric polygons instead of heavy raster images reduces page weight, improves load speeds, and ensures razor-sharp visual fidelity across every device screen.</p>
+      <p class="seo-p">Our Advanced SVG Polygon Maker suite automates coordinate plotting and real-time XML code generation instantly, providing an intuitive, high-performance workspace for all your web design and development projects.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    // Interactive SVG Polygon Maker Engine
+    let polygonPoints = [
+      {x: 200, y: 50},
+      {x: 350, y: 300},
+      {x: 50, y: 300}
+    ];
+
+    const canvasContainer = document.getElementById('canvasContainer');
+    const svgPreview = document.getElementById('svgPreview');
+    const renderPolygon = document.getElementById('renderPolygon');
+    const vertexHandles = document.getElementById('vertexHandles');
+    const svgCodeOutput = document.getElementById('svgCodeOutput');
+    const fillColorPicker = document.getElementById('fillColorPicker');
+    const strokeColorPicker = document.getElementById('strokeColorPicker');
+    const strokeWidthSlider = document.getElementById('strokeWidthSlider');
+    const strokeWidthVal = document.getElementById('strokeWidthVal');
+    const presetSelector = document.getElementById('presetSelector');
+
+    function renderPolygonWorkspace() {
+      // Format points string
+      const pointsStr = polygonPoints.map(p => `${Math.round(p.x)},${Math.round(p.y)}`).join(' ');
+      renderPolygon.setAttribute('points', pointsStr);
+
+      // Render interactive vertex handles
+      vertexHandles.innerHTML = '';
+      polygonPoints.forEach((p, index) => {
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', p.x);
+        circle.setAttribute('cy', p.y);
+        circle.setAttribute('r', '6');
+        circle.setAttribute('fill', '#ffffff');
+        circle.setAttribute('stroke', '#2563eb');
+        circle.setAttribute('stroke-width', '3');
+        circle.style.cursor = 'pointer';
+        
+        // Allow removing vertex on right click or double click
+        circle.addEventListener('dblclick', (e) => {
+          e.stopPropagation();
+          if (polygonPoints.length > 3) {
+            polygonPoints.splice(index, 1);
+            renderPolygonWorkspace();
+          } else {
+            alert('A polygon must maintain at least 3 vertices.');
+          }
+        });
+
+        vertexHandles.appendChild(circle);
+      });
+
+      // Update attributes
+      const fill = fillColorPicker.value;
+      const stroke = strokeColorPicker.value;
+      const sw = strokeWidthSlider.value;
+      strokeWidthVal.textContent = sw;
+
+      renderPolygon.setAttribute('fill', fill);
+      renderPolygon.setAttribute('stroke', stroke);
+      renderPolygon.setAttribute('stroke-width', sw);
+
+      // Generate clean SVG output code
+      const svgCode = `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">\n  <polygon points="${pointsStr}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />\n</svg>`;
+      svgCodeOutput.value = svgCode;
+    }
+
+    // Add point on canvas click
+    canvasContainer.addEventListener('click', (e) => {
+      const rect = svgPreview.getBoundingClientRect();
+      // Calculate coordinates relative to 400x400 viewBox
+      const scaleX = 400 / rect.width;
+      const scaleY = 400 / rect.height;
+      const x = (e.clientX - rect.left) * scaleX;
+      const y = (e.clientY - rect.top) * scaleY;
+
+      if (x >= 0 && x <= 400 && y >= 0 && y <= 400) {
+        polygonPoints.push({x: Math.round(x), y: Math.round(y)});
+        renderPolygonWorkspace();
+        presetSelector.value = ""; // Clear preset selection on custom edit
+      }
+    });
+
+    function updatePolygonAttributes() {
+      renderPolygonWorkspace();
+    }
+
+    function loadPresetShape(type) {
+      switch(type) {
+        case 'triangle':
+          polygonPoints = [{x: 200, y: 50}, {x: 350, y: 320}, {x: 50, y: 320}];
+          break;
+        case 'square':
+          polygonPoints = [{x: 80, y: 80}, {x: 320, y: 80}, {x: 320, y: 320}, {x: 80, y: 320}];
+          break;
+        case 'pentagon':
+          polygonPoints = [{x: 200, y: 50}, {x: 350, y: 150}, {x: 290, y: 320}, {x: 110, y: 320}, {x: 50, y: 150}];
+          break;
+        case 'hexagon':
+          polygonPoints = [{x: 200, y: 50}, {x: 340, y: 120}, {x: 340, y: 280}, {x: 200, y: 350}, {x: 60, y: 280}, {x: 60, y: 120}];
+          break;
+        case 'star':
+          polygonPoints = [{x: 200, y: 40}, {x: 247, y: 150}, {x: 365, y: 155}, {x: 272, y: 230}, {x: 305, y: 345}, {x: 200, y: 280}, {x: 95, y: 345}, {x: 128, y: 230}, {x: 35, y: 155}, {x: 153, y: 150}];
+          break;
+        default:
+          polygonPoints = [{x: 200, y: 50}, {x: 350, y: 300}, {x: 50, y: 300}];
+      }
+      renderPolygonWorkspace();
+    }
+
+    function resetPolygonVertices() {
+      presetSelector.value = "square";
+      loadPresetShape("square");
+      fillColorPicker.value = "#2563eb";
+      strokeColorPicker.value = "#0f172a";
+      strokeWidthSlider.value = 4;
+      renderPolygonWorkspace();
+    }
+
+    function clearPolygonCanvas() {
+      polygonPoints = [{x: 200, y: 200}];
+      renderPolygonWorkspace();
+    }
+
+    function copySvgCodeToClipboard() {
+      svgCodeOutput.select();
+      svgCodeOutput.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(svgCodeOutput.value).then(() => {
+        const btn = document.getElementById('copySvgBtn');
+        const originalText = btn.textContent;
+        btn.textContent = '✅ Copied Successfully!';
+        btn.style.background = '#dcfce7';
+        btn.style.color = '#166534';
+        btn.style.borderColor = '#bbf7d0';
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.style.background = '';
+          btn.style.color = '';
+          btn.style.borderColor = '';
+        }, 2000);
+      }).catch(err => {
+        console.error('Failed to copy text:', err);
+      });
+    }
+
+    // Initial render call on load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPresetShape('square');
+    });
+
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
