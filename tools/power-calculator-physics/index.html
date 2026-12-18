@@ -5,8 +5,8 @@
 crossorigin="anonymous"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Power Calculator Physics | Free Online Mechanical & Electrical Power Tool</title>
-  <meta name="description" content="Calculate mechanical work, electrical power, voltage, current, and energy consumption instantly with our free online Power Calculator Physics tool." />
+  <title>Power Calculator Physics | Free Mechanical & Electrical Power Tool</title>
+  <meta name="description" content="Calculate mechanical, electrical, and thermal power instantly with our free online Power Calculator Physics tool. Solve for Work, Energy, Voltage, Current, and Time." />
   
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/style.css">
@@ -19,11 +19,11 @@ crossorigin="anonymous"></script>
     "name": "Power Calculator Physics Pro",
     "operatingSystem": "Web",
     "applicationCategory": "EducationalApplication",
-    "description": "An advanced physics calculator to compute mechanical power, electrical power, work, energy transfer rates, and horsepower conversions instantly.",
+    "description": "An advanced physics calculator to compute mechanical, electrical, and thermal power parameters instantly with precision formulas.",
     "offers": {
       "@type": "Offer",
       "price": "0",
-      "priceCurrency": "INR"
+      "priceCurrency": "USD"
     }
   }
   </script>
@@ -41,26 +41,25 @@ crossorigin="anonymous"></script>
     /* WORKSPACE CORE CONTAINER CARD */
     .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
     
-    /* CALCULATOR SPECIFIC LAYOUT STYLES */
-    .f-mode-selector { display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap; }
-    .f-mode-btn { flex: 1; padding: 12px 16px; font-weight: 700; font-size: 0.9rem; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; color: #475569; cursor: pointer; transition: all 0.2s; text-align: center; }
-    .f-mode-btn.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    /* PHYSICS CALCULATOR LAYOUT */
+    .calc-mode-selector { display: flex; gap: 10px; margin-bottom: 25px; flex-wrap: wrap; }
+    .mode-tab { flex: 1; min-width: 140px; padding: 12px 16px; font-weight: 700; font-size: 0.9rem; text-align: center; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; color: #475569; cursor: pointer; transition: all 0.2s ease; }
+    .mode-tab.active { background: #2563eb; color: #ffffff; border-color: #2563eb; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); }
 
     .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
     .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
     .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
     
-    .f-input-field { width: 100%; height: 50px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 0 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-input-field { width: 100%; height: 50px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 0 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
     .f-input-field:focus { border-color: #2563eb; background: #ffffff; }
 
-    .f-select-field { width: 100%; height: 50px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 0 16px; font-size: 1rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; cursor: pointer; }
+    .f-select-field { width: 100%; height: 50px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 0 16px; font-size: 1rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; cursor: pointer; }
     .f-select-field:focus { border-color: #2563eb; background: #ffffff; }
 
-    .f-result-box { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 16px; padding: 20px; margin-top: 15px; display: flex; flex-direction: column; gap: 10px; }
-    .f-result-item { display: flex; justify-content: space-between; align-items: center; font-size: 1.05rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
-    .f-result-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .f-result-label { font-weight: 600; color: #475569; }
-    .f-result-value { font-weight: 800; color: #0f172a; font-family: 'Courier New', Courier, monospace; font-size: 1.2rem; }
+    .result-display-box { background: #f1f5f9; border: 2px solid #cbd5e1; border-radius: 16px; padding: 24px; text-align: center; margin-top: 20px; }
+    .result-display-box h4 { font-size: 0.85rem; text-transform: uppercase; color: #64748b; letter-spacing: 1px; margin: 0 0 8px 0; }
+    .result-value { font-size: 2.2rem; font-weight: 800; color: #0f172a; font-family: 'Courier New', Courier, monospace; margin: 0 0 6px 0; word-break: break-all; }
+    .result-unit { font-size: 1rem; color: #2563eb; font-weight: 700; }
 
     /* UTILITY ACTION CONTROL ROW STRIP */
     .f-action-strip { display: flex; gap: 12px; margin-top: 20px; }
@@ -98,8 +97,8 @@ crossorigin="anonymous"></script>
       .f-card { padding: 25px 20px; border-radius: 20px; }
       .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
       .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
-      .f-input-field, .f-select-field { height: 46px; font-size: 1rem; }
-      .f-mode-selector { flex-direction: column; gap: 8px; }
+      .calc-mode-selector { flex-direction: column; }
+      
       .f-action-strip { flex-direction: column; gap: 8px; }
       .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
       .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
@@ -118,348 +117,270 @@ crossorigin="anonymous"></script>
     <div class="f-heading"><span>⚡</span> Power Calculator Physics</div>
     
     <div class="f-card">
-      <div class="f-mode-selector">
-        <button class="f-mode-btn active" onclick="switchPowerMode('mechanical', this)">Mechanical Power (W = F·v / Work)</button>
-        <button class="f-mode-btn" onclick="switchPowerMode('electrical', this)">Electrical Power (P = V·I / Ohm's Law)</button>
-        <button class="f-mode-btn" onclick="switchPowerMode('energy', this)">Energy & Time (P = E / t)</button>
+      <div class="calc-mode-selector">
+        <button class="mode-tab active" onclick="switchCalcMode('workTime')">Work & Time</button>
+        <button class="mode-tab" onclick="switchCalcMode('forceVelocity')">Force & Velocity</button>
+        <button class="mode-tab" onclick="switchCalcMode('electrical')">Electrical (VI)</button>
+        <button class="mode-tab" onclick="switchCalcMode('ohmPower')">Ohm's Law (I²R)</button>
       </div>
 
-      <!-- MECHANICAL POWER PANEL -->
-      <div id="mechanicalPanel" class="power-calc-panel">
-        <div class="f-io-grid">
-          <div class="f-panel-box">
-            <label for="mechCalcType">Calculation Formula</label>
-            <select id="mechCalcType" class="f-select-field" onchange="toggleMechInputs()">
-              <option value="workTime">Power from Work & Time (P = W / t)</option>
-              <option value="forceVelocity">Power from Force & Velocity (P = F · v)</option>
-            </select>
-          </div>
-          <div class="f-panel-box" id="mechVar1Container">
-            <label id="mechLabel1" for="mechInput1">Work Done (Joules, J)</label>
-            <input type="number" id="mechInput1" class="f-input-field" placeholder="e.g. 500" value="500" oninput="calculatePower()">
-          </div>
-        </div>
-        <div class="f-io-grid">
-          <div class="f-panel-box" id="mechVar2Container">
-            <label id="mechLabel2" for="mechInput2">Time Interval (Seconds, s)</label>
-            <input type="number" id="mechInput2" class="f-input-field" placeholder="e.g. 10" value="10" oninput="calculatePower()">
-          </div>
-          <div class="f-panel-box">
-            <label for="mechUnit">Output Unit Preference</label>
-            <select id="mechUnit" class="f-select-field" onchange="calculatePower()">
-              <option value="watts">Watts (W)</option>
-              <option value="kilowatts">Kilowatts (kW)</option>
-              <option value="horsepower">Mechanical Horsepower (hp)</option>
-            </select>
-          </div>
-        </div>
+      <div id="calculatorInputsContainer">
+        <!-- Dynamically injected fields based on mode -->
       </div>
 
-      <!-- ELECTRICAL POWER PANEL -->
-      <div id="electricalPanel" class="power-calc-panel" style="display: none;">
-        <div class="f-io-grid">
-          <div class="f-panel-box">
-            <label for="elecCalcType">Electrical Parameters</label>
-            <select id="elecCalcType" class="f-select-field" onchange="toggleElecInputs()">
-              <option value="vi">Voltage & Current (P = V × I)</option>
-              <option value="i2r">Current & Resistance (P = I² × R)</option>
-              <option value="v2r">Voltage & Resistance (P = V² / R)</option>
-            </select>
-          </div>
-          <div class="f-panel-box" id="elecVar1Container">
-            <label id="elecLabel1" for="elecInput1">Voltage (Volts, V)</label>
-            <input type="number" id="elecInput1" class="f-input-field" placeholder="e.g. 120" value="120" oninput="calculatePower()">
-          </div>
-        </div>
-        <div class="f-io-grid">
-          <div class="f-panel-box" id="elecVar2Container">
-            <label id="elecLabel2" for="elecInput2">Current (Amperes, A)</label>
-            <input type="number" id="elecInput2" class="f-input-field" placeholder="e.g. 5" value="5" oninput="calculatePower()">
-          </div>
-          <div class="f-panel-box">
-            <label for="elecUnit">Power Output Unit</label>
-            <select id="elecUnit" class="f-select-field" onchange="calculatePower()">
-              <option value="watts">Watts (W)</option>
-              <option value="kilowatts">Kilowatts (kW)</option>
-              <option value="megawatts">Megawatts (MW)</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- ENERGY & TIME PANEL -->
-      <div id="energyPanel" class="power-calc-panel" style="display: none;">
-        <div class="f-io-grid">
-          <div class="f-panel-box">
-            <label for="energyInput">Total Energy Transferred (Joules / kWh)</label>
-            <input type="number" id="energyInput" class="f-input-field" placeholder="e.g. 3600000" value="3600000" oninput="calculatePower()">
-          </div>
-          <div class="f-panel-box">
-            <label for="energyUnit">Energy Unit Type</label>
-            <select id="energyUnit" class="f-select-field" onchange="calculatePower()">
-              <option value="joules">Joules (J)</option>
-              <option value="kwh">Kilowatt-hours (kWh)</option>
-              <option value="calories">Calories (cal)</option>
-            </select>
-          </div>
-        </div>
-        <div class="f-io-grid">
-          <div class="f-panel-box">
-            <label for="timeInput">Time Duration (Seconds)</label>
-            <input type="number" id="timeInput" class="f-input-field" placeholder="e.g. 3600" value="3600" oninput="calculatePower()">
-          </div>
-          <div class="f-panel-box">
-            <label for="energyOutputUnit">Result Unit Preference</label>
-            <select id="energyOutputUnit" class="f-select-field" onchange="calculatePower()">
-              <option value="watts">Watts (W)</option>
-              <option value="kilowatts">Kilowatts (kW)</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- RESULTS DISPLAY -->
-      <div class="f-result-box">
-        <div class="f-result-item">
-          <span class="f-result-label">Primary Power Output:</span>
-          <span class="f-result-value" id="primaryResult">50.00 W</span>
-        </div>
-        <div class="f-result-item">
-          <span class="f-result-label">Converted Equivalent:</span>
-          <span class="f-result-value" id="secondaryResult">0.0671 hp</span>
-        </div>
+      <div class="result-display-box">
+        <h4>Calculated Power Output</h4>
+        <div id="resultValue" class="result-value">0.00</div>
+        <div id="resultUnit" class="result-unit">Watts (W)</div>
       </div>
 
       <div class="f-action-strip">
-        <button class="f-btn f-btn-convert" onclick="calculatePower()">Compute Power</button>
+        <button class="f-btn f-btn-convert" onclick="calculatePower()">Calculate Power</button>
         <button class="f-btn f-btn-copy" id="copyResultBtn" onclick="copyPowerResult()">📋 Copy Result</button>
-        <button class="f-btn f-btn-clear" onclick="clearPowerWorkspace()">Clear</button>
+        <button class="f-btn f-btn-clear" onclick="clearCalculator()">Reset</button>
       </div>
       
       <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
-        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Real-Time Physics Calculation Verified:</span>
-        All formulas compute automatically as you modify variables. Supports mechanical work-time, force-velocity vector dot products, Ohm's law variations, and energy transfer conversions.
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Multi-Domain Physics Solver Active:</span>
+        Instantly computes mechanical work rates, constant force velocity vectors, DC circuit power dissipation, and Joule heating losses in real-time.
       </div>
     </div>
 
     <div class="seo-container">
-      <h2 class="seo-title">The Master Guide to Physics Power Calculations: Mechanics, Electrical Circuits, and Energy Transfer Rates</h2>
-      <p class="seo-p">In classical physics and electrical engineering, power is defined as the rate at which work is performed or energy is transferred, converted, or consumed over a specific unit of time. Whether you are analyzing industrial machinery torque ratings, designing household electrical circuit breakers, or solving theoretical mechanics homework problems, mastering the core mathematical formulas of power is essential for accurate scientific analysis.</p>
-      <p class="seo-p">This comprehensive reference guide explores the foundational equations governing mechanical and electrical power, analyzes unit conversions between Watts, Kilowatts, and Horsepower, reviews real-world applications across engineering disciplines, and demonstrates how to utilize our free interactive calculator for precise computations.</p>
+      <h2 class="seo-title">Mastering Power in Physics: Comprehensive Guide to Mechanical, Electrical, and Thermodynamic Energy Transfer Rates</h2>
+      <p class="seo-p">In classical mechanics and electrical engineering, power is defined as the rate at which work is performed or energy is transferred, converted, or consumed per unit of time. Whether you are analyzing the mechanical thrust of an accelerating vehicle, the electrical dissipation across a semiconductor resistor, or the thermal output of a thermodynamic system, mastering power equations is fundamental to scientific analysis and practical engineering design.</p>
+      <p class="seo-p">This professional physics calculator simplifies complex multidomain equations into an intuitive client-side interactive tool. Below, we explore the core theoretical principles, foundational mathematical formulas, real-world applications, and reference tables required to excel in physics problem-solving.</p>
 
       <div class="seo-callout">
-        <strong>The Fundamental Definition:</strong> Power ($P$) equals the derivative of energy ($E$) with respect to time ($t$). In standard SI units, 1 Watt of power corresponds to the expenditure of 1 Joule of energy per 1 second of elapsed time ($1 \text{ W} = 1 \text{ J/s}$).
+        <strong>The SI Unit Standard:</strong> Power is measured in Watts (W), named after the brilliant Scottish inventor James Watt. One Watt is precisely equivalent to one Joule of energy transferred per second ($1 \text{ W} = 1 \text{ J/s}$).
       </div>
 
-      <h3 class="seo-h2">1. Mechanical Power: Work, Force, and Velocity Relationships</h3>
-      <p class="seo-p">In mechanical physics, power measures how rapidly a physical system exerts force or accomplishes work. Depending on available experimental parameters, mechanical power is evaluated through two primary formulations:</p>
+      <h3 class="seo-h2">1. Mechanical Power: Work, Force, and Velocity</h3>
+      <p class="seo-p">In mechanical systems, power describes how rapidly force causes displacement or work is executed. There are two primary perspectives for evaluating mechanical power:</p>
 
-      <h4 class="seo-h3">A. Power from Work and Time ($P = W / t$)</h4>
-      <p class="seo-p">When a known amount of work ($W$ measured in Joules) is performed over a duration ($t$ measured in seconds), the average power output is calculated by dividing work by time. If a crane lifts a heavy steel beam performing $50,000\text{ J}$ of work in $10\text{ seconds}$, its average mechanical power output is $5,000\text{ Watts}$ (or $5\text{ kW}$).</p>
+      <h4 class="seo-h3">Work over Time ($P = W / t$)</h4>
+      <p class="seo-p">When a specific amount of work ($W$, measured in Joules) is completed across a duration of time ($t$, measured in seconds), the average power is calculated by dividing work by time. If an electric motor lifts a 500 kg piano up 10 meters in 20 seconds, the work done against gravity ($W = mgh$) equals $49,050 \text{ J}$, yielding a power output of $2,452.5 \text{ W}$.</p>
 
-      <h4 class="seo-h3">B. Power from Force and Velocity ($P = F \cdot v$)</h4>
-      <p class="seo-p">When an object moves at a constant velocity ($v$) under the influence of an applied force ($F$), power is equal to the scalar dot product of the force vector and the velocity vector. For linear motion where force and velocity align in the same direction, $P = F \cdot v$. This equation is frequently used in automotive engineering to determine engine traction power required to propel a vehicle up an incline at steady speed.</p>
+      <h4 class="seo-h3">Force times Velocity ($P = F \cdot v$)</h4>
+      <p class="seo-p">When an object moves with a constant velocity ($v$) under the influence of a parallel net force ($F$), power can be expressed instantaneously as the product of force and velocity. This formulation is widely used in automotive engineering to analyze engine torque and vehicular cruising performance.</p>
 
-      <h3 class="seo-h2">2. Electrical Power: Voltage, Current, and Resistance Dynamics</h3>
-      <p class="seo-p">In electrical engineering, power represents the rate at which electrical energy is transferred by an electric circuit. Combining Ohm's Law ($V = I \cdot R$) with the fundamental electrical power formula ($P = V \cdot I$) yields three equivalent ways to calculate power depending on available circuit parameters:</p>
+      <h3 class="seo-h2">2. Electrical Power: Voltage, Current, and Resistance</h3>
+      <p class="seo-p">Electrical power governs how electrical energy flows through circuits. Derived from Ohm's Law and fundamental electromagnetic principles, electrical power can be calculated using multiple combinations of Voltage ($V$), Current ($I$), and Resistance ($R$):</p>
       
       <ul class="seo-list">
-        <li><b>Voltage & Current ($P = V \cdot I$):</b> The standard power equation where $V$ is potential difference in Volts and $I$ is electric current in Amperes.</li>
-        <li><b>Current & Resistance ($P = I^2 \cdot R$):</b> Used when circuit current and load resistance ($R$ in Ohms) are known, highlighting Joule heating losses in conductors.</li>
-        <li><b>Voltage & Resistance ($P = V^2 / R$):</b> Essential for parallel circuit configurations where source voltage and component resistance are fixed.</li>
+        <li><b>Standard Power Equation ($P = V \cdot I$):</b> The product of electrical potential difference (Volts) and current flow (Amperes).</li>
+        <li><b>Joule Heating Law ($P = I^2 \cdot R$):</b> Calculates power dissipation across resistive elements when current and resistance are known.</li>
+        <li><b>Voltage-Resistance Ratio ($P = V^2 / R$):</b> Useful for evaluating power draw when circuit voltage and component resistance are constant.</li>
       </ul>
 
       <h3>Comprehensive Physics Power Formulas Reference Matrix</h3>
-      <p class="seo-p">The following table summarizes the key equations, variable symbols, SI units, and engineering applications utilized across physics and electrical engineering domains:</p>
+      <p class="seo-p">Review the standard physical equations and variable definitions utilized across mechanical and electrical engineering domains:</p>
 
       <div class="seo-table-container">
         <table class="seo-table">
           <thead>
             <tr>
-              <th>Domain Category</th>
-              <th>Calculation Scenario</th>
-              <th>Mathematical Formula</th>
-              <th>Variable Definitions</th>
+              <th>Physics Domain</th>
+              <th>Primary Formula</th>
+              <th>Variable Breakdown</th>
               <th>Standard SI Units</th>
+              <th>Engineering Application</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Mechanics</td>
-              <td>Work over Time</td>
-              <td>$P = \frac{W}{t}$</td>
-              <td>$W = \text{Work}, t = \text{Time}$</td>
+              <td>Mechanical Work Rate</td>
+              <td>`P = W / t`</td>
+              <td>`W` = Work, `t` = Time</td>
               <td>Watts (W), Joules (J), Seconds (s)</td>
+              <td>Lifting mechanisms, hoists, and industrial cranes.</td>
             </tr>
             <tr>
-              <td>Mechanics</td>
-              <td>Force & Velocity</td>
-              <td>$P = F \cdot v$</td>
-              <td>$F = \text{Force}, v = \text{Velocity}$</td>
-              <td>Newtons (N), Meters/sec (m/s)</td>
+              <td>Traction & Motion</td>
+              <td>`P = F * v`</td>
+              <td>`F` = Force, `v` = Velocity</td>
+              <td>Newtons (N), Meters/Sec (m/s)</td>
+              <td>Automotive acceleration and locomotive traction.</td>
             </tr>
             <tr>
-              <td>Electricity</td>
-              <td>Voltage & Current</td>
-              <td>$P = V \cdot I$</td>
-              <td>$V = \text{Voltage}, I = \text{Current}$</td>
+              <td>Direct Current (DC)</td>
+              <td>`P = V * I`</td>
+              <td>`V` = Voltage, `I` = Current</td>
               <td>Volts (V), Amperes (A)</td>
+              <td>Battery circuits, power supplies, and LED drivers.</td>
             </tr>
             <tr>
-              <td>Electricity</td>
-              <td>Current & Resistance</td>
-              <td>$P = I^2 \cdot R$</td>
-              <td>$I = \text{Current}, R = \text{Resistance}$</td>
+              <td>Resistive Dissipation</td>
+              <td>`P = I^2 * R`</td>
+              <td>`I` = Current, `R` = Resistance</td>
               <td>Amperes (A), Ohms ($\Omega$)</td>
-            </tr>
-            <tr>
-              <td>Thermodynamics</td>
-              <td>Energy Transfer Rate</td>
-              <td>$P = \frac{\Delta E}{\Delta t}$</td>
-              <td>$\Delta E = \text{Energy Change}, \Delta t = \text{Time}$</td>
-              <td>Joules (J), Seconds (s)</td>
+              <td>Heating elements, fuse ratings, and resistor sizing.</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Power Physics Insights</h3>
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Power Calculations</h3>
 
       <h3>What is the difference between energy and power?</h3>
-      <p class="seo-p">Energy is the total capacity to do work or cause a change (measured in Joules or Kilowatt-hours), whereas power is the rate at which that energy is used or transferred over time (measured in Watts). For example, a $100\text{W}$ lightbulb consumes $100\text{ Joules}$ of electrical energy every single second it remains illuminated.</p>
+      <p class="seo-p">Energy represents the total capacity to perform work or generate heat (measured in Joules or Kilowatt-hours). Power is the rate at which that energy is consumed or transferred over time (measured in Watts or Joules per second). A 100-watt lightbulb consumes 100 joules of electrical energy every single second it remains switched on.</p>
 
-      <h3>How do you convert mechanical horsepower to Watts?</h3>
-      <p class="seo-p">One mechanical horsepower (hp) is defined precisely as $745.699872\text{ Watts}$. To convert horsepower into kilowatts, multiply the horsepower value by $0.7457$. Conversely, to convert Watts to mechanical horsepower, divide the power in Watts by $745.7$.</p>
+      <h3>How do you convert horsepower (hp) into watts?</h3>
+      <p class="seo-p">In mechanical engineering, 1 mechanical horsepower is standardized as exactly 745.699872 Watts. To convert horsepower into watts, multiply your horsepower value by 745.7.</p>
 
-      <h3>Why do power transmission lines use extremely high voltages?</h3>
-      <p class="seo-p">Electrical power delivered is equal to Voltage times Current ($P = V \cdot I$). To transmit large amounts of power over long distances without severe resistive heating losses ($P_{\text{loss}} = I^2 \cdot R$), utility companies step up voltage to hundreds of thousands of volts, which drastically reduces current ($I$) and minimizes energy loss along transmission cables.</p>
+      <h3>Is this power calculator suitable for AC circuits?</h3>
+      <p class="seo-p">This calculator is primarily calibrated for DC (Direct Current) circuits and pure resistive AC circuits where the power factor equals 1.0 ($\cos\theta = 1$). For complex inductive or capacitive AC circuits, phase angles must be factored into apparent and reactive power calculations.</p>
 
-      <h3 class="seo-h2">Summary: Precision Physics Calculations Made Simple</h3>
-      <p class="seo-p">Calculating power accurately requires proper unit alignment and correct formula selection based on your physical parameters. Our online Power Calculator Physics tool streamlines this workflow by delivering instant conversions across mechanical, electrical, and thermal domains with absolute computational precision.</p>
+      <h3 class="seo-h2">Summary: Optimizing Physics Calculations Locally</h3>
+      <p class="seo-p">Accurate power computations eliminate costly engineering errors and deepen conceptual understanding in physics. By executing calculations directly in your browser without external server latency, our Power Calculator Physics tool guarantees high performance, complete data privacy, and immediate results for students and professionals alike.</p>
     </div>
   </main>
 
   <div id="site-footer"></div>
 
   <script type="text/javascript">
-    // APPLICATION INTERACTIVE LOGIC SCRIPT
-    let currentMode = 'mechanical';
+    let currentMode = 'workTime';
 
-    function switchPowerMode(mode, btnElement) {
-      currentMode = mode;
+    const calcModes = {
+      workTime: {
+        title: 'Work & Time Mode',
+        fields: [
+          { id: 'workInput', label: 'Work / Energy (Joules - J)', type: 'number', placeholder: 'e.g., 5000' },
+          { id: 'timeInput', label: 'Time Duration (Seconds - s)', type: 'number', placeholder: 'e.g., 10' }
+        ],
+        compute: (vals) => vals[0] / vals[1]
+      },
+      forceVelocity: {
+        title: 'Force & Velocity Mode',
+        fields: [
+          { id: 'forceInput', label: 'Force (Newtons - N)', type: 'number', placeholder: 'e.g., 250' },
+          { id: 'velocityInput', label: 'Velocity (Meters/second - m/s)', type: 'number', placeholder: 'e.g., 15' }
+        ],
+        compute: (vals) => vals[0] * vals[1]
+      },
+      electrical: {
+        title: 'Electrical Power (V & I) Mode',
+        fields: [
+          { id: 'voltageInput', label: 'Voltage (Volts - V)', type: 'number', placeholder: 'e.g., 120' },
+          { id: 'currentInput', label: 'Current (Amperes - A)', type: 'number', placeholder: 'e.g., 5' }
+        ],
+        compute: (vals) => vals[0] * vals[1]
+      },
+      ohmPower: {
+        title: 'Ohm’s Law Power (I²R) Mode',
+        fields: [
+          { id: 'currentOhmInput', label: 'Current (Amperes - A)', type: 'number', placeholder: 'e.g., 4' },
+          { id: 'resistanceInput', label: 'Resistance (Ohms - Ω)', type: 'number', placeholder: 'e.g., 10' }
+        ],
+        compute: (vals) => Math.pow(vals[0], 2) * vals[1]
+      }
+    };
+
+    function switchCalcMode(modeKey) {
+      currentMode = modeKey;
+      document.querySelectorAll('.mode-tab').forEach(tab => tab.classList.remove('active'));
+      event.target.classList.add('active');
+      renderCalculatorFields();
+      calculatePower();
+    }
+
+    function renderCalculatorFields() {
+      const container = document.getElementById('calculatorInputsContainer');
+      const modeData = calcModes[currentMode];
       
-      document.querySelectorAll('.f-mode-btn').forEach(btn => btn.classList.remove('active'));
-      btnElement.classList.add('active');
-
-      document.getElementById('mechanicalPanel').style.display = 'none';
-      document.getElementById('electricalPanel').style.display = 'none';
-      document.getElementById('energyPanel').style.display = 'none';
-
-      if (mode === 'mechanical') {
-        document.getElementById('mechanicalPanel').style.display = 'block';
-        toggleMechInputs();
-      } else if (mode === 'electrical') {
-        document.getElementById('electricalPanel').style.display = 'block';
-        toggleElecInputs();
-      } else if (mode === 'energy') {
-        document.getElementById('energyPanel').style.display = 'block';
-      }
-      calculatePower();
-    }
-
-    function toggleMechInputs() {
-      const type = document.getElementById('mechCalcType').value;
-      const label1 = document.getElementById('mechLabel1');
-      const label2 = document.getElementById('mechLabel2');
-      const input1 = document.getElementById('mechInput1');
-      const input2 = document.getElementById('mechInput2');
-
-      if (type === 'workTime') {
-        label1.innerText = 'Work Done (Joules, J)';
-        label2.innerText = 'Time Interval (Seconds, s)';
-        input1.value = input1.value || 500;
-        input2.value = input2.value || 10;
-      } else {
-        label1.innerText = 'Force Applied (Newtons, N)';
-        label2.innerText = 'Velocity (Meters/sec, m/s)';
-        input1.value = input1.value || 100;
-        input2.value = input2.value || 5;
-      }
-      calculatePower();
-    }
-
-    function toggleElecInputs() {
-      const type = document.getElementById('elecCalcType').value;
-      const label1 = document.getElementById('elecLabel1');
-      const label2 = document.getElementById('elecLabel2');
-      const input1 = document.getElementById('elecInput1');
-      const input2 = document.getElementById('elecInput2');
-
-      if (type === 'vi') {
-        label1.innerText = 'Voltage (Volts, V)';
-        label2.innerText = 'Current (Amperes, A)';
-        input1.value = input1.value || 120;
-        input2.value = input2.value || 5;
-      } else if (type === 'i2r') {
-        label1.innerText = 'Current (Amperes, A)';
-        label2.innerText = 'Resistance (Ohms, Ω)';
-        input1.value = input1.value || 10;
-        input2.value = input2.value || 8;
-      } else if (type === 'v2r') {
-        label1.innerText = 'Voltage (Volts, V)';
-        label2.innerText = 'Resistance (Ohms, Ω)';
-        input1.value = input1.value || 240;
-        input2.value = input2.value || 20;
-      }
-      calculatePower();
+      let html = '<div class="f-io-grid">';
+      modeData.fields.forEach((f, index) => {
+        html += `
+          <div class="f-panel-box">
+            <label for="${f.id}">${f.label}</label>
+            <input type="${f.type}" id="${f.id}" class="f-input-field" placeholder="${f.placeholder}" oninput="calculatePower()">
+          </div>
+        `;
+      });
+      html += '</div>';
+      container.innerHTML = html;
     }
 
     function calculatePower() {
-      let powerWatts = 0;
+      const modeData = calcModes[currentMode];
+      const vals = modeData.fields.map(f => parseFloat(document.getElementById(f.id).value));
 
-      if (currentMode === 'mechanical') {
-        const type = document.getElementById('mechCalcType').value;
-        const val1 = parseFloat(document.getElementById('mechInput1').value) || 0;
-        const val2 = parseFloat(document.getElementById('mechInput2').value) || 0;
-        const unit = document.getElementById('mechUnit').value;
+      const resultBox = document.getElementById('resultValue');
+      const resultUnit = document.getElementById('resultUnit');
 
-        if (type === 'workTime') {
-          if (val2 > 0) powerWatts = val1 / val2;
-        } else {
-          powerWatts = val1 * val2;
-        }
+      if (vals.some(v => isNaN(v))) {
+        resultBox.textContent = '0.00';
+        resultUnit.textContent = 'Watts (W)';
+        return;
+      }
 
-        let primaryVal = powerWatts;
-        let primaryUnitStr = 'W';
-        if (unit === 'kilowatts') {
-          primaryVal = powerWatts / 1000;
-          primaryUnitStr = 'kW';
-        } else if (unit === 'horsepower') {
-          primaryVal = powerWatts / 745.699872;
-          primaryUnitStr = 'hp';
-        }
+      if (currentMode === 'workTime' && vals[1] === 0) {
+        resultBox.textContent = 'Error (t=0)';
+        resultUnit.textContent = 'Division by zero';
+        return;
+      }
 
-        const hpVal = powerWatts / 745.699872;
-        const kwVal = powerWatts / 1000;
+      let powerWatts = modeData.compute(vals);
 
-        document.getElementById('primaryResult').innerText = `${primaryVal.toFixed(4)} ${primaryUnitStr}`;
-        document.getElementById('secondaryResult').innerText = `${kwVal.toFixed(4)} kW (${hpVal.toFixed(4)} hp)`;
+      if (isNaN(powerWatts) || !isFinite(powerWatts)) {
+        resultBox.textContent = '0.00';
+        resultUnit.textContent = 'Watts (W)';
+        return;
+      }
 
-      } else if (currentMode === 'electrical') {
-        const type = document.getElementById('elecCalcType').value;
-        const val1 = parseFloat(document.getElementById('elecInput1').value) || 0;
-        const val2 = parseFloat(document.getElementById('elecInput2').value) || 0;
-        const unit = document.getElementById('elecUnit').value;
+      // Format output with appropriate unit scale
+      if (Math.abs(powerWatts) >= 1e6) {
+        resultBox.textContent = (powerWatts / 1e6).toLocaleString(undefined, {maximumFractionDigits: 4});
+        resultUnit.textContent = 'Megawatts (MW)';
+      } else if (Math.abs(powerWatts) >= 1000) {
+        resultBox.textContent = (powerWatts / 1000).toLocaleString(undefined, {maximumFractionDigits: 4});
+        resultUnit.textContent = 'Kilowatts (kW)';
+      } else {
+        resultBox.textContent = powerWatts.toLocaleString(undefined, {maximumFractionDigits: 4});
+        resultUnit.textContent = 'Watts (W)';
+      }
+    }
 
-        if (type === 'vi') {
-          powerWatts = val1 * val2;
-        } else if (type === 'i2r') {
-          powerWatts = (val1 * val1) * val2;
-        } else if (type === 'v2r') {
-          if (val2 > 0) powerWatts = (val1 * val1) / val2;
-        }
+    function clearCalculator() {
+      calcModes[currentMode].fields.forEach(f => {
+        const el = document.getElementById(f.id);
+        if (el) el.value = '';
+      });
+      calculatePower();
+    }
 
-        let primaryVal = powerWatts;
-        let primaryUnitStr = 'W';
-        if (unit === 'kilowatts') {
-          primaryVal = powerWatts / 100
+    function copyPowerResult() {
+      const val = document.getElementById('resultValue').textContent;
+      const unit = document.getElementById('resultUnit').textContent;
+      const textToCopy = `${val} ${unit}`;
+      
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const btn = document.getElementById('copyResultBtn');
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => { btn.textContent = '📋 Copy Result'; }, 2000);
+      }).catch(err => {
+        console.error('Failed to copy text: ', err);
+      });
+    }
+
+    // Initialize default view on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCalculatorFields();
+    });
+
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
