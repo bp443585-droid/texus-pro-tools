@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Guitar Chord Chart Finder | Interactive Chord Diagrams & Fretboard Tool</title>
+  <meta name="description" content="Explore an interactive guitar chord chart finder. Instantly view chord diagrams, finger placements, alternate voicings, and guitar theory variations online." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/guitar-chord-chart-finder/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Guitar Chord Chart Finder Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "MusicApplication",
+    "description": "An interactive fretboard and chord charting tool providing instant fingerings, diagrams, and voicing variations for guitarists.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* CHORD FINDER INTERACTIVE CONTROLS */
+    .chord-controls-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 25px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    .f-select-field { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 14px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; cursor: pointer; }
+    .f-select-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    /* CHORD DISPLAY WORKSPACE */
+    .chord-display-area { display: grid; grid-template-columns: 320px 1fr; gap: 30px; align-items: start; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 20px; padding: 30px; box-sizing: border-box; }
+    
+    .chord-diagram-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 25px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+    .chord-title-display { font-size: 1.8rem; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+    .chord-subtitle-display { font-size: 0.9rem; color: #64748b; font-weight: 600; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    /* SVG FRETBOARD CHART STYLING */
+    .chord-svg-container { width: 100%; max-width: 220px; margin: 0 auto; }
+    .fretboard-svg { width: 100%; height: auto; display: block; }
+    
+    /* CHORD DETAILS & NOTES PANEL */
+    .chord-info-panel { display: flex; flex-direction: column; gap: 16px; }
+    .info-block { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; }
+    .info-block h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; color: #475569; margin: 0 0 8px 0; font-weight: 700; }
+    .info-block p { font-size: 1.05rem; color: #0f172a; font-weight: 600; margin: 0; }
+    .notes-pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .note-pill { background: #eff6ff; border: 1px solid #bfdbfe; color: #1d4ed8; padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 25px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+      .chord-display-area { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .chord-controls-grid { grid-template-columns: 1fr; gap: 12px; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🎸</span> Guitar Chord Chart Finder</div>
+    
+    <div class="f-card">
+      <div class="chord-controls-grid">
+        <div class="f-panel-box">
+          <label for="chordRoot">Root Note</label>
+          <select id="chordRoot" class="f-select-field" onchange="updateChordFinder()">
+            <option value="C">C</option>
+            <option value="C#">C# / Db</option>
+            <option value="D">D</option>
+            <option value="D#">D# / Eb</option>
+            <option value="E" selected>E</option>
+            <option value="F">F</option>
+            <option value="F#">F# / Gb</option>
+            <option value="G">G</option>
+            <option value="G#">G# / Ab</option>
+            <option value="A">A</option>
+            <option value="A#">A# / Bb</option>
+            <option value="B">B</option>
+          </select>
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="chordType">Chord Quality</label>
+          <select id="chordType" class="f-select-field" onchange="updateChordFinder()">
+            <option value="maj" selected>Major (M)</option>
+            <option value="min">Minor (m)</option>
+            <option value="7">Dominant 7th (7)</option>
+            <option value="maj7">Major 7th (maj7)</option>
+            <option value="min7">Minor 7th (m7)</option>
+            <option value="sus4">Suspended 4th (sus4)</option>
+            <option value="add9">Added 9th (add9)</option>
+            <option value="dim">Diminished (dim)</option>
+          </select>
+        </div>
+
+        <div class="f-panel-box">
+          <label for="chordPosition">Position / Voicing</label>
+          <select id="chordPosition" class="f-select-field" onchange="updateChordFinder()">
+            <option value="1" selected>Open Position 1</option>
+            <option value="2">Movable Shape 2</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="chord-display-area">
+        <div class="chord-diagram-card">
+          <div class="chord-title-display" id="displayChordName">E Major</div>
+          <div class="chord-subtitle-display" id="displayChordSub">Standard Tuning</div>
+          
+          <div class="chord-svg-container" id="svgContainer">
+            <!-- Dynamic SVG Fretboard injected via JS -->
+          </div>
+        </div>
+
+        <div class="chord-info-panel">
+          <div class="info-block">
+            <h4>String Fingerings (E A D G B e)</h4>
+            <p id="displayFingerings">0 - 2 - 2 - 1 - 0 - 0</p>
+          </div>
+          
+          <div class="info-block">
+            <h4>Interval Formulas & Notes</h4>
+            <div class="notes-pill-row" id="displayNotesPills">
+              <span class="note-pill">Root: E</span>
+              <span class="note-pill">3rd: G#</span>
+              <span class="note-pill">5th: B</span>
+            </div>
+          </div>
+
+          <div class="info-block">
+            <h4>Playing Tips & Description</h4>
+            <p id="displayChordTip" style="font-size: 0.95rem; font-weight: 400; color: #475569; line-height: 1.5;">
+              The E Major open chord is one of the most resonant chords on the guitar. Use the tips of your fingers to press down cleanly behind the frets so all 6 strings ring clearly without buzzing.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="randomizeChord()">🎲 Random Chord Explorer</button>
+        <button class="f-btn f-btn-copy" onclick="copyChordDetails()">📋 Copy Chord Specification</button>
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering Guitar Chords: The Comprehensive Guide to Fretboard Diagrams, Chord Formulas, and Voicing Variations</h2>
+      <p class="seo-p">Navigating the guitar fretboard requires more than memorizing static shape patterns—it demands an intuitive understanding of interval formulas, harmonic construction, and physical hand mechanics. Whether you are strumming rhythm accompaniment around acoustic campfire circles or constructing complex jazz voice leading loops across extended fretboard registers, mastering chord charts accelerates your musical fluency exponentially.</p>
+      <p class="seo-p">This extensive reference manual explores the underlying mechanics of guitar chord charts, examines major and minor scale triad structures, breaks down open versus movable barre positions, and provides actionable guidelines for building your personal chord vocabulary natively.</p>
+
+      <div class="seo-callout">
+        <strong>The Anatomy of a Fretboard Grid:</strong> Vertical lines represent the six strings (from thick Low E on the left to thin High E on the right), while horizontal lines delineate metal fret wires. An 'X' above a string indicates it should be muted or skipped, while an 'O' denotes an open un-fretted string.
+      </div>
+
+      <h3 class="seo-h2">The Technical Core: Chord Construction and Interval Formulas</h3>
+      <p class="seo-p">Every chord in Western music derives from mathematical distance relationships calculated from a foundational root note. Understanding these interval formulas unlocks the entire fretboard:</p>
+
+      <h4 class="seo-h3">1. Major Triads (Root, Major 3rd, Perfect 5th)</h4>
+      <p class="seo-p">The major chord sounds bright, stable, and resonant. Formed by taking the 1st, 3rd, and 5th degrees of a major scale, chords like C Major (C-E-G) or E Major (E-G#-B) form the emotional bedrock of pop, rock, and folk compositions.</p>
+
+      <h4 class="seo-h3">2. Minor Triads (Root, Minor 3rd, Perfect 5th)</h4>
+      <p class="seo-p">By lowering the third scale degree by one semitone (half step), the major triad transforms into a minor chord. Minor chords (e.g., A minor: A-C-E) evoke introspective, melancholy, or dramatic moods.</p>
+
+      <h4 class="seo-h3">3. Dominant and Extended Chords</h4>
+      <p class="seo-p">Adding a minor seventh interval to a major triad creates a dominant 7th chord (e.g., G7: G-B-D-F), which introduces harmonic tension that naturally resolves back to the tonic chord.</p>
+
+      <h3>The Statutory Reference Matrix: Common Open Chord Structures</h3>
+      <p class="seo-p">Review this summary of foundational open chord shapes to verify fingerings and understand string relationships across standard E-A-D-G-B-E tuning:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Chord Name</th>
+              <th>Quality Class</th>
+              <th>String Fingering (Low to High E)</th>
+              <th>Component Notes</th>
+              <th>Acoustic Character & Usage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>C Major</td>
+              <td>Major Triad</td>
+              <td>X - 3 - 2 - 0 - 1 - 0</td>
+              <td>C, E, G</td>
+              <td>Bright, forward-moving chord foundational in acoustic singer-songwriter arrangements.</td>
+            </tr>
+            <tr>
+              <td>A Minor</td>
+              <td>Minor Triad</td>
+              <td>X - 0 - 2 - 2 - 1 - 0</td>
+              <td>A, C, E</td>
+              <td>Melancholic and warm; pairs perfectly with C major in standard key progressions.</td>
+            </tr>
+            <tr>
+              <td>G Major</td>
+              <td>Major Triad</td>
+              <td>3 - 2 - 0 - 0 - 3 - 3</td>
+              <td>G, B, D</td>
+              <td>Rich, full-frequency chord utilizing both outer G strings for maximum resonance.</td>
+            </tr>
+            <tr>
+              <td>E Minor</td>
+              <td>Minor Triad</td>
+              <td>0 - 2 - 2 - 0 - 0 - 0</td>
+              <td>E, G, B</td>
+              <td>Dark and sweeping; incredibly easy fingering using only two adjacent fingers.</td>
+            </tr>
+            <tr>
+              <td>D Major</td>
+              <td>Major Triad</td>
+              <td>X - X - 0 - 2 - 3 - 2</td>
+              <td>D, F#, A</td>
+              <td>Sparkling upper-register triad ideal for driving rhythmic rock and folk strumming patterns.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Guitar Chord Guide</h3>
+
+      <h3>What is the difference between open chords and barre chords?</h3>
+      <p class="seo-p">Open chords utilize open (un-fretted) strings combined with finger positions clustered near the guitar nut (frets 1 to 3). Barre chords require your index finger to press down across multiple strings simultaneously acting as a movable "nut," allowing you to slide the exact same shape up and down the neck to play chords in any key.</p>
+
+      <h3>How can I prevent my fingers from accidentally muting adjacent strings?</h3>
+      <p class="seo-p">String buzzing or muting usually stems from improper finger curvature. Ensure you press down right behind the metal fret wire using the absolute tips of your fingers rather than the flat pads, keeping your wrist arched away from the fretboard.</p>
+
+      <h3>Why are certain strings marked with an 'X' in chord charts?</h3>
+      <p class="seo-p">An 'X' indicates that the string should not be played or must be muted (often using the underside of an adjacent fretting finger or lightly touching it with your thumb). Strumming muted strings keeps complex chord voicings clean and prevents clashing bass notes.</p>
+
+      <h3 class="seo-h2">Summary: Strategic Best Practices for Guitar Chord Mastery</h3>
+      <p class="seo-p">To accelerate your guitar proficiency, practice transitioning between open chord families with a metronome, learn the CAGED system to connect movable shapes across the neck, and study interval formulas to understand how chord progressions function theoretically.</p>
+      <p class="seo-p">Our interactive Guitar Chord Chart Finder streamlines your practice routine, providing instant visual fingerings and harmonic breakdowns for any chord instantly across all devices.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+
+    // CHORD DATABASE & RENDERER LOGIC
+    const chordDatabase = {
+      "C_maj_1": { name: "C Major", sub: "Open Position", fingering: "X - 3 - 2 - 0 - 1 - 0", notes: ["Root: C", "3rd: E", "5th: G"], tip: "A classic open chord. Keep your ring finger firmly on the 3rd fret of the A string for a rich bass foundation.", frets: [-1, 3, 2, 0, 1, 0], baseFret: 1 },
+      "C_maj_2": { name: "C Major (Barre)", sub: "A-Shape Barre (3rd Fret)", fingering: "X - 3 - 5 - 5 - 5 - 3", notes: ["Root: C", "3rd: E", "5th: G"], tip: "Barre the 3rd fret from the A string down with your index finger, and cluster fingers 2, 3, 4 on the 5th fret.", frets: [-1, 3, 5, 5, 5, 3], baseFret: 3 },
+      "C_min_1": { name: "C Minor", sub: "Open / Muted Position", fingering: "X - 3 - 5 - 5 - 4 - 3", notes: ["Root: C", "m3rd: Eb", "5th: G"], tip: "A movable minor voicing rooted on the A string. Ensure your index finger maintains firm pressure across the 3rd fret.", frets: [-1, 3, 5, 5, 4, 3], baseFret: 3 },
+      "C_min_2": { name: "C Minor (E-Shape)", sub: "8th Fret Barre", fingering: "8 - 10 - 10 - 8 - 8 - 8", notes: ["Root: C", "m3rd: Eb", "5th: G"], tip: "Full 6-string barre chord rooted on the low E string at the 8th fret.", frets: [8, 10, 10, 8, 8, 8], baseFret: 8 },
+      "C_7_1": { name: "C Dominant 7th", sub: "Open Position", fingering: "X - 3 - 2 - 3 - 1 - 0", notes: ["Root: C", "3rd: E", "5th: G", "b7: Bb"], tip: "Adds a bluesy seventh interval to C Major. Notice the open high E string ringing freely.", frets: [-1, 3, 2, 3, 1, 0], baseFret: 1 },
+      "C_7_2": { name: "C Dominant 7th (Barre)", sub: "A-Shape 3rd Fret", fingering: "X - 3 - 5 - 3 - 5 - 3", notes: ["Root: C", "3rd: E", "5th: G", "b7: Bb"], tip: "Movable dominant 7th shape anchored on the 3rd fret of the A string.", frets: [-1, 3, 5, 3, 5, 3], baseFret: 3 },
+      "C_maj7_1": { name: "C Major 7th", sub: "Open Position", fingering: "X - 3 - 2 - 0 - 0 - 0", notes: ["Root: C", "3rd: E", "5th: G", "7th: B"], tip: "A lush, dreamy jazz and acoustic chord featuring open middle strings.", frets: [-1, 3, 2, 0, 0, 0], baseFret: 1 },
+      "C_maj7_2": { name: "C Major 7th (Barre)", sub: "8th Fret E-Shape", fingering: "8 - X - 9 - 9 - 8 - X", notes: ["Root: C", "3rd: E", "5th: G", "7th: B"], tip: "Sophisticated voicing omitting outer strings for precise jazz accompaniment.", frets: [8, -1, 9, 9, 8, -1], baseFret: 8 },
+      "C_min7_1": { name: "C Minor 7th", sub: "3rd Fret A-Shape", fingering: "X - 3 - 5 - 3 - 4 - 3", notes: ["Root: C", "m3rd: Eb", "5th: G", "b7: Bb"], tip: "Essential funk and jazz minor 7th voicing. Mute the high E string with the underside of your ring finger.", frets: [-1, 3, 5, 3, 4, 3], baseFret: 3 },
+      "C_min7_2": { name: "C Minor 7th (E-Shape)", sub: "8th Fret", fingering: "8 - 10 - 8 - 8 - 8 - 8", notes: ["Root: C", "m3rd: Eb", "5th: G", "b7: Bb"], tip: "Full barre chord variant providing deep rhythmic punch.", frets: [8, 10, 8, 8, 8, 8], baseFret: 8 },
+      "C_sus4_1": { name: "C Suspended 4th", sub: "Open Position", fingering: "X - 3 - 3 - 0 - 1 - 1", notes: ["Root: C", "4th: F", "5th: G"], tip: "Resolves beautifully back to standard C Major by lifting your pinky.", frets: [-1, 3, 3, 0, 1, 1], baseFret: 1 },
+      "C_sus4_2": { name: "C Suspended 4th", sub: "3rd Fret A-Shape", fingering: "X - 3 - 5 - 5 - 6 - 3", notes: ["Root: C", "4th: F", "5th: G"], tip: "Movable sus4 shape ideal for rock build-ups.", frets: [-1, 3, 5, 5, 6, 3], baseFret: 3 },
+      "C_add9_1": { name: "C Added 9th", sub: "Open Position", fingering: "X - 3 - 2 - 0 - 3 - 0", notes: ["Root: C", "3rd: E", "5th: G", "9th: D"], tip: "Adds an open high E string for a sparkling pop-rock texture.", frets: [-1, 3, 2, 0, 3, 0], baseFret: 1 },
+      "C_add9_2": { name: "C Added 9th", sub: "3rd Fret", fingering: "X - 3 - 5 - 5 - 3 - 3", notes: ["Root: C", "3rd: E", "5th: G", "9th: D"], tip: "Movable add9 voicing with wonderful bell-like clarity.", frets: [-1, 3, 5, 5, 3, 3], baseFret: 3 },
+      "C_dim_1": { name: "C Diminished", sub: "Open Position", fingering: "X - 3 - 4 - 2 - 4 - X", notes: ["Root: C", "m3rd: Eb", "b5: Gb"], tip: "Tense, unstable harmonic chord often used as a passing passing chord.", frets: [-1, 3, 4, 2, 4, -1], baseFret: 2 },
+      "C_dim_2": { name: "C Diminished 7th", sub: "3rd Fret Symmetrical", fingering: "X - 3 - 4 - 2 - 4 - 2", notes: ["Root: C", "m3rd: Eb", "b5: Gb", "bb7: Bbb"], tip: "Symmetrical diminished structure sliding easily across minor 3rd intervals.", frets: [-1, 3, 4, 2, 4, 2], baseFret: 2 },
+
+      // E Major Default
+      "E_maj_1": { name: "E Major", sub: "Open Position", fingering: "0 - 2 - 2 - 1 - 0 - 0", notes: ["Root: E", "3rd: G#", "5th: B"], tip: "The E Major open chord is one of the most resonant chords on the guitar. Use the tips of your fingers to press down cleanly.", frets: [0, 2, 2, 1, 0, 0], baseFret: 1 },
+      "E_maj_2": { name: "E Major (Barre)", sub: "7th Fret A-Shape", fingering: "X - 7 - 9 - 9 - 9 - 7", notes: ["Root: E", "3rd: G#", "5th: B"], tip: "Movable barre shape rooted on the A string at the 7th fret.", frets: [-1, 7, 9, 9, 9, 7], baseFret: 7 },
+      "E_min_1": { name: "E Minor", sub: "Open Position", fingering: "0 - 2 - 2 - 0 - 0 - 0", notes: ["Root: E", "m3rd: G", "5th: B"],
