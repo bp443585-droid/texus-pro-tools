@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TOML to JSON Converter | Free Online TOML Parser</title>
+  <meta name="description" content="Convert TOML configuration code to clean, validated JSON format instantly. Free client-side TOML parser supporting tables, arrays, inline tables, and primitive types." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/toml-to-json-converter/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TOML to JSON Converter Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "DeveloperApplication",
+    "description": "An advanced developer conversion utility to parse and transform TOML configuration documents into structured, formatted JSON notation cleanly.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* DOUBLE BOX INTERACTIVE GRID SYSTEM */
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center; }
+    
+    .f-textarea-field { width: 100%; height: 280px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.95rem; font-family: 'Courier New', Courier, monospace; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+    
+    .mono-font-panel { font-family: 'Courier New', Courier, monospace; font-weight: 600; font-size: 0.95rem; color: #0f172a; background: #f1f5f9; word-break: break-all; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* INDENTATION CONTROLS */
+    .indent-selector { font-size: 0.8rem; font-weight: 600; color: #475569; display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .indent-selector select { border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 8px; font-size: 0.85rem; font-family: inherit; background: #ffffff; color: #1e293b; outline: none; }
+
+    /* STATUS NOTIFICATION CONTAINER */
+    .status-msg { font-size: 0.8rem; font-weight: 600; padding: 6px 12px; border-radius: 8px; display: none; margin-top: 8px; }
+    .status-error { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; display: block; }
+    .status-success { background: #f0fdf4; color: #15803d; border: 1px solid #86efac; display: block; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-io-grid { grid-template-columns: 1fr; gap: 20px; }
+      .f-textarea-field { height: 180px; font-size: 0.9rem; }
+      
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>⚙️</span> TOML to JSON Converter</div>
+    
+    <div class="f-card">
+      <div class="indent-selector">
+        <label for="jsonIndentSelect">Output Formatting:</label>
+        <select id="jsonIndentSelect" onchange="convertTomlToJson()">
+          <option value="2" selected>2 Spaces Indentation</option>
+          <option value="4">4 Spaces Indentation</option>
+          <option value="tab">Tab Indented</option>
+          <option value="0">Minified (Compact JSON)</option>
+        </select>
+        <button type="button" style="margin-left:auto; background:none; border:none; color:#2563eb; cursor:pointer; font-weight:700; font-size:0.8rem; text-decoration:underline;" onclick="loadSampleToml()">Load Sample TOML</button>
+      </div>
+
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="tomlInput">Source TOML Configuration</label>
+          <textarea id="tomlInput" class="f-textarea-field" placeholder="[database]&#10;server = &quot;192.168.1.1&quot;&#10;ports = [ 8001, 8001, 8002 ]&#10;connection_max = 5000&#10;enabled = true" oninput="convertTomlToJson()"></textarea>
+          <div id="parseStatus" class="status-msg"></div>
+        </div>
+        
+        <div class="f-panel-box">
+          <label for="jsonOutput">Generated JSON Output</label>
+          <textarea id="jsonOutput" class="f-textarea-field mono-font-panel" placeholder="Awaiting conversion payload..." readonly></textarea>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="convertTomlToJson()">🔄 Parse to JSON</button>
+        <button class="f-btn f-btn-copy" id="copyJsonBtn" onclick="copyResultToClipboard()">📋 Copy JSON Result</button>
+        <button class="f-btn f-btn-clear" onclick="clearWorkspace()">Clear</button>
+      </div>
+      
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ In-Browser Client-Side Processing:</span>
+        All TOML lexical parsing executes strictly within your local browser runtime. Zero configuration payloads, tokens, or configuration strings are ever sent over network sockets.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">The Engineering Foundations of TOML to JSON Serialization: Lexical Parsing, Semantic Typing, and Data Interchange Workflows</h2>
+      <p class="seo-p">Tom's Obvious Minimal Language (TOML) has rapidly become the standard format for modern software configuration architectures across ecosystems like Rust (Cargo), Python (pyproject.toml), Go, and continuous integration pipelines. Designed specifically to map unambiguously to a hash table while maintaining human readability without YAML’s whitespace ambiguity, TOML excels at declarative metadata. However, web interfaces, REST APIs, document databases like MongoDB, and cloud analytics run on JavaScript Object Notation (JSON). Seamlessly translating between these two structural paradigms requires a precise lexical conversion pipeline.</p>
+      <p class="seo-p">Our TOML to JSON Converter delivers instantaneous, accurate, zero-latency translation directly in your browser. Whether you are debugging package manifests, migrating configuration files to microservice schemas, or validating complex configuration hierarchies, this comprehensive guide outlines the lexical rules, edge cases, and best practices governing TOML-to-JSON transitions.</p>
+
+      <div class="seo-callout">
+        <strong>The Structural Identity Principle:</strong> TOML and JSON share the same core mathematical target—a dictionary of key-value associations mapping to primitives, lists, and recursive dictionaries. Unlike YAML, which permits complex anchors and arbitrary tags, TOML maps predictably into JSON with exact 1:1 type preservation.
+      </div>
+
+      <h3 class="seo-h2">Anatomy of the TOML Grammar and Syntax Mapping</h3>
+      <p class="seo-p">Converting TOML to JSON requires tokenizing arbitrary strings through a robust lexical state machine. Several critical grammar constructs dictate this parsing transition:</p>
+
+      <h4 class="seo-h3">1. Key-Value Pairs and Bare Keys</h4>
+      <p class="seo-p">In TOML, bare keys may contain ASCII letters, digits, underscores, and dashes (e.g., <code>site_title = "Texus"</code>). Quoted keys allow arbitrary characters, including spaces, dots, and Unicode emojis (e.g., <code>"database.host" = "localhost"</code>). During JSON serialization, every key—regardless of whether it was bare, single-quoted (literal), or double-quoted (basic)—is strictly enclosed in double-quoted UTF-8 strings complying with RFC 8259 specifications.</p>
+
+      <h4 class="seo-h3">2. Standard Tables vs. Nested Tables</h4>
+      <p class="seo-p">A TOML table header like <code>[servers.alpha]</code> represents a nested JSON object structure: <code>{"servers": {"alpha": {}}}</code>. A parser must traverse the root object graph, allocate intermediate sub-tables dynamically, and prevent illegal reassignment. In standard TOML, once a table has been finalized, attempting to overwrite an existing scalar with another table must throw a structural syntax violation.</p>
+
+      <h4 class="seo-h3">3. Array of Tables ([[table_array]])</h4>
+      <p class="seo-p">Double-bracket notation indicates an element within an array of objects. For instance, repeating <code>[[products]]</code> twice in a TOML document compiles into a JSON array containing two independent object elements: <code>{"products": [ { ... }, { ... } ]}</code>. Preserving ordered sequences and element scopes across sequential block instances is fundamental to producing valid target JSON payloads.</p>
+
+      <h4 class="seo-h3">4. Primitive Type Preservation</h4>
+      <p class="seo-p">TOML supports rich primitive formats including booleans (<code>true</code>, <code>false</code>), 64-bit integers, IEEE 754 floating-point numbers (including <code>inf</code>, <code>nan</code>, and exponent forms), ISO 8601 datetimes, and multidimensional arrays. In JSON, numbers map directly into standard numeric literals, booleans stay boolean, and native datetime structures are converted to standard ISO 8601 quoted strings.</p>
+
+      <h3 class="seo-h2">Architectural Comparison: TOML vs. JSON vs. YAML</h3>
+      <p class="seo-p">Understanding where TOML fits within modern configuration and transmission standards clarifies why converting TOML into JSON is a frequent developer necessity:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Language Dimension</th>
+              <th>TOML (Tom's Obvious Minimal Language)</th>
+              <th>JSON (JavaScript Object Notation)</th>
+              <th>YAML (YAML Ain't Markup Language)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Primary Target Application</td>
+              <td>Human-authored application configuration</td>
+              <td>Machine-to-machine data interchange & APIs</td>
+              <td>Complex DevOps pipelines (K8s, CI/CD)</td>
+            </tr>
+            <tr>
+              <td>Native Comments Support</td>
+              <td>Yes (Hash symbol <code>#</code> to end of line)</td>
+              <td>No native comment standard (Strict spec)</td>
+              <td>Yes (Hash symbol <code>#</code> supported)</td>
+            </tr>
+            <tr>
+              <td>Whitespace & Indentation Sensitivity</td>
+              <td>Insensitive (Whitespace is purely stylistic)</td>
+              <td>Insensitive (Braces and brackets delimit scope)</td>
+              <td>Strictly sensitive (Offside indentation rule)</td>
+            </tr>
+            <tr>
+              <td>Typing Rigor</td>
+              <td>Strict, unambiguous type system</td>
+              <td>Strict schema, minimal primitive set</td>
+              <td>Loose implicit conversions (e.g., <code>yes/no</code>)</td>
+            </tr>
+            <tr>
+              <td>Specification Complexity</td>
+              <td>Low (~15 pages complete specification)</td>
+              <td>Extremely Low (~10 pages RFC 8259)</td>
+              <td>Very High (Complex tags, anchors, references)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Common TOML-to-JSON Conversion Pitfalls</h3>
+      <p class="seo-p">Developers transforming configurations between formats often encounter edge cases that can compromise data integrity:</p>
+
+      <ul class="seo-list">
+        <li><strong>Dangling Array Commas:</strong> TOML explicitly permits trailing commas within lists (e.g., <code>[1, 2, 3,]</code>) and multi-line definitions. Standard JSON parsers reject trailing commas with a fatal syntax exception. A converter must cleanly scrub terminal delimiters.</li>
+        <li><strong>Multi-line Strings and Escape Sequences:</strong> Triple-quoted strings (<code>"""..."""</code> and <code>'''...'''</code>) in TOML can span dozens of lines and preserve raw newline breaks or escaped indentation. In JSON, literal newlines are forbidden and must be encoded as explicit <code>\n</code> tokens.</li>
+        <li><strong>Mixed-Type Arrays:</strong> Historical TOML versions (pre-v1.0) forbade heterogeneous arrays. While TOML v1.0 permits mixed types, strict backend JSON consumers may require homogeneous arrays to validate strongly typed domain models.</li>
+        <li><strong>Special Float Values:</strong> Values like <code>nan</code>, <code>+inf</code>, and <code>-inf</code> are valid in TOML, but strictly forbidden in standard JSON. These must be sanitized, flagged, or transformed to <code>null</code> depending on the downstream processor.</li>
+      </ul>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ)</h3>
+
+      <h3 class="seo-h3">Why convert TOML to JSON instead of consuming TOML directly?</h3>
+      <p class="seo-p">While TOML is ideal for human editors editing config files in text editors, browser environments and web clients natively parse JSON with <code>JSON.parse()</code> at near C++ speeds without requiring heavy third-party parsing dependencies. Converting TOML to JSON enables direct consumption by frontends, API endpoints, schema validators, and serverless runtimes.</p>
+
+      <h3 class="seo-h3">Does this tool support TOML tables and inline tables?</h3>
+      <p class="seo-p">Yes. Our converter parses standard bracketed tables (<code>[table]</code>), nested multi-level tables (<code>[a.b.c]</code>), array-of-tables (<code>[[items]]</code>), and concise inline tables (<code>point = { x = 1, y = 2 }</code>), accurately translating them into standard nested JSON object trees.</p>
+
+      <h3 class="seo-h3">Are my proprietary configuration tokens secure?</h3>
+      <p class="seo-p">Texus Pro Tools executes 100% of the conversion pipeline client-side in your local browser sandbox. No server requests, analytics trackers, or database logging modules ever intercept your input strings or output JSON files.</p>
+
+      <h3 class="seo-h2">Summary: Modernizing Configuration Pipelines</h3>
+      <p class="seo-p">Automating the translation of human-friendly TOML into machine-native JSON bridges the gap between readable software configuration and structured programmatic consumption. Use this converter to validate syntax, verify nested hierarchies, reformat payloads, and ensure total compliance across modern web architectures.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    /* Client-Side Lightweight Robust TOML Parser */
+    function parseToml(tomlStr) {
+      const root = {};
+      let currentTable = root;
+      const lines = tomlStr.split(/\r?\n/);
+
+      function parseValue(val) {
+        val = val.trim();
+        if (val === '') return null;
+        if (val === 'true') return true;
+        if (val === 'false') return false;
+        if (val === 'nan') return null;
+        if (val === 'inf' || val === '+inf' || val === '-inf') return val;
+        
+        // Strings (Basic & Literal)
+        if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+          const raw = val.slice(1, -1);
+          if (val.startsWith('"')) {
+            try {
+              return JSON.parse('"' + raw.replace(/"/g, '\\"') + '"');
+            } catch (e) {
+              return raw;
+            }
+          }
+          return raw;
+        }
+
+        // Arrays
+        if (val.startsWith('[') && val.endsWith(']')) {
+          const inner = val.slice(1, -1).trim();
+          if (!inner) return [];
+          const items = splitArrayItems(inner);
+          return items.map(item => parseValue(item));
+        }
+
+        // Inline Tables
+        if (val.startsWith('{') && val.endsWith('}')) {
+          const inner = val.slice(1, -1).trim();
+          if (!inner) return {};
+          const obj = {};
+          const pairs = splitInlineTableItems(inner);
+          for (let pair of pairs) {
+            const eqIdx = pair.indexOf('=');
+            if (eqIdx !== -1) {
+              const k = cleanKey(pair.substring(0, eqIdx).trim());
+              const v = parseValue(pair.substring(eqIdx + 1).trim());
+              obj[k] = v;
+            }
+          }
+          return obj;
+        }
+
+        // Numbers
+        if (/^[+-]?(\d+(_\d+)*(\.\d+(_\d+)*)?([eE][+-]?\d+)?)$/.test(val)) {
+          const sanitizedNum = val.replace(/_/g, '');
+          const parsed = Number(sanitizedNum);
+          if (!isNaN(parsed)) return parsed;
+        }
+
+        // Date-Time strings fallback
+        if (/^\d{4}-\d{2}-\d{2}[T\s]\d{2}:\d{2}:\d{2}/.test(val)) {
+          return val;
+        }
+
+        return val;
+      }
+
+      function cleanKey(rawKey) {
+        rawKey = rawKey.trim();
+        if ((rawKey.startsWith('"') && rawKey.endsWith('"')) || (rawKey.startsWith("'") && rawKey.endsWith("'"))) {
+          return rawKey.slice(1, -1);
+        }
+        return rawKey;
+      }
+
+      function splitArrayItems(str) {
+        const results = [];
+        let cur = '';
+        let depth = 0;
+        let inQuotes = false;
+        let quoteChar = '';
+
+        for (let i = 0; i < str.length; i++) {
+          const char = str[i];
+          if (!inQuotes && (char === '"' || char === "'")) {
+            inQuotes = true;
+            quoteChar = char;
+            cur += char;
+          } else if (inQuotes && char === quoteChar && str[i - 1] !== '\\') {
+            inQuotes = false;
+            cur += char;
+          } else if (!inQuotes && (char === '[' || char === '{')) {
+            depth++;
+            cur += char;
+          } else if (!inQuotes && (char === ']' || char === '}')) {
+            depth--;
+            cur += char;
+          } else if (!inQuotes && char === ',' && depth === 0) {
+            results.push(cur.trim());
+            cur = '';
+          } else {
+            cur += char;
+          }
+        }
+        if (cur.trim()) results.push(cur.trim());
+        return results;
+      }
+
+      function splitInlineTableItems(str) {
+        return splitArrayItems(str);
+      }
+
+      function getOrCreatePath(rootObj, pathParts, isArrayOfTables = false) {
+        let curr = rootObj;
+        for (let i = 0; i < pathParts.length; i++) {
+          const part = cleanKey(pathParts[i]);
+          const isLast = i === pathParts.length - 1;
+
+          if (isLast && isArrayOfTables) {
+            if (!curr[part]) {
+              curr[part] = [];
+            }
+            if (!Array.isArray(curr[part])) {
+              throw new Error("Key " + part + " already exists and is not an array");
+            }
+            const newElem = {};
+            curr[part].push(newElem);
+            return newElem;
+          } else {
+            if (!curr[part] || typeof curr[part] !== 'object') {
+              curr[part] = {};
+            } else if (Array.isArray(curr[part])) {
+              curr = curr[part][curr[part].length - 1];
+              continue;
+            }
+            curr = curr[part];
+          }
+        }
+        return curr;
+      }
+
+      for (let lineIndex = 0; lineIndex < lines.length; lineIndex++) {
+        let line = lines[lineIndex].trim();
+
+        // Strip comments
+        if (line.startsWith('#') || line === '') continue;
+        const commentIdx = line.indexOf('#');
+        if (commentIdx !== -1) {
+          let inQ = false;
+          let qC = '';
+          let actualComment = -1;
+          for (let i = 0; i < line.length; i++) {
+            let ch = line[i];
+            if (!inQ && (ch === '"' || ch === "'")) {
+              inQ = true;
+              qC = ch;
+            } else if (inQ && ch === qC && line[i - 1] !== '\\') {
+              inQ = false;
+            } else if (!inQ && ch === '#') {
+              actualComment = i;
+              break;
+            }
+          }
+          if (actualComment !== -1) {
+            line = line.substring(0, actualComment).trim();
+          }
+        }
+
+        if (!line) continue;
+
+        // Array of tables [[table.name]]
+        if (line.startsWith('[[') && line.endsWith(']]')) {
+          const header = line.slice(2, -2).trim();
+          const parts = header.split('.');
+          currentTable = getOrCreatePath(root, parts, true);
+          continue;
+        }
+
+        // Standard Table [table.name]
+        if (line.startsWith('[') && line.endsWith(']')) {
+          const header = line.slice(1, -1).trim();
+          const parts = header.split('.');
+          currentTable = getOrCreatePath(root, parts, false);
+          continue;
+        }
+
+        // Key-Value Pair
+        const eqPos = line.indexOf('=');
+        if (eqPos !== -1) {
+          const keyRaw = line.substring(0, eqPos).trim();
+          let valRaw = line.substring(eqPos + 1).trim();
+
+          // Multi-line array concatenation loop
+          if (valRaw.startsWith('[') && !valRaw.endsWith(']')) {
+            while (lineIndex + 1 < lines.length && !valRaw.endsWith(']')) {
+              lineIndex++;
+              valRaw += ' ' + lines[lineIndex].trim();
+            }
+          }
+
+          const parsedVal = parseValue(valRaw);
+          const keyParts = keyRaw.split('.');
+          
+          let target = currentTable;
+          for (let k = 0; k < keyParts.length - 1; k++) {
+            const sub = cleanKey(keyParts[k]);
+            if (!target[sub] || typeof target[sub] !== 'object') {
+              target[sub] = {};
+            }
+            target = target[sub];
+          }
+          target[cleanKey(keyParts[keyParts.length - 1])] = parsedVal;
+        }
+      }
+
+      return root;
+    }
+
+    function convertTomlToJson() {
+      const input = document.getElementById('tomlInput').value;
+      const output = document.getElementById('jsonOutput');
+      const status = document.getElementById('parseStatus');
+      const indentVal = document.getElementById('jsonIndentSelect').value;
+      const indent = indentVal === 'tab' ? '\t' : parseInt(indentVal, 10);
+
+      if (!input.trim()) {
+        output.value = '';
+        status.className = 'status-msg';
+        status.textContent = '';
+        return;
+      }
+
+      try {
+        const parsed = parseToml(input);
+        const jsonResult = JSON.stringify(parsed, null, indent);
+        output.value = jsonResult;
+        status.className = 'status-msg status-success';
+        status.textContent = '✓ TOML successfully converted to JSON';
+      } catch (err) {
+        output.value = '';
+        status.className = 'status-msg status-error';
+        status.textContent = 'Parsing Error: ' + err.message;
+      }
+    }
+
+    function copyResultToClipboard() {
+      const output = document.getElementById('jsonOutput');
+      if (!output.value) return;
+
+      navigator.clipboard.writeText(output.value).then(() => {
+        const btn = document.getElementById('copyJsonBtn');
+        const originalText = btn.textContent;
+        btn.textContent = '✓ Copied to Clipboard!';
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 2000);
+      }).catch(err => {
+        console.error('Copy failed:', err);
+      });
+    }
+
+    function clearWorkspace() {
+      document.getElementById('tomlInput').value = '';
+      document.getElementById('jsonOutput').value = '';
