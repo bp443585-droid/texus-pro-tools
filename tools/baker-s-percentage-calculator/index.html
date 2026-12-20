@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Baker's Percentage Calculator | Professional Formula & Dough Yield Calculator</title>
+  <meta name="description" content="Calculate professional baker's percentages, flour ratios, hydration, and ingredient weights instantly with our free online Baker's Percentage Calculator." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/baker-s-percentage-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Baker's Percentage Calculator Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced formulation tool for professional bakers and artisan bread makers to calculate baker's percentages, hydration levels, and scaled ingredient quantities accurately.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* MASTER WORKSPACE UI APPARATUS EXTENSIONS (Coexists perfectly with your style.css) */
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    
+    /* WORKSPACE CORE CONTAINER CARD */
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* BAKER CALCULATOR SPECIFIC UI */
+    .baker-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 25px; }
+    .baker-panel { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; box-sizing: border-box; }
+    .baker-panel h3 { font-size: 1.1rem; color: #0f172a; font-weight: 700; margin-top: 0; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+    
+    .input-group { margin-bottom: 14px; }
+    .input-group label { display: block; font-size: 0.8rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+    .input-row { display: grid; grid-template-columns: 2fr 1fr auto; gap: 8px; align-items: center; }
+    .input-row input[type="text"], .input-row input[type="number"] { width: 100%; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 10px; padding: 10px 12px; font-size: 0.95rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .input-row input:focus { border-color: #2563eb; }
+    .input-row span { font-size: 0.85rem; font-weight: 600; color: #64748b; }
+    
+    .del-btn { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; border-radius: 8px; width: 34px; height: 38px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: bold; transition: background 0.15s; }
+    .del-btn:hover { background: #fee2e2; }
+
+    .summary-card { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 16px; padding: 20px; margin-bottom: 25px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; text-align: center; }
+    .summary-item label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #1e3a8a; display: block; margin-bottom: 4px; }
+    .summary-item value { font-size: 1.4rem; font-weight: 800; color: #1e40af; }
+
+    .results-table { width: 100%; border-collapse: collapse; margin-top: 15px; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; }
+    .results-table th { background: #f1f5f9; padding: 12px 14px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #475569; text-align: left; }
+    .results-table td { padding: 12px 14px; border-bottom: 1px solid #e2e8f0; font-size: 0.95rem; color: #1e293b; }
+    .results-table tr:last-child td { border-bottom: none; }
+
+    /* UTILITY ACTION CONTROL ROW STRIP */
+    .f-action-strip { display: flex; gap: 12px; margin-top: 20px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 140px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* PREMIUM EDITORIAL CONTENT STYLING GRID */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    /* ULTRA COMPACT MOBILE RESPONSIVENESS MATRIX SETUP */
+    @media (max-width: 850px) {
+      .f-wrapper { padding: 0 28px !important; }
+      .seo-title { font-size: 1.8rem; }
+      .seo-h2 { font-size: 1.35rem; }
+      .baker-grid { grid-template-columns: 1fr; }
+      .summary-card { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .f-card { padding: 25px 20px; border-radius: 20px; }
+      .f-heading { font-size: 1.35rem; margin-bottom: 22px; }
+      .f-action-strip { flex-direction: column; gap: 8px; }
+      .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; }
+      .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; }
+    }
+    @media (max-width: 550px) {
+      .f-wrapper { padding: 0 24px !important; }
+      .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🍞</span> Baker's Percentage Calculator</div>
+    
+    <div class="f-card">
+      <div class="summary-card">
+        <div class="summary-item">
+          <label>Total Flour Weight</label>
+          <value id="summaryFlour">1000 g</value>
+        </div>
+        <div class="summary-item">
+          <label>Total Dough Weight</label>
+          <value id="summaryDough">1712 g</value>
+        </div>
+        <div class="summary-item">
+          <label>Overall Hydration</label>
+          <value id="summaryHydration">65.0%</value>
+        </div>
+      </div>
+
+      <div class="baker-grid">
+        <!-- FLOUR PANEL -->
+        <div class="baker-panel">
+          <h3>
+            Flours (Base 100%)
+            <button class="f-btn f-btn-convert" style="padding: 6px 12px; font-size: 0.75rem;" onclick="addIngredient('flour')">+ Add Flour</button>
+          </h3>
+          <div id="flourContainer">
+            <!-- Dynamic items populated by JS -->
+          </div>
+        </div>
+
+        <!-- OTHER INGREDIENTS PANEL -->
+        <div class="baker-panel">
+          <h3>
+            Other Ingredients
+            <button class="f-btn f-btn-convert" style="padding: 6px 12px; font-size: 0.75rem;" onclick="addIngredient('other')">+ Add Ingredient</button>
+          </h3>
+          <div id="otherContainer">
+            <!-- Dynamic items populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div style="background: #f1f5f9; border-radius: 16px; padding: 20px;">
+        <h3 style="font-size: 1.1rem; color: #0f172a; font-weight: 700; margin-top: 0; margin-bottom: 12px;">Scaled Formulation Output</h3>
+        <div style="overflow-x: auto;">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Ingredient Name</th>
+                <th>Baker's %</th>
+                <th>Calculated Weight (grams)</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="calculateBakerMath()">Recalculate Formula</button>
+        <button class="f-btn f-btn-copy" onclick="copyFormulaToClipboard()">📋 Copy Formula Summary</button>
+        <button class="f-btn f-btn-clear" onclick="resetBakerCalculator()">Reset Default</button>
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering Artisan Baking Formulas: The Science and Mathematics of Baker's Percentages</h2>
+      <p class="seo-p">Precision is the ultimate ingredient in professional baking. Whether you are scaling up a sourdough boule recipe for a commercial hearth or adapting a Neapolitan pizza dough formula for a home weekend bake, traditional cup measurements introduce massive variations due to packing density and flour settling. Professional bakers solve this exact problem by utilizing <strong>Baker's Percentages</strong>—a universal system where every ingredient's weight is expressed as a direct percentage relative to the total flour weight, which is always established at precisely 100%.</p>
+      <p class="seo-p">This advanced online Baker's Percentage Calculator automates formula balancing, lets you combine multiple flours and preferments seamlessly, and computes exact ingredient weights instantly as you scale your total flour target or hydration ratio.</p>
+
+      <div class="seo-callout">
+        <strong>The Golden Rule of Baker's Math:</strong> Total flour weight equals 100%. All other ingredients—including water, salt, yeast, sourdough starter, fats, and sugars—are calculated strictly as a percentage of that total flour weight.
+      </div>
+
+      <h3 class="seo-h2">The Core Mechanics: Understanding Hydration and Scaled Weights</h3>
+      <p class="seo-p">When modifying baking formulas, understanding how ratios interact prevents structural failures in dough development:</p>
+
+      <h4 class="seo-h3">1. Total Flour Base (100%)</h4>
+      <p class="seo-p">If a formula uses 800g of bread flour and 200g of whole wheat flour, the combined flour weight is 1000g. This combined sum represents the 100% baseline for every percentage calculation in the batch.</p>
+
+      <h4 class="seo-h3">2. Dough Hydration Percentage</h4>
+      <p class="seo-p">Hydration refers strictly to the total water content relative to total flour. A 75% hydration dough contains 75 grams of water for every 100 grams of flour. Higher hydration creates more open crumb structures (common in ciabatta and artisan sourdough), while lower hydration (55%–60%) produces tight, uniform crumbs ideal for sandwich loaves and bagels.</p>
+
+      <h4 class="seo-h3">3. Minor Ingredients (Salt, Yeast, Sugar, Fat)</h4>
+      <p class="seo-p">Standard bread salt typically ranges between 1.8% and 2.2% of total flour weight. Instant dry yeast is usually kept between 0.5% and 1.5% depending on fermentation temperature and bulk fermentation duration.</p>
+
+      <h3>Standard Baker's Percentage Reference Guide</h3>
+      <p class="seo-p">Review typical percentage ranges for popular baking categories when designing your next custom recipe:</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Dough Style / Category</th>
+              <th>Flour Blend Base</th>
+              <th>Water (Hydration)</th>
+              <th>Salt Ratio</th>
+              <th>Yeast / Starter</th>
+              <th>Fats / Sugars</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Artisan Sourdough Boule</td>
+              <td>85% Bread Flour, 15% Rye</td>
+              <td><b>72% - 78%</b></td>
+              <td>2.0%</td>
+              <td>20% Active Starter</td>
+              <td>0%</td>
+            </tr>
+            <tr>
+              <td>Neapolitan Pizza Dough</td>
+              <td>100% Tipo 00 Flour</td>
+              <td><b>60% - 65%</b></td>
+              <td>2.8%</td>
+              <td>0.1% Instant Yeast</td>
+              <td>0%</td>
+            </tr>
+            <tr>
+              <td>Classic Sandwich Loaf</td>
+              <td>100% All-Purpose / Bread</td>
+              <td><b>62%</b></td>
+              <td>2.0%</td>
+              <td>1.2% Active Dry</td>
+              <td>4% Butter, 3% Honey</td>
+            </tr>
+            <tr>
+              <td>Enriched Brioche Dough</td>
+              <td>100% Bread Flour</td>
+              <td><b>45% (plus eggs)</b></td>
+              <td>1.8%</td>
+              <td>1.5% Instant Yeast</td>
+              <td>50% Butter, 15% Sugar</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="seo-h2">Frequently Asked Questions (FAQ) - Professional Baking Queries</h3>
+
+      <h3>How do I calculate baker's percentage if I only know the ingredient weight?</h3>
+      <p class="seo-p">To find any ingredient's baker's percentage, divide its weight in grams by the total flour weight in grams, then multiply by 100. For example, if you use 450g of water and 600g of flour, the hydration is `(450 / 600) * 100 = 75%`.</p>
+
+      <h3>How do I account for water in sourdough starter or levain?</h3>
+      <p class="seo-p">A standard 100% hydration sourdough starter is composed of equal parts flour and water by weight. When adding 100g of starter to your dough formula, remember to split it: 50g counts toward your total flour weight and 50g counts toward your total water hydration weight.</p>
+
+      <h3>Why is metric weight (grams) essential for baker's percentages?</h3>
+      <p class="seo-p">Metric units operate on a decimal scale where 1 gram equals 1 milliliter of water, making percentage calculations instantaneous. Cups and tablespoons measure volume rather than mass, which fluctuates wildly depending on whether flour is sifted or scooped directly from the bag.</p>
+
+      <h3 class="seo-h2">Summary: Streamlining Your Baking Workflow</h3>
+      <p class="seo-p">Using our Baker's Percentage Calculator allows you to scale recipes up or down effortlessly, ensure consistent crumb structure across multiple batches, and experiment with custom hydration levels without manual arithmetic errors. Save your preferred ratios and bake with absolute confidence every single time.</p>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    // State Management for Baker's Calculator
+    let flours = [
+      { name: 'Bread Flour', weight: 1000 }
+    ];
+    let ingredients = [
+      { name: 'Water', weight: 650 },
+      { name: 'Salt', weight: 20 },
+      { name: 'Instant Yeast', weight: 8 },
+      { name: 'Olive Oil', weight: 34 }
+    ];
+
+    function renderBakerCalculator() {
+      // Render Flours
+      const flourContainer = document.getElementById('flourContainer');
+      flourContainer.innerHTML = '';
+      flours.forEach((f, index) => {
+        flourContainer.innerHTML += `
+          <div class="input-group">
+            <label>Flour #${index + 1}</label>
+            <div class="input-row">
+              <input type="text" value="${f.name}" oninput="updateFlourName(${index}, this.value)" placeholder="Flour name">
+              <input type="number" value="${f.weight}" oninput="updateFlourWeight(${index}, this.value)" placeholder="Weight">
+              <span>g (100%)</span>
+              ${flours.length > 1 ? `<button class="del-btn" onclick="removeFlour(${index})">×</button>` : '<div></div>'}
+            </div>
+          </div>
+        `;
+      });
+
+      // Render Other Ingredients
+      const otherContainer = document.getElementById('otherContainer');
+      otherContainer.innerHTML = '';
+      ingredients.forEach((item, index) => {
+        otherContainer.innerHTML += `
+          <div class="input-group">
+            <label>${item.name || 'Ingredient'}</label>
+            <div class="input-row">
+              <input type="text" value="${item.name}" oninput="updateIngredientName(${index}, this.value)" placeholder="Ingredient name">
+              <input type="number" value="${item.weight}" oninput="updateIngredientWeight(${index}, this.value)" placeholder="Weight">
+              <span>g (<span id="pct_${index}">0</span>%)</span>
+              <button class="del-btn" onclick="removeIngredient(${index})">×</button>
+            </div>
+          </div>
+        `;
+      });
+
+      calculateBakerMath();
+    }
+
+    function addIngredient(type) {
+      if (type === 'flour') {
+        flours.push({ name: 'Whole Wheat Flour', weight: 200 });
+      } else {
+        ingredients.push({ name: 'Honey / Sugar', weight: 25 });
+      }
+      renderBakerCalculator();
+    }
+
+    function removeFlour(index) {
+      if (flours.length > 1) {
+        flours.splice(index, 1);
+        renderBakerCalculator();
+      }
+    }
+
+    function removeIngredient(index) {
+      ingredients.splice(index, 1);
+      renderBakerCalculator();
+    }
+
+    function updateFlourName(index, val) { flours[index].name = val; }
+    function updateFlourWeight(index, val) { 
+      flours[index].weight = parseFloat(val) || 0; 
+      calculateBakerMath(); 
+    }
+
+    function updateIngredientName(index, val) { ingredients[index].name = val; }
+    function updateIngredientWeight(index, val) { 
+      ingredients[index].weight = parseFloat(val) || 0; 
+      calculateBakerMath(); 
+    }
+
+    function calculateBakerMath() {
+      let totalFlour = flours.reduce((sum, f) => sum + f.weight, 0);
+      if (totalFlour <= 0) totalFlour = 1; // Prevent division by zero
+
+      let totalOtherWeight = ingredients.reduce((sum, i) => sum + i.weight, 0);
+      let totalDoughWeight = totalFlour + totalOtherWeight;
+
+      // Calculate Water / Hydration (check if ingredient name includes water/hydration)
+      let totalWater = 0;
+      ingredients.forEach((item, index) => {
+        let pct = (item.weight / totalFlour) * 100;
+        const pctSpan = document.getElementById(`pct_${index}`);
+        if (pctSpan) pctSpan.innerText = pct.toFixed(1);
+
+        if (item.name.toLowerCase().includes('water') || item.name.toLowerCase().includes('milk') || item.name.toLowerCase().includes('liquid')) {
+          totalWater += item.weight;
+        }
+      });
+
+      let overallHydration = (totalWater / totalFlour) * 100;
+
+      // Update Summary Cards
+      document.getElementById('summaryFlour').innerText = totalFlour.toFixed(0) + ' g';
+      document.getElementById('summaryDough').innerText = totalDoughWeight.toFixed(0) + ' g';
+      document.getElementById('summaryHydration').innerText = overallHydration.toFixed(1) + '%';
+
+      // Update Results Table
+      const resultsBody = document.getElementById('resultsBody');
+      resultsBody.innerHTML = '';
+
+      flours.forEach(f => {
+        let pct = (f.weight / totalFlour) * 100;
+        resultsBody.innerHTML += `
+          <tr>
+            <td><b>${f.name || 'Flour'}</b> (Flour)</td>
+            <td>${pct.toFixed(1)}%</td>
+            <td><b>${f.weight.toFixed(1)} g</b></td>
+          </tr>
+        `;
+      });
+
+      ingredients.forEach(item => {
+        let pct = (item.weight / totalFlour) * 100;
+        resultsBody.innerHTML += `
+          <tr>
+            <td>${item.name || 'Ingredient'}</td>
+            <td>${pct.toFixed(1)}%</td>
+            <td><b>${item.weight.toFixed(1)} g</b></td>
+          </tr>
+        `;
+      });
+    }
+
+    function resetBakerCalculator() {
+      flours = [{ name: 'Bread Flour', weight: 1000 }];
+      ingredients = [
+        { name: 'Water', weight: 650 },
+        { name: 'Salt', weight: 20 },
+        { name: 'Instant Yeast', weight: 8 },
+        { name: 'Olive Oil', weight: 34 }
+      ];
+      renderBakerCalculator();
+    }
+
+    function copyFormulaToClipboard() {
+      let totalFlour = flours.reduce((sum, f) => sum + f.weight, 0);
+      let text = "--- BAKER'S PERCENTAGE FORMULA ---\n\n";
+      flours.forEach(f => {
+        let pct = (f.weight / totalFlour) * 100;
+        text += `${f.name}: ${f.weight}g (${pct.toFixed(1)}%)\n`;
+      });
+      ingredients.forEach(i => {
+        let pct = (i.weight / totalFlour) * 100;
+        text += `${i.name}: ${i.weight}g (${pct.toFixed(1)}%)\n`;
+      });
+      
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Formula summary copied successfully to clipboard!');
+      });
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBakerCalculator();
+    });
+
+    const basePath = window.location.origin;
+    
+    fetch('/components/header.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-header').innerHTML = data; })
+      .catch(err => console.error('Header failed to compile:', err));
+
+    fetch('/components/footer.html')
+      .then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text()))
+      .then(data => { document.getElementById('site-footer').innerHTML = data; })
+      .catch(err => console.error('Footer failed to compile:', err));
+  </script>
+  
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
