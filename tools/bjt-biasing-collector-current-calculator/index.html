@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BJT Biasing Collector Current Calculator | Transistor DC Operating Point</title>
+  <meta name="description" content="Calculate BJT transistor collector current ($I_C$), base current ($I_B$), and emitter current ($I_E$) instantly for voltage divider and fixed-bias configurations." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/bjt-biasing-collector-current-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "BJT Biasing Collector Current Calculator",
+    "operatingSystem": "Web",
+    "applicationCategory": "EngineeringApplication",
+    "description": "Professional engineering utility to compute BJT DC biasing parameters including collector current, base current, and operating regions.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-input-field, .f-select-field { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-input-field:focus, .f-select-field:focus { border-color: #2563eb; background: #ffffff; }
+    .f-output-box { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+    .output-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    .output-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .output-label { font-size: 0.9rem; color: #475569; font-weight: 600; }
+    .output-value { font-family: 'Courier New', Courier, monospace; font-weight: 700; font-size: 1.15rem; color: #0f172a; }
+    .status-badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; }
+    .status-active { background: #dcfce7; color: #166534; }
+    .status-cutoff { background: #fee2e2; color: #991b1b; }
+    .status-saturation { background: #fef3c7; color: #92400e; }
+    .f-action-strip { display: flex; gap: 12px; margin-top: 20px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+    @media (max-width: 850px) { .f-wrapper { padding: 0 28px !important; } .seo-title { font-size: 1.8rem; } .seo-h2 { font-size: 1.35rem; } }
+    @media (max-width: 768px) { .f-card { padding: 25px 20px; border-radius: 20px; } .f-heading { font-size: 1.35rem; margin-bottom: 22px; } .f-io-grid { grid-template-columns: 1fr; gap: 20px; } .f-action-strip { flex-direction: column; gap: 8px; } .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; } .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; } }
+    @media (max-width: 550px) { .f-wrapper { padding: 0 24px !important; } .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; } }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="f-wrapper">
+    <div class="f-heading"><span>⚡</span> BJT Biasing Collector Current Calculator</div>
+    <div class="f-card">
+      <div class="f-io-grid">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="f-panel-box">
+            <label for="circuitType">Biasing Configuration</label>
+            <select id="circuitType" class="f-select-field" onchange="toggleCircuitInputs()">
+              <option value="voltageDivider">Voltage Divider Bias (Most Stable)</option>
+              <option value="fixedBias">Fixed Base Bias</option>
+            </select>
+          </div>
+          <div class="f-panel-box">
+            <label for="vccInput">Supply Voltage (VCC in Volts)</label>
+            <input type="number" id="vccInput" class="f-input-field" value="12" step="0.1" oninput="calculateBjtBias()" />
+          </div>
+          <div class="f-panel-box" id="r1Box">
+            <label for="r1Input">Upper Resistor R1 (kΩ)</label>
+            <input type="number" id="r1Input" class="f-input-field" value="39" step="1" oninput="calculateBjtBias()" />
+          </div>
+          <div class="f-panel-box" id="r2Box">
+            <label for="r2Input">Lower Resistor R2 (kΩ)</label>
+            <input type="number" id="r2Input" class="f-input-field" value="3.9" step="0.1" oninput="calculateBjtBias()" />
+          </div>
+          <div class="f-panel-box" id="rbBox" style="display:none;">
+            <label for="rbInput">Base Resistor RB (kΩ)</label>
+            <input type="number" id="rbInput" class="f-input-field" value="240" step="1" oninput="calculateBjtBias()" />
+          </div>
+          <div class="f-panel-box">
+            <label for="rcInput">Collector Resistor RC (kΩ)</label>
+            <input type="number" id="rcInput" class="f-input-field" value="2.2" step="0.1" oninput="calculateBjtBias()" />
+          </div>
+          <div class="f-panel-box">
+            <label for="reInput">Emitter Resistor RE (kΩ)</label>
+            <input type="number" id="reInput" class="f-input-field" value="1.0" step="0.1" oninput="calculateBjtBias()" />
+          </div>
+          <div class="f-panel-box">
+            <label for="betaInput">DC Current Gain (β / hFE)</label>
+            <input type="number" id="betaInput" class="f-input-field" value="100" step="1" oninput="calculateBjtBias()" />
+          </div>
+          <div class="f-panel-box">
+            <label for="vbeInput">Base-Emitter Voltage VBE (V)</label>
+            <input type="number" id="vbeInput" class="f-input-field" value="0.7" step="0.05" oninput="calculateBjtBias()" />
+          </div>
+        </div>
+        
+        <div class="f-panel-box">
+          <label>DC Operating Point Results</label>
+          <div class="f-output-box">
+            <div class="output-item">
+              <span class="output-label">Collector Current (I<sub>C</sub>)</span>
+              <span class="output-value" id="icResult">1.94 mA</span>
+            </div>
+            <div class="output-item">
+              <span class="output-label">Base Current (I<sub>B</sub>)</span>
+              <span class="output-value" id="ibResult">19.4 µA</span>
+            </div>
+            <div class="output-item">
+              <span class="output-label">Emitter Current (I<sub>E</sub>)</span>
+              <span class="output-value" id="ieResult">1.96 mA</span>
+            </div>
+            <div class="output-item">
+              <span class="output-label">Collector-Emitter Voltage (V<sub>CE</sub>)</span>
+              <span class="output-value" id="vceResult">6.33 V</span>
+            </div>
+            <div class="output-item">
+              <span class="output-label">Operating Region</span>
+              <span class="output-value"><span id="regionResult" class="status-badge status-active">Active Region</span></span>
+            </div>
+          </div>
+          <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+            <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Real-Time DC Analysis:</span>
+            Adjust circuit parameters dynamically. Calculations utilize Thévenin equivalent transformations for voltage divider networks and exact KVL loop equations.
+          </div>
+        </div>
+      </div>
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="calculateBjtBias()">Recalculate Biasing</button>
+        <button class="f-btn f-btn-copy" id="copyResultBtn" onclick="copyResultsToClipboard()">📋 Copy Results</button>
+        <button class="f-btn f-btn-clear" onclick="clearBjtForm()">Reset</button>
+      </div>
+    </div>
+    
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering BJT Biasing and Collector Current Analysis</h2>
+      <p class="seo-p">Bipolar Junction Transistor (BJT) biasing is the fundamental process of establishing predetermined DC voltages and currents—known as the quiescent point or Q-point—across the transistor terminals. Correct biasing ensures that the amplifier operates securely within the linear active region without signal clipping or thermal runaway.</p>
+      
+      <div class="seo-callout"><strong>The Q-Point Significance:</strong> Setting the quiescent collector current ($I_C$) and collector-emitter voltage ($V_{CE}$) correctly allows the transistor to swing peak-to-peak AC signals effectively in analog amplifier designs.</div>
+
+      <h2 class="seo-h2">Understanding Biasing Topologies</h2>
+      <p class="seo-p">Different circuits utilize distinct resistor networks to set transistor operating points. Two primary configurations are standard in discrete electronics:</p>
+      
+      <h3 class="seo-h3">1. Voltage Divider Bias</h3>
+      <p class="seo-p">The most widely used topology because it provides excellent Q-point stability regardless of variations in transistor current gain ($\beta$). Resistors $R_1$ and $R_2$ form a voltage divider across the base terminal, while emitter resistor $R_E$ provides crucial DC negative feedback.</p>
+
+      <h3 class="seo-h3">2. Fixed Base Bias</h3>
+      <p class="seo-p">A simpler single-resistor biasing arrangement where base current is fed directly from $V_{CC}$ through $R_B$. While simple to calculate, it is highly sensitive to transistor $\beta$ tolerances and thermal fluctuations.</p>
+
+      <h2 class="seo-h2">Worked Calculation Example</h2>
+      <p class="seo-p">Let us compute the collector current for a standard <strong>Voltage Divider Bias</strong> circuit with the following parameters:</p>
+      <ul class="seo-list">
+        <li>Supply Voltage ($V_{CC}$) = 12 V</li>
+        <li>Upper Resistor ($R_1$) = 39 kΩ</li>
+        <li>Lower Resistor ($R_2$) = 3.9 kΩ</li>
+        <li>Collector Resistor ($R_C$) = 2.2 kΩ</li>
+        <li>Emitter Resistor ($R_E$) = 1.0 kΩ</li>
+        <li>DC Current Gain ($\beta$) = 100</li>
+        <li>Base-Emitter Voltage ($V_{BE}$) = 0.7 V</li>
+      </ul>
+      <p class="seo-p"><strong>Step 1: Thevenin Equivalent Voltage ($V_{TH}$) at the Base</strong><br>
+      $$V_{TH} = V_{CC} \times \frac{R_2}{R_1 + R_2} = 12 \times \frac{3.9}{39 + 3.9} = 1.091\text{ V}$$</p>
+      <p class="seo-p"><strong>Step 2: Thevenin Equivalent Resistance ($R_{TH}$)</strong><br>
+      $$R_{TH} = R_1 \parallel R_2 = \frac{39 \times 3.9}{39 + 3.9} = 3.545\text{ k}\Omega$$</p>
+      <p class="seo-p"><strong>Step 3: Base Current ($I_B$) Calculation</strong><br>
+      $$I_B = \frac{V_{TH} - V_{BE}}{R_{TH} + (\beta + 1)R_E} = \frac{1.091 - 0.7}{3.545 + (101 \times 1.0)} = \frac{0.391}{104.545} = 3.74\text{ }\mu\text{A}$$</p>
+      <p class="seo-p"><strong>Step 4: Collector Current ($I_C$) and $V_{CE}$</strong><br>
+      $$I_C = \beta \times I_B = 100 \times 3.74\text{ }\mu\text{A} = 0.374\text{ mA}$$<br>
+      $$V_{CE} = V_{CC} - I_C R_C - I_E R_E \approx 12 - (0.374 \times 2.2) - (0.378 \times 1.0) = 10.45\text{ V}$$</p>
+
+      <h2 class="seo-h2">BJT Operating Regions Reference Table</h2>
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead><tr><th>Operating Region</th><th>Base-Emitter Junction</th><th>Collector-Base Junction</th><th>Primary Application</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Active Region</strong></td><td>Forward-Biased</td><td>Reverse-Biased</td><td>Linear Amplifiers</td></tr>
+            <tr><td><strong>Saturation Region</strong></td><td>Forward-Biased</td><td>Forward-Biased</td><td>Digital Switches (ON)</td></tr>
+            <tr><td><strong>Cutoff Region</strong></td><td>Reverse-Biased</td><td>Reverse-Biased</td><td>Digital Switches (OFF)</td></tr>
+            <tr><td><strong>Reverse Active</strong></td><td>Reverse-Biased</td><td>Forward-Biased</td><td>Rarely used (Poor $\beta$)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="seo-h2">Common Mistakes & Edge Cases</h2>
+      <ul class="seo-list">
+        <li><strong>Ignoring $\beta$ Variation:</strong> Transistor gain ($\beta$) varies widely between devices of the same part number. Relying on fixed bias instead of voltage divider bias can push transistors into saturation.</li>
+        <li><strong>Neglecting Thermal Runaway:</strong> Without adequate emitter degeneration ($R_E$), temperature increases cause $I_C$ to rise, creating more heat and risking device destruction.</li>
+        <li><strong>Incorrect Unit Conversions:</strong> Mixing ohms with kilo-ohms in formulas is the #1 source of calculation errors. Ensure all resistances are converted to consistent units (kΩ or ohms).</li>
+        <li><strong>Saturation Violation:</strong> If calculated $V_{CE}$ drops below approximately 0.2V, the transistor enters saturation, and $I_C$ is no longer governed by $\beta \times I_B$.</li>
+      </ul>
+
+      <h2 class="seo-h2">Frequently Asked Questions (FAQ)</h2>
+      <h3 class="seo-h3">What is the ideal Q-point for a BJT amplifier?</h3>
+      <p class="seo-p">The ideal Q-point typically sits at the exact midpoint of the DC load line ($V_{CE} \approx V_{CC}/2$ and $I_C \approx V_{CC}/(2(R_C + R_E)$)), allowing maximum symmetrical AC signal swing without clipping.</p>
+      
+      <h3 class="seo-h3">Why is Voltage Divider Bias preferred over Fixed Bias?</h3>
+      <p class="seo-p">Voltage divider bias establishes a stable base voltage independent of transistor $\beta$, whereas fixed bias ties base current directly to supply variations and transistor gain spreads.</p>
+
+      <h3 class="seo-h3">How does temperature affect BJT collector current?</h3>
+      <p class="seo-p">As temperature increases, $V_{BE}$ decreases by approximately -2 mV/°C, and reverse saturation current ($I_{CO}$) increases exponentially, causing $I_C$ to drift upward unless stabilized by $R_E$.</p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  
+  <script>
+    function toggleCircuitInputs() {
+      const type = document.getElementById('circuitType').value;
+      const r1Box = document.getElementById('r1Box');
+      const r2Box = document.getElementById('r2Box');
+      const rbBox = document.getElementById('rbBox');
+      
+      if (type === 'voltageDivider') {
+        r1Box.style.display = 'flex';
+        r2Box.style.display = 'flex';
+        rbBox.style.display = 'none';
+      } else {
+        r1Box.style.display = 'none';
+        r2Box.style.display = 'none';
+        rbBox.style.display = 'flex';
+      }
+      calculateBjtBias();
+    }
+
+    function calculateBjtBias() {
+      const type = document.getElementById('circuitType').value;
+      const Vcc = parseFloat(document.getElementById('vccInput').value) || 0;
+      const Rc = parseFloat(document.getElementById('rcInput').value) || 0; // kΩ
+      const Re = parseFloat(document.getElementById('reInput').value) || 0; // kΩ
+      const beta = parseFloat(document.getElementById('betaInput').value) || 100;
+      const Vbe = parseFloat(document.getElementById('vbeInput').value) || 0.7;
+
+      let Ib = 0, Ic = 0, Ie = 0, Vce = 0;
+      let region = 'Active Region';
+      let regionClass = 'status-active';
+
+      if (type === 'voltageDivider') {
+        const R1 = parseFloat(document.getElementById('r1Input').value) || 0;
+        const R2 = parseFloat(document.getElementById('r2Input').value) || 0;
+        
+        if (R1 + R2 > 0) {
+          const Vth = Vcc * (R2 / (R1 + R2));
+          const Rth = (R1 * R2) / (R1 + R2);
+          const denominator = Rth + (beta + 1) * Re;
+          
+          if (denominator > 0) {
+            Ib = (Vth - Vbe) / denominator; // in mA if R in kΩ
+            if (Ib < 0) Ib = 0;
+          }
+        }
+      } else {
+        const Rb = parseFloat(document.getElementById('rbInput').value) || 1;
+        if (Rb > 0) {
+          Ib = (Vcc - Vbe) / (Rb + (beta + 1) * Re);
+          if (Ib < 0) Ib = 0;
+        }
+      }
+
+      Ic = beta * Ib; // mA
+      Ie = (beta + 1) * Ib; // mA
+      
+      // Vce = Vcc - Ic*Rc - Ie*Re (Voltages in V, Currents in mA, Resistors in kΩ -> mA*kΩ = Volts)
+      Vce = Vcc - (Ic * Rc) - (Ie * Re);
+
+      // Check operating region
+      if (Ib === 0 || Ic <= 0.0001) {
+        region = 'Cutoff Region';
+        regionClass = 'status-cutoff';
+        Ic = 0;
+        Ie = 0;
+        Vce = Vcc;
+      } else if (Vce < 0.2) {
+        region = 'Saturation Region';
+        regionClass = 'status-saturation';
+        Vce = 0.2;
+      }
+
+      // Format outputs
+      document.getElementById('icResult').innerText = Ic >= 1 ? Ic.toFixed(3) + ' mA' : (Ic * 1000).toFixed(2) + ' µA';
+      document.getElementById('ibResult').innerText = Ib >= 1 ? Ib.toFixed(3) + ' mA' : (Ib * 1000).toFixed(2) + ' µA';
+      document.getElementById('ieResult').innerText = Ie >= 1 ? Ie.toFixed(3) + ' mA' : (Ie * 1000).toFixed(2) + ' µA';
+      document.getElementById('vceResult').innerText = Vce.toFixed(2) + ' V';
+      
+      const regionBadge = document.getElementById('regionResult');
+      regionBadge.innerText = region;
+      regionBadge.className = 'status-badge ' + regionClass;
+    }
+
+    function clearBjtForm() {
+      document.getElementById('circuitType').value = 'voltageDivider';
+      document.getElementById('vccInput').value = '12';
+      document.getElementById('r1Input').value = '39';
+      document.getElementById('r2Input').value = '3.9';
+      document.getElementById('rbInput').value = '240';
+      document.getElementById('rcInput').value = '2.2';
+      document.getElementById('reInput').value = '1.0';
+      document.getElementById('betaInput').value = '100';
+      document.getElementById('vbeInput').value = '0.7';
+      toggleCircuitInputs();
+    }
+
+    function copyResultsToClipboard() {
+      const ic = document.getElementById('icResult').innerText;
+      const ib = document.getElementById('ibResult').innerText;
+      const ie = document.getElementById('ieResult').innerText;
+      const vce = document.getElementById('vceResult').innerText;
+      const region = document.getElementById('regionResult').innerText;
+
+      const text = `BJT Biasing Results:\n- Collector Current (IC): ${ic}\n- Base Current (IB): ${ib}\n- Emitter Current (IE): ${ie}\n- Collector-Emitter Voltage (VCE): ${vce}\n- Operating Region: ${region}`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyResultBtn');
+        btn.innerText = '✅ Copied!';
+        setTimeout(() => { btn.innerText = '📋 Copy Results'; }, 2000);
+      });
+    }
+
+    // Initialize on load
+    window.onload = function() {
+      calculateBjtBias();
+    };
+
+    fetch('/components/header.html').then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text())).then(data => { document.getElementById('site-header').innerHTML = data; });
+    fetch('/components/footer.html').then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text())).then(data => { document.getElementById('site-footer').innerHTML = data; });
+  </script>
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
