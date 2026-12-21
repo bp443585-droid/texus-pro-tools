@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DAC Output Voltage Calculator | Digital to Analog Converter</title>
+  <meta name="description" content="Calculate DAC output voltage, LSB step size, and full-scale range from digital code, resolution, and reference voltage. Supports binary, hex, and decimal inputs." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/dac-output-voltage-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DAC Output Voltage Calculator",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An interactive digital-to-analog converter calculation utility to compute analog output voltages, LSB resolution steps, and full-scale transfer values.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-input-control { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; font-size: 1rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-input-control:focus { border-color: #2563eb; background: #ffffff; }
+    .f-textarea-field { width: 100%; height: 260px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 1rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+    .mono-font-panel { font-family: 'Courier New', Courier, monospace; font-weight: 600; font-size: 0.95rem; color: #0f172a; background: #f1f5f9; white-space: pre; }
+    .f-action-strip { display: flex; gap: 12px; margin-top: 15px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+    .sub-input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .metrics-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 15px; }
+    .metric-badge { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px; text-align: center; }
+    .metric-badge span { display: block; font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 4px; }
+    .metric-badge strong { font-size: 1.15rem; color: #0f172a; font-family: 'Courier New', Courier, monospace; }
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+    @media (max-width: 850px) { .f-wrapper { padding: 0 28px !important; } .seo-title { font-size: 1.8rem; } .seo-h2 { font-size: 1.35rem; } }
+    @media (max-width: 768px) { .f-card { padding: 25px 20px; border-radius: 20px; } .f-heading { font-size: 1.35rem; margin-bottom: 22px; } .f-io-grid { grid-template-columns: 1fr; gap: 20px; } .metrics-summary-grid { grid-template-columns: 1fr; } .f-textarea-field { height: 180px; font-size: 0.95rem; } .f-action-strip { flex-direction: column; gap: 8px; } .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; } .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; } }
+    @media (max-width: 550px) { .f-wrapper { padding: 0 24px !important; } .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; } .sub-input-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="f-wrapper">
+    <div class="f-heading"><span>⚡</span> DAC Output Voltage Calculator</div>
+    <div class="f-card">
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label>DAC Architecture Configuration</label>
+          <div class="sub-input-row">
+            <div>
+              <span style="font-size:0.75rem; color:#64748b; font-weight:600;">Resolution (N-bits)</span>
+              <input type="number" id="dacBits" class="f-input-control" value="12" min="1" max="32" oninput="calculateDacOutput()">
+            </div>
+            <div>
+              <span style="font-size:0.75rem; color:#64748b; font-weight:600;">Reference Voltage (Vref)</span>
+              <input type="number" id="dacVref" class="f-input-control" value="3.3" step="0.001" oninput="calculateDacOutput()">
+            </div>
+          </div>
+
+          <div class="sub-input-row" style="margin-top: 10px;">
+            <div>
+              <span style="font-size:0.75rem; color:#64748b; font-weight:600;">Input Format</span>
+              <select id="dacFormat" class="f-input-control" onchange="calculateDacOutput()">
+                <option value="dec">Decimal (Base 10)</option>
+                <option value="hex">Hexadecimal (0x...)</option>
+                <option value="bin">Binary (Base 2)</option>
+              </select>
+            </div>
+            <div>
+              <span style="font-size:0.75rem; color:#64748b; font-weight:600;">Output Mode</span>
+              <select id="dacMode" class="f-input-control" onchange="calculateDacOutput()">
+                <option value="unipolar">Unipolar (0 to Vref)</option>
+                <option value="bipolar">Bipolar (-Vref to +Vref)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top: 10px;">
+            <span style="font-size:0.75rem; color:#64748b; font-weight:600;">Analog Output Gain Multiplier</span>
+            <input type="number" id="dacGain" class="f-input-control" value="1.0" step="0.1" min="0.1" oninput="calculateDacOutput()">
+          </div>
+
+          <div style="margin-top: 10px;">
+            <label for="dacInputCode">Digital Input Code</label>
+            <input type="text" id="dacInputCode" class="f-input-control" value="2048" placeholder="e.g., 2048, 0x800, or 100000000000" oninput="calculateDacOutput()">
+          </div>
+        </div>
+
+        <div class="f-panel-box">
+          <label for="dacResultsConsole">Calculated Electrical Metrics</label>
+          <textarea id="dacResultsConsole" class="f-textarea-field mono-font-panel" readonly placeholder="Output calculations will appear here..."></textarea>
+        </div>
+      </div>
+
+      <div class="metrics-summary-grid">
+        <div class="metric-badge">
+          <span>Output Voltage (Vout)</span>
+          <strong id="badgeVout">1.6500 V</strong>
+        </div>
+        <div class="metric-badge">
+          <span>1 LSB Resolution</span>
+          <strong id="badgeLsb">805.66 μV</strong>
+        </div>
+        <div class="metric-badge">
+          <span>Full Scale Max (Vfs)</span>
+          <strong id="badgeVfs">3.2992 V</strong>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="calculateDacOutput()">Recalculate</button>
+        <button class="f-btn f-btn-copy" id="copyDacBtn" onclick="copyDacResult()">📋 Copy Results</button>
+        <button class="f-btn f-btn-clear" onclick="resetDacDefaults()">Reset</button>
+      </div>
+
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Precision Transfer Characteristic:</span>
+        Computations evaluate against nominal converter formulas $V_{out} = \text{Gain} \times V_{ref} \times (\text{Code} / 2^N)$ for unipolar modes, and $V_{out} = \text{Gain} \times V_{ref} \times [(\text{Code} / 2^{N-1}) - 1]$ for offset-binary bipolar modes.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h1 class="seo-title">Understanding Digital-to-Analog Converter (DAC) Output Voltage</h1>
+      <p class="seo-p">A Digital-to-Analog Converter (DAC) translates quantized discrete-time binary words into continuous physical electrical potentials or currents. Whether designing precision industrial process control loops, audio synthesizers, or microcontroller-driven sensor bias networks, calculating the precise analog voltage corresponding to a digital code is essential to verify analog front-end linearity and dynamic range.</p>
+
+      <div class="seo-callout">
+        <strong>The Fundamental DAC Theorem:</strong> A DAC cannot generate its nominal reference voltage ($V_{ref}$) at maximum digital code unless an operational amplifier gain stage is integrated. The theoretical maximum output—termed Full-Scale Voltage ($V_{FS}$)—is always exactly one Least Significant Bit ($1\text{ LSB}$) below the reference: 
+        <br><strong>$V_{FS} = V_{ref} \times \frac{2^N - 1}{2^N} = V_{ref} - 1\text{ LSB}$</strong>.
+      </div>
+
+      <h2 class="seo-h2">Mathematical Equations for DAC Transfer Functions</h2>
+      <p class="seo-p">The mathematical model linking the digital domain to the analog domain is determined by the converter's bit resolution ($N$), the voltage reference ($V_{ref}$), output buffering gain ($G$), and whether the design operates in unipolar or bipolar territory.</p>
+
+      <h3 class="seo-h3">1. Unipolar DAC Transfer Function</h3>
+      <p class="seo-p">In unipolar mode, digital code zero maps to $0.0\text{ V}$, and the digital ceiling $(2^N - 1)$ maps to just below $V_{ref}$:</p>
+      <ul class="seo-list">
+        <li><strong>Step Size ($1\text{ LSB}$):</strong> $V_{LSB} = \frac{V_{ref}}{2^N}$</li>
+        <li><strong>Analog Output ($V_{out}$):</strong> $V_{out} = G \times V_{ref} \times \left( \frac{D}{2^N} \right) = G \times D \times V_{LSB}$</li>
+        <li><strong>Maximum Full Scale ($V_{FS}$):</strong> $V_{FS} = G \times V_{ref} \times \left( \frac{2^N - 1}{2^N} \right)$</li>
+      </ul>
+
+      <h3 class="seo-h3">2. Bipolar DAC Transfer Function (Offset Binary)</h3>
+      <p class="seo-p">Bipolar converters swing symmetrically across zero volts. With offset binary coding:</p>
+      <ul class="seo-list">
+        <li>Code $0$ yields negative full scale: $-V_{ref}$</li>
+        <li>Mid-scale code $2^{N-1}$ yields zero volts: $0.000\text{ V}$</li>
+        <li>Maximum code $2^N - 1$ yields positive full scale: $+V_{ref} - 1\text{ LSB}$</li>
+        <li><strong>Transfer Formula:</strong> $V_{out} = G \times V_{ref} \times \left( \frac{D}{2^{N-1}} - 1 \right)$</li>
+      </ul>
+
+      <h2 class="seo-h2">Concrete Worked Example: 12-Bit Unipolar DAC</h2>
+      <p class="seo-p">Consider an embedded peripheral utilizing an STM32 or external SPI DAC (such as the MCP4921) with the following hardware specifications:</p>
+      <ul class="seo-list">
+        <li><strong>Resolution ($N$):</strong> 12 bits ($2^{12} = 4096$ total quantization bins)</li>
+        <li><strong>Reference Voltage ($V_{ref}$):</strong> $3.300\text{ V}$</li>
+        <li><strong>System Gain ($G$):</strong> $1.0\times$</li>
+        <li><strong>Input Hexadecimal Code:</strong> <code>0xA5C</code> (Decimal: $2652$)</li>
+      </ul>
+
+      <p class="seo-p"><strong>Step 1: Calculate the Quantum LSB Step Size</strong></p>
+      <p class="seo-p">$$V_{LSB} = \frac{3.300\text{ V}}{4096} = 0.000805664\text{ V} \approx 805.664\text{ }\mu\text{V}$$</p>
+
+      <p class="seo-p"><strong>Step 2: Compute Analog Voltage Output</strong></p>
+      <p class="seo-p">$$V_{out} = 2652 \times 805.664\text{ }\mu\text{V} = 2.13662\text{ V}$$</p>
+
+      <p class="seo-p"><strong>Step 3: Determine Percentage of Full Scale and Maximum Reach</strong></p>
+      <p class="seo-p">The maximum achievable output at digital code $4095$ is $3.300\text{ V} - 0.000805664\text{ V} = 3.299194\text{ V}$. The selected digital code corresponds to $\frac{2652}{4096} \times 100\% = 64.746\%$ of dynamic range.</p>
+
+      <h2 class="seo-h2">DAC Resolution vs. LSB Voltage Step Table</h2>
+      <p class="seo-p">The following comparison matrix exhibits the quantum voltage step size ($1\text{ LSB}$) and dynamic signal-to-noise ratio (SNR) theoretical limits across standard industrial converter architectures.</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Resolution ($N$)</th>
+              <th>Total Codes ($2^N$)</th>
+              <th>1 LSB Step ($V_{ref}=3.3\text{V}$)</th>
+              <th>1 LSB Step ($V_{ref}=5.0\text{V}$)</th>
+              <th>Theoretical SNR ($6.02N + 1.76\text{dB}$)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>8-Bit</strong></td><td>256</td><td>12.891 mV</td><td>19.531 mV</td><td>49.92 dB</td></tr>
+            <tr><td><strong>10-Bit</strong></td><td>1,024</td><td>3.223 mV</td><td>4.883 mV</td><td>61.96 dB</td></tr>
+            <tr><td><strong>12-Bit</strong></td><td>4,096</td><td>805.66 μV</td><td>1.2207 mV</td><td>74.00 dB</td></tr>
+            <tr><td><strong>14-Bit</strong></td><td>16,384</td><td>201.42 μV</td><td>305.18 μV</td><td>86.04 dB</td></tr>
+            <tr><td><strong>16-Bit</strong></td><td>65,536</td><td>50.35 μV</td><td>76.29 μV</td><td>98.08 dB</td></tr>
+            <tr><td><strong>24-Bit</strong></td><td>16,777,216</td><td>196.69 nV</td><td>298.02 nV</td><td>146.24 dB</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="seo-h2">Common Mistakes & Edge Cases in DAC System Design</h2>
+      <ul class="seo-list">
+        <li><strong>Dividing by $2^N - 1$ instead of $2^N$:</strong> Many firmware engineers assume maximum code produces exactly $V_{ref}$ and mistakenly divide by $(2^N - 1)$. In a conventional R-2R ladder or string DAC, step width is strictly $V_{ref} / 2^N$. Dividing by $2^N - 1$ creates artificial gain error in simulation.</li>
+        <li><strong>Output Buffer Headroom (Rail-to-Rail Myth):</strong> Internal or external op-amps driving the analog output rarely swing truly to $0\text{ V}$ or $V_{DD}$ under load. A single-supply DAC specified for $0\text{ V}$ to $3.3\text{ V}$ may saturate below $10\text{ mV}$ or above $3.28\text{ V}$, clipping the extreme codes.</li>
+        <li><strong>Reference Voltage Loading & Drift:</strong> Without an unbuffered precision voltage reference IC (like the REF5030 or ADR4525), drawing current from a resistive divider or noisy digital supply rail causes $V_{ref}$ sag, immediately degrading Integral Non-Linearity (INL) and absolute scale accuracy.</li>
+        <li><strong>Bipolar Format Confusion:</strong> Feeding two's-complement signed values into a DAC configured for offset binary will invert the sign or shift the output by half the dynamic range, potentially driving actuators or motors into unintended reversal states.</li>
+      </ul>
+
+      <h2 class="seo-h2">Frequently Asked Questions</h2>
+      <h3 class="seo-h3">Why does a 12-bit DAC with 3.3V reference not reach 3.3V?</h3>
+      <p class="seo-p">A 12-bit DAC provides $4096$ distinct levels from binary code $0$ to $4095$. Code $0$ represents $0\text{ V}$. Therefore, code $4095$ outputs $\frac{4095}{4096} \times 3.3\text{V} = 3.29919\text{ V}$. The missing $806\text{ }\mu\text{V}$ is exactly one LSB step. To reach or exceed $3.3\text{ V}$, you must use an active output amplifier with a gain greater than $1.000244\times$ or a higher reference voltage.</p>
+
+      <h3 class="seo-h3">How do I interpret a hexadecimal DAC input code?</h3>
+      <p class="seo-p">Hexadecimal values are base-16 representations of binary registers. For example, in a 16-bit DAC, hex code <code>0x8000</code> equals decimal $32768$. On a unipolar $5\text{V}$ DAC, this represents exact mid-scale: $5\text{V} \times (32768 / 65536) = 2.500\text{ V}$.</p>
+
+      <h3 class="seo-h3">What is the difference between INL, DNL, and quantization error?</h3>
+      <p class="seo-p">Quantization error is the inherent physical rounding step equal to $\pm 0.5\text{ LSB}$. Differential Non-Linearity (DNL) measures deviation of an actual step size from the ideal $1\text{ LSB}$ step. Integral Non-Linearity (INL) measures the maximum straight-line curvature error of the actual transfer function across the full operating spectrum.</p>
+
+      <h3 class="seo-h3">Does higher bit resolution improve absolute DC accuracy?</h3>
+      <p class="seo-p">Not necessarily. Resolution represents granularity (number of divisions), whereas accuracy is bounded by reference stability, offset error, gain error, and thermal noise. A 16-bit DAC with a poor reference and thermal drift may exhibit worse absolute voltage accuracy than a laser-trimmed 12-bit DAC.</p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script type="text/javascript">
+    function
