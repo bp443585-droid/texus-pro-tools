@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MOSFET Gate Charge Power Loss Calculator | Power Electronics Tool</title>
+  <meta name="description" content="Calculate power dissipation caused by gate charge ($P_G = Q_g \times V_{gs} \times f_{sw}$) in power MOSFETs instantly with our free online power electronics calculator." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/mosfet-gate-charge-power-loss-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "MOSFET Gate Charge Power Loss Calculator",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced power electronics utility to calculate driving power dissipation ($P_G$) from total gate charge, gate-source drive voltage, and switching frequency.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-input-field { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-input-field:focus { border-color: #2563eb; background: #ffffff; }
+    .f-select-field { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; cursor: pointer; }
+    .f-select-field:focus { border-color: #2563eb; background: #ffffff; }
+    .results-panel { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 24px; margin-top: 10px; display: flex; flex-direction: column; gap: 16px; }
+    .result-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; }
+    .result-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .result-label { font-size: 0.9rem; font-weight: 600; color: #475569; text-transform: uppercase; }
+    .result-value { font-size: 1.4rem; font-weight: 800; color: #0f172a; font-family: 'Courier New', Courier, monospace; }
+    .result-value.highlight { color: #2563eb; }
+    .f-action-strip { display: flex; gap: 12px; margin-top: 25px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+    @media (max-width: 850px) { .f-wrapper { padding: 0 28px !important; } .seo-title { font-size: 1.8rem; } .seo-h2 { font-size: 1.35rem; } }
+    @media (max-width: 768px) { .f-card { padding: 25px 20px; border-radius: 20px; } .f-heading { font-size: 1.35rem; margin-bottom: 22px; } .f-io-grid { grid-template-columns: 1fr; gap: 20px; } .f-input-field, .f-select-field { font-size: 1rem; padding: 12px; } .f-action-strip { flex-direction: column; gap: 8px; } .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; } .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; } }
+    @media (max-width: 550px) { .f-wrapper { padding: 0 24px !important; } .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; } }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="f-wrapper">
+    <div class="f-heading"><span>⚡</span> MOSFET Gate Charge Power Loss Calculator</div>
+    <div class="f-card">
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="totalQg">Total Gate Charge ($Q_g$)</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="number" id="totalQg" class="f-input-field" value="45" step="0.1" min="0" oninput="calculateGateLoss()">
+            <select id="qgUnit" class="f-select-field" style="width: 110px;" onchange="calculateGateLoss()">
+              <option value="1e-9" selected>nC</option>
+              <option value="1e-6">µC</option>
+            </select>
+          </div>
+        </div>
+        <div class="f-panel-box">
+          <label for="driveVoltage">Gate-Source Drive Voltage ($V_{gs}$)</label>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <input type="number" id="driveVoltage" class="f-input-field" value="10" step="0.1" min="0" oninput="calculateGateLoss()">
+            <span style="font-weight: 700; color: #475569; font-size: 0.95rem;">V</span>
+          </div>
+        </div>
+        <div class="f-panel-box">
+          <label for="switchingFreq">Switching Frequency ($f_{sw}$)</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="number" id="switchingFreq" class="f-input-field" value="300" step="1" min="0" oninput="calculateGateLoss()">
+            <select id="freqUnit" class="f-select-field" style="width: 130px;" onchange="calculateGateLoss()">
+              <option value="1e3" selected>kHz</option>
+              <option value="1e6">MHz</option>
+              <option value="1">Hz</option>
+            </select>
+          </div>
+        </div>
+        <div class="f-panel-box">
+          <label for="driverResistor">External Gate Resistor ($R_{g,ext}$)</label>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <input type="number" id="driverResistor" class="f-input-field" value="4.7" step="0.1" min="0" oninput="calculateGateLoss()">
+            <span style="font-weight: 700; color: #475569; font-size: 0.95rem;">Ω</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-panel">
+        <div class="result-row">
+          <span class="result-label">Driver Power Dissipation ($P_G$)</span>
+          <span class="result-value highlight" id="resPowerLoss">0.135 W</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Energy per Switching Cycle ($E_{g}$)</span>
+          <span class="result-value" id="resEnergyCycle">450.00 nJ</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Average Gate Charging Current ($I_{g(avg)}$)</span>
+          <span class="result-value" id="resAvgCurrent">13.50 mA</span>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="calculateGateLoss()">Recalculate Losses</button>
+        <button class="f-btn f-btn-copy" id="copyResultBtn" onclick="copyResultsToClipboard()">📋 Copy Results</button>
+        <button class="f-btn f-btn-clear" onclick="clearCalculator()">Clear</button>
+      </div>
+
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Engineering Formula Note:</span>
+        Total driver power is calculated using the fundamental equation $P_G = Q_g \times V_{gs} \times f_{sw}$. This power is dissipated partly inside the gate driver IC and partly across external and internal gate resistances.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Understanding MOSFET Gate Charge and Driver Power Loss</h2>
+      <p class="seo-p">In high-frequency switch-mode power supplies (SMPS), motor drives, and DC-DC converters, power MOSFETs require continuous energy to charge and discharge their internal input capacitance ($C_{iss}$). While idealized switches consume zero gate power, real-world gate drivers must inject and extract electrical charge every single switching cycle. Accurately quantifying this gate charge power loss ($P_G$) is critical for thermal management of gate driver integrated circuits and selecting appropriate bias supply rails.</p>
+      
+      <div class="seo-callout"><strong>The Fundamental Gate Loss Equation:</strong> The power dissipated by charging the MOSFET gate is directly proportional to the total gate charge ($Q_g$), the gate drive voltage amplitude ($V_{gs}$), and the switching frequency ($f_{sw}$): <b>$P_G = Q_g \cdot V_{gs} \cdot f_{sw}$</b>.</div>
+
+      <h2 class="seo-h2">Step-by-Step Worked Example</h2>
+      <p class="seo-p">Let us compute the total gate driving power loss for a medium-voltage power MOSFET used in a synchronous buck converter operating under the following parameters:</p>
+      <ul class="seo-list">
+        <li><strong>Total Gate Charge ($Q_g$):</strong> $45\text{ nC}$ (at $V_{gs} = 10\text{V}$)</li>
+        <li><strong>Gate-Source Drive Voltage ($V_{gs}$):</strong> $10\text{ V}$</li>
+        <li><strong>Switching Frequency ($f_{sw}$):</strong> $300\text{ kHz}$ ($300,000\text{ Hz}$)</li>
+      </ul>
+      <p class="seo-p"><strong>Step 1: Compute energy per switching cycle ($E_g$)</strong></p>
+      <p class="seo-p" style="font-family: 'Courier New', Courier, monospace; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">
+        $E_g = Q_g \times V_{gs} = 45 \times 10^{-9}\text{ C} \times 10\text{ V} = 4.5 \times 10^{-7}\text{ Joules} = 450\text{ nJ}$
+      </p>
+      <p class="seo-p"><strong>Step 2: Multiply by switching frequency to find total power loss ($P_G$)</strong></p>
+      <p class="seo-p" style="font-family: 'Courier New', Courier, monospace; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">
+        $P_G = E_g \times f_{sw} = 4.5 \times 10^{-7}\text{ J} \times 300,000\text{ Hz} = 0.135\text{ Watts} = 135\text{ mW}$
+      </p>
+
+      <h2 class="seo-h2">Common Mistakes & Edge Cases</h2>
+      <ul class="seo-list">
+        <li><strong>Mismatching $Q_g$ Test Conditions:</strong> Ensure that the $Q_g$ value extracted from the manufacturer datasheet corresponds to the actual gate drive voltage ($V_{gs}$) used in your design (typically $10\text{V}$ or $12\text{V}$ for standard MOSFETs, and $4.5\text{V}$ or $5\text{V}$ for logic-level devices).</li>
+        <li><strong>Neglecting Driver IC Thermal Limits:</strong> The total gate power loss $P_G$ is divided between the internal resistance of the gate driver IC and external gate resistors. If $P_G$ exceeds the thermal dissipation capability of the driver package, the IC will overheat.</li>
+        <li><strong>Overlooking Miller Plateau Effects:</strong> During turn-on and turn-off transitions, the drain-to-source voltage changes rapidly, causing Miller capacitance ($C_{gd}$) feedback. While overall energy per cycle remains $Q_g \cdot V_{gs}$, instantaneous peak currents depend heavily on driver output impedance.</li>
+        <li><strong>Forgetting Dead-Time and Frequency Variations:</strong> In variable-frequency resonant converters (like LLC converters), calculate worst-case power loss at the maximum operating frequency ($f_{max}$).</li>
+      </ul>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead><tr><th>Parameter</th><th>Symbol</th><th>Typical Range</th><th>Engineering Significance</th></tr></thead>
+          <tbody>
+            <tr><td>Total Gate Charge</td><td><b>$Q_g$</b></td><td>$10\text{ nC}$ to $300\text{ nC}$</td><td>Governs total charge required to switch state.</td></tr>
+            <tr><td>Drive Voltage</td><td><b>$V_{gs}$</b></td><td>$4.5\text{ V}$ to $15\text{ V}$</td><td>Determines channel enhancement and overdrive energy.</td></tr>
+            <tr><td>Switching Frequency</td><td><b>$f_{sw}$</b></td><td>$100\text{ kHz}$ to $2\text{ MHz}$</td><td>Direct linear multiplier for dynamic power dissipation.</td></tr>
+            <tr><td>Average Gate Current</td><td><b>$I_{g(avg)}$</b></td><td>$5\text{ mA}$ to $150\text{ mA}$</td><td>Required continuous current from bias LDO or bootstrap supply.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="seo-h2">Frequently Asked Questions</h2>
+      
+      <h3 class="seo-h3">Where does the gate charge power loss actually dissipate?</h3>
+      <p class="seo-p">The energy delivered by the gate driver is split into two main thermal paths: half of the energy is dissipated inside the internal pull-up/pull-down transistors of the gate driver IC during turn-on, and the remaining half is dissipated across the external gate resistor ($R_{g,ext}$) and internal gate resistance ($R_{g,int}$) of the MOSFET during turn-off.</p>
+
+      <h3 class="seo-h3">Does higher switching frequency increase gate loss linearly?</h3>
+      <p class="seo-p">Yes. Because gate power loss is calculated as $P_G = Q_g \cdot V_{gs} \cdot f_{sw}$, doubling the switching frequency directly doubles the power dissipated in the gate driving circuit, making thermal management crucial in MHz-range converters.</p>
+
+      <h3 class="seo-h3">Why do some designers use lower gate-source voltages?</h3>
+      <p class="seo-p">Lowering $V_{gs}$ (e.g., from $12\text{V}$ to $6\text{V}$) proportionally reduces gate charge power loss and can decrease turn-on/turn-off switching losses in certain topologies, but it increases conduction losses ($R_{ds(on)}$) because the MOSFET channel is less fully enhanced.</p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script type="text/javascript">
+    function calculateGateLoss() {
+      const qgInput = parseFloat(document.getElementById('totalQg').value) || 0;
+      const qgMultiplier = parseFloat(document.getElementById('qgUnit').value) || 1e-9;
+      const qg = qgInput * qgMultiplier;
+
+      const vgs = parseFloat(document.getElementById('driveVoltage').value) || 0;
+
+      const freqInput = parseFloat(document.getElementById('switchingFreq').value) || 0;
+      const freqMultiplier = parseFloat(document.getElementById('freqUnit').value) || 1;
+      const fsw = freqInput * freqMultiplier;
+
+      // Formulas
+      const energyCycle = qg * vgs; // Joules
+      const powerLoss = energyCycle * fsw; // Watts
+      const avgCurrent = qg * fsw; // Amperes
+
+      // Formatting results
+      document.getElementById('resPowerLoss').innerText = formatPower(powerLoss);
+      document.getElementById('resEnergyCycle').innerText = formatEnergy(energyCycle);
+      document.getElementById('resAvgCurrent').innerText = formatCurrent(avgCurrent);
+    }
+
+    function formatPower(watts) {
+      if (watts >= 1) return watts.toFixed(3) + ' W';
+      if (watts >= 1e-3) return (watts * 1e3).toFixed(2) + ' mW';
+      return (watts * 1e6).toFixed(2) + ' µW';
+    }
+
+    function formatEnergy(joules) {
+      if (joules >= 1e-3) return (joules * 1e3).toFixed(3) + ' mJ';
+      if (joules >= 1e-6) return (joules * 1e6).toFixed(2) + ' µJ';
+      return (joules * 1e9).toFixed(2) + ' nJ';
+    }
+
+    function formatCurrent(amps) {
+      if (amps >= 1) return amps.toFixed(3) + ' A';
+      if (amps >= 1e-3) return (amps * 1e3).toFixed(2) + ' mA';
+      return (amps * 1e6).toFixed(2) + ' µA';
+    }
+
+    function clearCalculator() {
+      document.getElementById('totalQg').value = '';
+      document.getElementById('driveVoltage').value = '';
+      document.getElementById('switchingFreq').value = '';
+      document.getElementById('driverResistor').value = '';
+      document.getElementById('resPowerLoss').innerText = '0.000 W';
+      document.getElementById('resEnergyCycle').innerText = '0.00 nJ';
+      document.getElementById('resAvgCurrent').innerText = '0.00 mA';
+    }
+
+    function copyResultsToClipboard() {
+      const power = document.getElementById('resPowerLoss').innerText;
+      const energy = document.getElementById('resEnergyCycle').innerText;
+      const current = document.getElementById('resAvgCurrent').innerText;
+      
+      const textToCopy = `MOSFET Gate Charge Power Loss Results:\n- Driver Power Dissipation (PG): ${power}\n- Energy per Switching Cycle (Eg): ${energy}\n- Average Gate Current (Ig): ${current}`;
+      
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const btn = document.getElementById('copyResultBtn');
+        const originalText = btn.innerText;
+        btn.innerText = '✅ Copied Successfully!';
+        setTimeout(() => {
+          btn.innerText = originalText;
+        }, 2000);
+      });
+    }
+
+    // Run initial calculation on load
+    window.onload = function() {
+      calculateGateLoss();
+    };
+
+    fetch('/components/header.html').then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text())).then(data => { document.getElementById('site-header').innerHTML = data; });
+    fetch('/components/footer.html').then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text())).then(data => { document.getElementById('site-footer').innerHTML = data; });
+  </script>
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
