@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Decibel Gain to Linear Ratio Converter | Free dB to Ratio Tool</title>
+  <meta name="description" content="Convert decibel gain (dB) to linear voltage, current, and power ratios instantly. Calculate bidirectional dB and linear multiplier values with exact RF and audio formulas." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/decibel-gain-to-linear-ratio-converter/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Decibel Gain to Linear Ratio Converter",
+    "operatingSystem": "Web",
+    "applicationCategory": "EngineeringApplication",
+    "description": "An interactive engineering calculator that converts logarithmic decibel gain (dB) into linear voltage, amplitude, and power ratios with bidirectional recalculation.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-input-field { width: 100%; height: 56px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 0 16px; font-size: 1.15rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; font-weight: 600; }
+    .f-input-field:focus { border-color: #2563eb; background: #ffffff; }
+    .f-select-field { width: 100%; height: 56px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 0 16px; font-size: 1rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; font-weight: 600; cursor: pointer; }
+    .f-select-field:focus { border-color: #2563eb; background: #ffffff; }
+    .calc-mode-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+    .mode-btn { background: #f8fafc; border: 2px solid #e2e8f0; padding: 14px 16px; border-radius: 14px; font-weight: 700; font-size: 0.95rem; color: #475569; cursor: pointer; text-align: center; transition: all 0.2s ease; }
+    .mode-btn.active { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+    .result-display-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 20px 0; }
+    .result-stat-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 20px; text-align: left; }
+    .result-stat-box .stat-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; margin-bottom: 6px; }
+    .result-stat-box .stat-value { font-size: 1.45rem; font-weight: 800; color: #0f172a; word-break: break-word; font-family: 'Courier New', Courier, monospace; }
+    .result-stat-box .stat-sub { font-size: 0.8rem; color: #64748b; margin-top: 4px; font-weight: 500; }
+    .preset-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px 0; align-items: center; }
+    .preset-chips span { font-size: 0.82rem; font-weight: 700; color: #475569; text-transform: uppercase; margin-right: 4px; }
+    .chip { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+    .chip:hover { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+    .formula-banner { margin-top: 18px; font-size: 0.88rem; line-height: 1.5; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 14px 18px; border-radius: 14px; text-align: left; }
+    .formula-banner code { font-family: 'Courier New', Courier, monospace; font-weight: 700; color: #1d4ed8; }
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+    .example-box { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 22px; margin: 24px 0; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); }
+    .example-step { margin-bottom: 12px; padding-left: 12px; border-left: 3px solid #2563eb; }
+    @media (max-width: 850px) { .f-wrapper { padding: 0 28px !important; } .seo-title { font-size: 1.8rem; } .seo-h2 { font-size: 1.35rem; } .result-display-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .f-card { padding: 25px 20px; border-radius: 20px; } .f-heading { font-size: 1.35rem; margin-bottom: 22px; } .f-io-grid { grid-template-columns: 1fr; gap: 16px; } .calc-mode-grid { grid-template-columns: 1fr; } .f-action-strip { flex-direction: column; gap: 8px; } .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; } .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; } }
+    @media (max-width: 550px) { .f-wrapper { padding: 0 24px !important; } .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; } }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="f-wrapper">
+    <div class="f-heading"><span>📡</span> Decibel Gain to Linear Ratio Converter</div>
+    <div class="f-card">
+      <label style="font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; display: block;">Select Domain / System Quantity</label>
+      <div class="calc-mode-grid">
+        <button type="button" class="mode-btn active" id="modeFieldBtn" onclick="setMode('field')">
+          Voltage / Current / Amplitude<br>
+          <small style="font-weight: 500; font-size: 0.8rem; opacity: 0.9;">Factor 20 (Field Quantities)</small>
+        </button>
+        <button type="button" class="mode-btn" id="modePowerBtn" onclick="setMode('power')">
+          Power / Intensity / Energy<br>
+          <small style="font-weight: 500; font-size: 0.8rem; opacity: 0.9;">Factor 10 (Power Quantities)</small>
+        </button>
+      </div>
+
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="dbInput">Decibel Gain / Loss (dB)</label>
+          <input type="number" step="any" id="dbInput" class="f-input-field" placeholder="e.g., 6.02, 20, -3" oninput="convertFromDb()" />
+        </div>
+        <div class="f-panel-box">
+          <label for="linearInput">Linear Ratio Factor (Multiplier)</label>
+          <input type="number" step="any" min="0.000000001" id="linearInput" class="f-input-field" placeholder="e.g., 2.0, 10, 0.5" oninput="convertFromLinear()" />
+        </div>
+      </div>
+
+      <div class="preset-chips">
+        <span>Quick Presets:</span>
+        <button type="button" class="chip" onclick="applyPreset(3)">+3 dB</button>
+        <button type="button" class="chip" onclick="applyPreset(-3)">-3 dB (Half Power)</button>
+        <button type="button" class="chip" onclick="applyPreset(6)">+6 dB</button>
+        <button type="button" class="chip" onclick="applyPreset(-6)">-6 dB</button>
+        <button type="button" class="chip" onclick="applyPreset(10)">+10 dB</button>
+        <button type="button" class="chip" onclick="applyPreset(20)">+20 dB</button>
+        <button type="button" class="chip" onclick="applyPreset(-20)">-20 dB</button>
+        <button type="button" class="chip" onclick="applyPreset(40)">+40 dB</button>
+      </div>
+
+      <div class="result-display-grid">
+        <div class="result-stat-box">
+          <div class="stat-label" id="ratioStatLabel">Linear Voltage Gain (Vout / Vin)</div>
+          <div class="stat-value" id="linearStatValue">1.0000</div>
+          <div class="stat-sub" id="linearFractionSub">Direct Multiplier: 1×</div>
+        </div>
+        <div class="result-stat-box">
+          <div class="stat-label">Percentage Variation</div>
+          <div class="stat-value" id="percentStatValue">0.00%</div>
+          <div class="stat-sub" id="percentStatSub">Relative to unity input</div>
+        </div>
+        <div class="result-stat-box">
+          <div class="stat-label">Attenuation / Reciprocal</div>
+          <div class="stat-value" id="reciprocalStatValue">1.0000</div>
+          <div class="stat-sub" id="reciprocalStatSub">Inverse factor (1 / Ratio)</div>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="recalculateCurrent()">Recompute</button>
+        <button class="f-btn f-btn-copy" id="copyResultBtn" onclick="copyConverterResult()">📋 Copy Linear Ratio</button>
+        <button class="f-btn f-btn-clear" onclick="resetCalculator()">Reset</button>
+      </div>
+
+      <div class="formula-banner" id="formulaBannerText">
+        <strong>Active Formula:</strong> <code>Ratio = 10^(dB / 20)</code> | <strong>Inverse:</strong> <code>dB = 20 × log10(Ratio)</code>
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h1 class="seo-title">Understanding Decibel Gain and Linear Ratios in Audio, RF, and Electronics</h1>
+      <p class="seo-p">The decibel (dB) is a dimensionless logarithmic unit utilized across acoustic engineering, radio frequency (RF) design, instrumentation, and control theory to describe the relative proportion between two physical quantities. Because human sensory perception of sound and optical brightness behaves logarithmically, and electronic transmission lines exhibit exponential signal decay, decibel scales compress vast numerical spans—ranging from microvolts to kilovolts or picowatts to megawatts—into manageable mathematical values.</p>
+
+      <div class="seo-callout">
+        <strong>Core Principle:</strong> A decibel does not quantify an absolute physical quantity by itself; it expresses a logarithmic ratio of an output level relative to an input reference level. Converting dB back to a linear scale reveals the actual physical multiplier applied to your voltage, current, pressure, or electrical power.
+      </div>
+
+      <h2 class="seo-h2">The Fundamental Difference: Field Ratios vs. Power Ratios</h2>
+      <p class="seo-p">When calculating linear ratios from decibels, selecting the proper physical domain is the most critical step. Decibels originate from the Bel (named after Alexander Graham Bell), defined as the base-10 logarithm of a power ratio:</p>
+      
+      <h3 class="seo-h3">1. Power Quantities (Factor of 10)</h3>
+      <p class="seo-p">When measuring electromagnetic radiant power, optical flux, acoustic intensity, or thermal dissipation, the power linear ratio is derived using:</p>
+      <div class="seo-callout" style="border-left-color: #059669;">
+        $$P_{\text{ratio}} = \frac{P_{\text{out}}}{P_{\text{in}}} = 10^{\left(\frac{\text{dB}}{10}\right)}$$
+        $$\text{dB} = 10 \times \log_{10}\left(\frac{P_{\text{out}}}{P_{\text{in}}}\right)$$
+      </div>
+
+      <h3 class="seo-h3">2. Voltage, Current, and Field Quantities (Factor of 20)</h3>
+      <p class="seo-p">Field quantities include electrical voltage, electric current, sound pressure level (SPL), and magnetic flux density. According to Joule's and Ohm's laws, power dissipated across a fixed resistive load ($R$) is proportional to the square of the voltage ($P = V^2 / R$) or current ($P = I^2 \times R$). Substituting $V^2$ inside the logarithmic function pulls the exponent out as a multiplier ($10 \times 2 = 20$):</p>
+      <div class="seo-callout" style="border-left-color: #2563eb;">
+        $$V_{\text{ratio}} = \frac{V_{\text{out}}}{V_{\text{in}}} = 10^{\left(\frac{\text{dB}}{20}\right)}$$
+        $$\text{dB} = 20 \times \log_{10}\left(\frac{V_{\text{out}}}{V_{\text{in}}}\right)$$
+      </div>
+
+      <h2 class="seo-h2">Concrete Worked Example: Step-by-Step Calculation</h2>
+      <p class="seo-p">Consider an audio preamplifier circuit delivering a measured voltage gain of <strong>+18 dB</strong> into a matched 600&nbsp;&Omega; impedance. How many times larger is the output voltage waveform compared to the incoming microphone signal?</p>
+      
+      <div class="example-box">
+        <div class="example-step">
+          <strong>Step 1: Identify the quantity domain.</strong><br>
+          Voltage is a field quantity, requiring the factor 20 formula rather than 10.
+        </div>
+        <div class="example-step">
+          <strong>Step 2: Set up the linear conversion equation.</strong><br>
+          $$V_{\text{ratio}} = 10^{\left(\frac{+18}{20}\right)} = 10^{0.90}$$
+        </div>
+        <div class="example-step">
+          <strong>Step 3: Compute the exponent.</strong><br>
+          $$10^{0.90} \approx 7.943282$$
+          The amplifier magnifies input voltage by an exact linear factor of <strong>7.943&times;</strong>.
+        </div>
+        <div class="example-step">
+          <strong>Step 4: Determine equivalent power amplification.</strong><br>
+          Because both signals operate across the same impedance, power scales as the square of voltage ratio:<br>
+          $$P_{\text{ratio}} = (7.943282)^2 \approx 63.096$$<br>
+          Verifying with the power equation: $10^{(18/10)} = 10^{1.80} \approx 63.096$. An 18 dB gain multiplies electrical power by <strong>63.1&times;</strong> while amplifying voltage by <strong>7.94&times;</strong>.
+        </div>
+      </div>
+
+      <h2 class="seo-h2">Decibel to Linear Reference Table</h2>
+      <p class="seo-p">The reference chart below outlines common benchmark values encountered in RF front-ends, audio mixing consoles, filter design, and analog signal processing:</p>
+      
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Gain / Loss (dB)</th>
+              <th>Voltage Ratio ($V_{\text{out}}/V_{\text{in}}$)</th>
+              <th>Power Ratio ($P_{\text{out}}/P_{\text{in}}$)</th>
+              <th>Linear Percentage</th>
+              <th>Typical Real-World Application</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>-40 dB</strong></td>
+              <td>0.0100 (1/100)</td>
+              <td>0.0001 (1/10,000)</td>
+              <td>1.0% (Voltage)</td>
+              <td>Noise floor suppression, high isolation switches</td>
+            </tr>
+            <tr>
+              <td><strong>-20 dB</strong></td>
+              <td>0.1000 (1/10)</td>
+              <td>0.0100 (1/100)</td>
+              <td>10.0% (Voltage)</td>
+              <td>Standard audio pad attenuator switch</td>
+            </tr>
+            <tr>
+              <td><strong>-6 dB</strong></td>
+              <td>0.5012 (~1/2)</td>
+              <td>0.2512 (~1/4)</td>
+              <td>50.1% (Voltage)</td>
+              <td>Voltage divider half-amplitude point, 6 dB/octave slope</td>
+            </tr>
+            <tr>
+              <td><strong>-3 dB</strong></td>
+              <td>0.7071 ($1/\sqrt{2}$)</td>
+              <td>0.5012 (~1/2)</td>
+              <td>70.7% (Voltage)</td>
+              <td>Cutoff frequency ($f_c$), half-power bandwidth</td>
+            </tr>
+            <tr>
+              <td><strong>0 dB</strong></td>
+              <td>1.0000 (1:1)</td>
+              <td>1.0000 (1:1)</td>
+              <td>100% (Unity)</td>
+              <td>Unity gain buffer, passive pass-through, no change</td>
+            </tr>
+            <tr>
+              <td><strong>+3 dB</strong></td>
+              <td>1.4142 ($\sqrt{2}$)</td>
+              <td>1.9953 (~2&times;)</td>
+              <td>+41.4% (Voltage)</td>
+              <td>Power doubling in RF transmitter stages</td>
+            </tr>
+            <tr>
+              <td><strong>+6 dB</strong></td>
+              <td>1.9953 (~2&times;)</td>
+              <td>3.9811 (~4&times;)</td>
+              <td>+100% (Voltage)</td>
+              <td>Voltage doubling (e.g., balanced audio summing)</td>
+            </tr>
+            <tr>
+              <td><strong>+10 dB</strong></td>
+              <td>3.1623</td>
+              <td>10.0000 (10&times;)</td>
+              <td>+216.2%</td>
+              <td>Order of magnitude power amplification</td>
+            </tr>
+            <tr>
+              <td><strong>+20 dB</strong></td>
+              <td>10.0000 (10&times;)</td>
+              <td>100.0000 (100&times;)</td>
+              <td>+900%</td>
+              <td>Tenfold voltage multiplier; standard op-amp gain stage</td>
+            </tr>
+            <tr>
+              <td><strong>+40 dB</strong></td>
+              <td>100.0000 (100&times;)</td>
+              <td>10,000.00</td>
+              <td>+9,900%</td>
+              <td>High-gain instrumentation amplifier, phono preamp</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="seo-h2">Common Mistakes &amp; Edge Cases</h2>
+      <ul class="seo-list">
+        <li><strong>Mixing Voltage and Power Multipliers:</strong> Applying factor 10 to a voltage signal produces an
