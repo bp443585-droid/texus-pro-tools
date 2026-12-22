@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Options Profit Calculator | Calculate Call & Put Returns</title>
+  <meta name="description" content="Calculate potential profit, loss, break-even points, and risk-reward ratios for long calls, long puts, covered calls, and option spreads instantly." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/options-profit-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Options Profit Calculator Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "FinanceApplication",
+    "description": "An advanced options trading financial utility to project payoff profiles, break-even stock prices, maximum risk, and return percentages for standard single and multi-leg derivative positions.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-select-field, .f-input-field { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-select-field:focus, .f-input-field:focus { border-color: #2563eb; background: #ffffff; }
+    .f-results-panel { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; }
+    .f-result-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; }
+    .f-result-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .f-result-label { font-size: 0.9rem; color: #475569; font-weight: 600; text-transform: uppercase; }
+    .f-result-value { font-size: 1.25rem; font-weight: 800; color: #0f172a; }
+    .f-result-value.positive { color: #16a34a; }
+    .f-result-value.negative { color: #dc2626; }
+    .f-action-strip { display: flex; gap: 12px; margin-top: 20px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+    @media (max-width: 850px) { .f-wrapper { padding: 0 28px !important; } .seo-title { font-size: 1.8rem; } .seo-h2 { font-size: 1.35rem; } }
+    @media (max-width: 768px) { .f-card { padding: 25px 20px; border-radius: 20px; } .f-heading { font-size: 1.35rem; margin-bottom: 22px; } .f-io-grid { grid-template-columns: 1fr; gap: 20px; } .f-action-strip { flex-direction: column; gap: 8px; } .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; } .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; } }
+    @media (max-width: 550px) { .f-wrapper { padding: 0 24px !important; } .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; } }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="f-wrapper">
+    <div class="f-heading"><span>📈</span> Options Profit Calculator</div>
+    <div class="f-card">
+      <div class="f-io-grid">
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div class="f-panel-box">
+            <label for="strategySelect">Option Strategy</label>
+            <select id="strategySelect" class="f-select-field" onchange="calculateOptionsProfit()">
+              <option value="long_call">Long Call (Buy Call)</option>
+              <option value="long_put">Long Put (Buy Put)</option>
+              <option value="covered_call">Covered Call (Buy Stock + Sell Call)</option>
+              <option value="bull_call_spread">Bull Call Spread</option>
+            </select>
+          </div>
+          <div class="f-panel-box">
+            <label for="strikePrice">Strike Price ($)</label>
+            <input type="number" id="strikePrice" class="f-input-field" value="100" step="0.5" oninput="calculateOptionsProfit()">
+          </div>
+          <div class="f-panel-box" id="strike2Box" style="display: none;">
+            <label for="strikePrice2">Higher Strike Price ($)</label>
+            <input type="number" id="strikePrice2" class="f-input-field" value="105" step="0.5" oninput="calculateOptionsProfit()">
+          </div>
+          <div class="f-panel-box">
+            <label for="premiumPaid">Option Premium Paid / Received ($)</label>
+            <input type="number" id="premiumPaid" class="f-input-field" value="3.50" step="0.05" oninput="calculateOptionsProfit()">
+          </div>
+          <div class="f-panel-box" id="premium2Box" style="display: none;">
+            <label for="premiumReceived2">Higher Strike Premium Received ($)</label>
+            <input type="number" id="premiumReceived2" class="f-input-field" value="1.20" step="0.05" oninput="calculateOptionsProfit()">
+          </div>
+          <div class="f-panel-box" id="stockPriceBox" style="display: none;">
+            <label for="stockPurchasePrice">Stock Purchase Price ($)</label>
+            <input type="number" id="stockPurchasePrice" class="f-input-field" value="98.00" step="0.5" oninput="calculateOptionsProfit()">
+          </div>
+          <div class="f-panel-box">
+            <label for="targetStockPrice">Target Stock Price at Expiry ($)</label>
+            <input type="number" id="targetStockPrice" class="f-input-field" value="110" step="0.5" oninput="calculateOptionsProfit()">
+          </div>
+          <div class="f-panel-box">
+            <label for="contractsCount">Number of Contracts</label>
+            <input type="number" id="contractsCount" class="f-input-field" value="1" min="1" step="1" oninput="calculateOptionsProfit()">
+          </div>
+        </div>
+        <div class="f-panel-box">
+          <label>Payoff & Risk Analysis</label>
+          <div class="f-results-panel">
+            <div class="f-result-row">
+              <span class="f-result-label">Net Profit / Loss</span>
+              <span id="netProfitDisplay" class="f-result-value positive">+$650.00</span>
+            </div>
+            <div class="f-result-row">
+              <span class="f-result-label">Return on Investment</span>
+              <span id="roiDisplay" class="f-result-value positive">+185.71%</span>
+            </div>
+            <div class="f-result-row">
+              <span class="f-result-label">Break-Even Point</span>
+              <span id="breakEvenDisplay" class="f-result-value">$103.50</span>
+            </div>
+            <div class="f-result-row">
+              <span class="f-result-label">Maximum Risk</span>
+              <span id="maxLossDisplay" class="f-result-value negative">-$350.00</span>
+            </div>
+            <div class="f-result-row">
+              <span class="f-result-label">Maximum Potential Reward</span>
+              <span id="maxProfitDisplay" class="f-result-value positive">Unlimited</span>
+            </div>
+          </div>
+          <div style="margin-top: auto; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 12px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+            <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Standard Contract Multiplier Notice:</span>
+            All calculations automatically multiply single share premiums by 100 shares per standard exchange contract.
+          </div>
+        </div>
+      </div>
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="calculateOptionsProfit()">Recalculate Profit</button>
+        <button class="f-btn f-btn-copy" id="copyResultBtn" onclick="copyResultsToClipboard()">📋 Copy Results Summary</button>
+        <button class="f-btn f-btn-clear" onclick="clearCalculatorWorkspace()">Reset</button>
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering Options Profit Calculations & Risk Metrics</h2>
+      <p class="seo-p">Options trading offers powerful leverage and non-linear risk profiles, but calculating potential payoffs manually can lead to costly mistakes. Our <strong>Options Profit Calculator</strong> is designed to give traders instant visibility into expected profit or loss, break-even thresholds, maximum risk, and return on investment across popular single-leg and multi-leg strategies.</p>
+      
+      <div class="seo-callout"><strong>The Options Multiplier Rule:</strong> Standard equity options in the US markets control exactly 100 shares of the underlying stock. When an option contract trades at a premium of $3.50, your actual capital commitment per contract is $350.00 ($3.50 × 100).</div>
+
+      <h2 class="seo-h2">Understanding Core Option Payoff Strategies</h2>
+      <p class="seo-p">Different market conditions require distinct derivatives structures. Selecting the appropriate strategy depends on your directional bias and volatility expectations.</p>
+      
+      <h3 class="seo-h3">1. Long Call (Bullish Speculation)</h3>
+      <p class="seo-p">You buy a call option anticipating that the underlying stock price will rise significantly above the strike price plus the premium paid before expiration. Your maximum loss is strictly limited to the premium paid, while your upside profit potential is theoretically unlimited.</p>
+
+      <h3 class="seo-h3">2. Long Put (Bearish Speculation)</h3>
+      <p class="seo-p">You purchase a put option expecting the underlying stock to fall below the strike price minus the premium. Maximum risk is limited to the debit paid to open the contract, and maximum profit occurs if the stock drops to zero.</p>
+
+      <h3 class="seo-h3">3. Covered Call (Income Generation)</h3>
+      <p class="seo-p">You hold 100 shares of the underlying stock and simultaneously sell one call option against those shares to collect immediate premium income. This cushions modest downside moves but caps your maximum upside return at the strike price.</p>
+
+      <h3 class="seo-h3">4. Bull Call Spread (Defined Risk Upward Bet)</h3>
+      <p class="seo-p">You buy a lower strike call and sell a higher strike call simultaneously. This reduces your upfront cost compared to a single long call, but caps your maximum profit at the difference between strikes minus the net debit paid.</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Strategy</th>
+              <th>Market Bias</th>
+              <th>Max Profit</th>
+              <th>Max Loss</th>
+              <th>Break-Even Formula</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Long Call</strong></td>
+              <td>Bullish</td>
+              <td>Unlimited</td>
+              <td>Net Premium Paid</td>
+              <td>Strike + Premium</td>
+            </tr>
+            <tr>
+              <td><strong>Long Put</strong></td>
+              <td>Bearish</td>
+              <td>(Strike - Premium) × 100</td>
+              <td>Net Premium Paid</td>
+              <td>Strike - Premium</td>
+            </tr>
+            <tr>
+              <td><strong>Covered Call</strong></td>
+              <td>Neutral to Bullish</td>
+              <td>(Strike - Stock Cost) + Premium</td>
+              <td>Stock Cost - Premium</td>
+              <td>Stock Cost - Premium</td>
+            </tr>
+            <tr>
+              <td><strong>Bull Call Spread</strong></td>
+              <td>Moderately Bullish</td>
+              <td>(Strike 2 - Strike 1) - Net Debit</td>
+              <td>Net Debit Paid</td>
+              <td>Lower Strike + Net Debit</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="seo-h2">Concrete Worked Example</h2>
+      <p class="seo-p">Let us walk through a practical trade calculation using our tool:</p>
+      <ul class="seo-list">
+        <li><strong>Strategy:</strong> Long Call</li>
+        <li><strong>Strike Price:</strong> $100.00</li>
+        <li><strong>Premium Paid:</strong> $3.50 ($350 total per contract)</li>
+        <li><strong>Target Stock Price at Expiry:</strong> $110.00</li>
+        <li><strong>Contracts:</strong> 1 contract (100 shares)</li>
+      </ul>
+      <p class="seo-p"><strong>Step-by-Step Calculation:</strong></p>
+      <ol class="seo-list">
+        <li><strong>Break-Even Point:</strong> $100.00 (Strike) + $3.50 (Premium) = <strong>$103.50</strong>. The stock must close above $103.50 at expiration for the trade to be profitable.</li>
+        <li><strong>Intrinsic Value at Target ($110):</strong> $110.00 - $100.00 = $10.00 per share ($1,000 total value).</li>
+        <li><strong>Net Profit:</strong> Total Value ($1,000) - Initial Premium Paid ($350) = <strong>+$650.00</strong>.</li>
+        <li><strong>Return on Investment (ROI):</strong> ($650 profit / $350 risk) × 100 = <strong>+185.71%</strong>.</li>
+      </ol>
+
+      <h2 class="seo-h2">Common Mistakes & Edge Cases</h2>
+      <ul class="seo-list">
+        <li><strong>Ignoring Commission and Transaction Fees:</strong> Brokerage fees per contract can eat into net profits, especially on multi-leg spread strategies with high execution frequency.</li>
+        <li><strong>Confusing Share Price vs. Total Contract Cost:</strong> Always remember that quotes are per share; multiply by 100 to calculate your true cash outlay.</li>
+        <li><strong>Neglecting Implied Volatility (IV) Crush:</strong> Holding long options through major earnings announcements often results in sharp IV drops that depress option values even if the stock moves in your favor.</li>
+        <li><strong>Forgetting Expiration Time Decay (Theta):</strong> Options lose value as time passes. Reaching your target stock price too close to expiration may yield lower returns than anticipated.</li>
+      </ul>
+
+      <h2 class="seo-h2">Frequently Asked Questions (FAQ)</h2>
+      
+      <h3 class="seo-h3">What is the break-even point on a long call option?</h3>
+      <p class="seo-p">The break-even stock price for a long call is calculated by taking the strike price and adding the per-share premium paid. For example, a $105 strike call bought for $4.00 breaks even when the stock hits $109.00 at expiration.</p>
+
+      <h3 class="seo-h3">How does time decay (Theta) affect my options profit?</h3>
+      <p class="seo-p">Theta represents the daily rate at which an option loses its external (time) value. This calculator assumes an expiration payoff scenario; mid-trade valuations are also impacted by changes in implied volatility and time decay.</p>
+
+      <h3 class="seo-h3">What is the maximum risk when buying a put option?</h3>
+      <p class="seo-p">Your maximum risk when buying any standard put option is strictly limited to the exact premium you paid to enter the contract, regardless of how high the underlying stock price climbs.</p>
+
+      <h3 class="seo-h3">Can I calculate multi-leg option spreads with this tool?</h3>
+      <p class="seo-p">Yes. The calculator supports vertical spreads like Bull Call Spreads, allowing you to input two distinct strike prices and net premiums to calculate capped risk and reward.</p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script type="text/javascript">
+    function calculateOptionsProfit() {
+      const strategy = document.getElementById('strategySelect').value;
+      const strike1 = parseFloat(document.getElementById('strikePrice').value) || 0;
+      const strike2 = parseFloat(document.getElementById('strikePrice2').value) || 0;
+      const premium1 = parseFloat(document.getElementById('premiumPaid').value) || 0;
+      const premium2 = parseFloat(document.getElementById('premiumReceived2').value) || 0;
+      const stockCost = parseFloat(document.getElementById('stockPurchasePrice').value) || 0;
+      const targetStock = parseFloat(document.getElementById('targetStockPrice').value) || 0;
+      const contracts = parseInt(document.getElementById('contractsCount').value) || 1;
+      const multiplier = contracts * 100;
+
+      // Toggle UI boxes based on strategy
+      const strike2Box = document.getElementById('strike2Box');
+      const premium2Box = document.getElementById('premium2Box');
+      const stockPriceBox = document.getElementById('stockPriceBox');
+
+      strike2Box.style.display = (strategy === 'bull_call_spread') ? 'flex' : 'none';
+      premium2Box.style.display = (strategy === 'bull_call_spread') ? 'flex' : 'none';
+      stockPriceBox.style.display = (strategy === 'covered_call') ? 'flex' : 'none';
+
+      let profit = 0;
+      let maxLoss = 0;
+      let maxProfit = 'Unlimited';
+      let breakEven = 0;
+      let roi = 0;
+      let initialInvestment = 0;
+
+      if (strategy === 'long_call') {
+        initialInvestment = premium1 * multiplier;
+        maxLoss = -initialInvestment;
+        breakEven = strike1 + premium1;
+        const intrinsic = Math.max(0, targetStock - strike1) * multiplier;
+        profit = intrinsic - initialInvestment;
+        roi = initialInvestment > 0 ? (profit / initialInvestment) * 100 : 0;
+      } else if (strategy === 'long_put') {
+        initialInvestment = premium1 * multiplier;
+        maxLoss = -initialInvestment;
+        breakEven = strike1 - premium1;
+        const intrinsic = Math.max(0, strike1 - targetStock) * multiplier;
+        profit = intrinsic - initialInvestment;
+        maxProfit = '$' + ((strike1 - premium1) * multiplier).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        roi = initialInvestment > 0 ? (profit / initialInvestment) * 100 : 0;
+      } else if (strategy === 'covered_call') {
+        initialInvestment = (stockCost - premium1) * multiplier;
+        maxLoss = -initialInvestment;
+        breakEven = stockCost - premium1;
+        const effectiveStockSale = Math.min(targetStock, strike1);
+        const stockProfit = (effectiveStockSale - stockCost) * multiplier;
+        const optionProfit = premium1 * multiplier; // collected and kept
+        profit = stockProfit + optionProfit;
+        maxProfit = '$' + (((strike1 - stockCost) + premium1) * multiplier).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        roi = initialInvestment > 0 ? (profit / initialInvestment) * 100 : 0;
+      } else if (strategy === 'bull_call_spread') {
+        const netDebit = premium1 - premium2;
+        initialInvestment = netDebit * multiplier;
+        maxLoss = -initialInvestment;
+        breakEven = strike1 + netDebit;
+        const spreadWidth = strike2 - strike1;
+        maxProfit = '$' + ((spreadWidth - netDebit) * multiplier).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        
+        let payoffPerShare = 0;
+        if (targetStock >= strike2) {
+          payoffPerShare = spreadWidth;
+        } else if (targetStock > strike1) {
+          payoffPerShare = targetStock - strike1;
+        } else {
+          payoffPerShare = 0;
+        }
+        profit = (payoffPerShare - netDebit) * multiplier;
+        roi = initialInvestment > 0 ? (profit / initialInvestment) * 100 : 0;
+      }
+
+      // Update DOM
+      const netProfitEl = document.getElementById('netProfitDisplay');
+      const roiEl = document.getElementById('roiDisplay');
+      const breakEvenEl = document.getElementById('breakEvenDisplay');
+      const maxLossEl = document.getElementById('maxLossDisplay');
+      const maxProfitEl = document.getElementById('maxProfitDisplay');
+
+      netProfitEl.textContent = (profit >= 0 ? '+$' : '-$') + Math.abs(profit).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      netProfitEl.className = 'f-result-value ' + (profit >= 0 ? 'positive' : 'negative');
+
+      roiEl.textContent = (roi >= 0 ? '+' : '') + roi.toFixed(2) + '%';
+      roiEl.className = 'f-result-value ' + (roi >= 0 ? 'positive' : 'negative');
+
+      breakEvenEl.textContent = '$' + breakEven.toFixed(2);
+      maxLossEl.textContent = '-$' + Math.abs(maxLoss).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      maxProfitEl.textContent = maxProfit;
+    }
+
+    function clearCalculatorWorkspace() {
+      document.getElementById('strategySelect').value = 'long_call';
+      document.getElementById('strikePrice').value = '100';
+      document.getElementById('strikePrice2').value = '105';
+      document.getElementById('premiumPaid').value = '3.50';
+      document.getElementById('premiumReceived2').value = '1.20';
+      document.getElementById('stockPurchasePrice').value = '98.00';
+      document.getElementById('targetStockPrice').value = '110';
+      document.getElementById('contractsCount').value = '1';
+      calculateOptionsProfit();
+    }
+
+    function copyResultsToClipboard() {
+      const profit = document.getElementById('netProfitDisplay').textContent;
+      const roi = document.getElementById('roiDisplay').textContent;
+      const breakEven = document.getElementById('breakEvenDisplay').textContent;
+      const maxLoss = document.getElementById('maxLossDisplay').textContent;
+      const maxProfit = document.getElementById('maxProfitDisplay').textContent;
+
+      const summary = `Options Trade Summary:\nNet Profit: ${profit}\nROI: ${roi}\nBreak-Even: ${breakEven}\nMax Loss: ${maxLoss}\nMax Profit: ${maxProfit}`;
+      
+      navigator.clipboard.writeText(summary).then(() => {
+        const btn = document.getElementById('copyResultBtn');
+        const orig = btn.textContent;
+        btn.textContent = '✓ Copied Summary!';
+        setTimeout(() => { btn.textContent = orig; }, 2000);
+      });
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      calculateOptionsProfit();
+    });
+
+    fetch('/components/header.html').then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text())).then(data => { document.getElementById('site-header').innerHTML = data; });
+    fetch('/components/footer.html').then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text())).then(data => { document.getElementById('site-footer').innerHTML = data; });
+  </script>
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
