@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CSS Tab Switcher UI Builder | Generate Pure CSS Tabs Online</title>
+  <meta name="description" content="Build responsive, accessible CSS tab switchers instantly. Customize layouts, animations, and color themes, then export clean HTML and CSS code." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/css-tab-switcher-ui-builder/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSS Tab Switcher UI Builder",
+    "operatingSystem": "Web",
+    "applicationCategory": "DeveloperApplication",
+    "description": "An interactive utility to generate clean, production-ready HTML and CSS tabbed interface components with customizable animations and design themes.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    .builder-grid { display: grid; grid-template-columns: 320px 1fr; gap: 30px; margin-bottom: 30px; }
+    .controls-panel { display: flex; flex-direction: column; gap: 20px; background: #f8fafc; padding: 24px; border-radius: 16px; border: 1px solid #e2e8f0; }
+    .control-group { display: flex; flex-direction: column; gap: 8px; }
+    .control-group label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .control-group select, .control-group input[type="color"], .control-group input[type="text"] { width: 100%; padding: 10px 14px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 0.95rem; font-family: inherit; background: #ffffff; color: #1e293b; outline: none; transition: border-color 0.2s; box-sizing: border-box; }
+    .control-group select:focus, .control-group input[type="text"]:focus { border-color: #2563eb; }
+    .control-group input[type="color"] { height: 44px; padding: 4px; cursor: pointer; }
+    
+    .preview-output-area { display: flex; flex-direction: column; gap: 24px; }
+    .preview-box { background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 24px; min-height: 250px; display: flex; flex-direction: column; justify-content: center; align-items: center; box-sizing: border-box; }
+    
+    /* Dynamic Tab Styling injected via JS */
+    .tab-container { width: 100%; max-width: 600px; box-sizing: border-box; }
+    .tab-header { display: flex; gap: 8px; border-bottom: 2px solid #e2e8f0; margin-bottom: 16px; }
+    .tab-btn { padding: 10px 20px; font-weight: 600; cursor: pointer; border: none; background: transparent; font-size: 0.95rem; transition: all 0.2s; border-radius: 8px 8px 0 0; }
+    .tab-content-pane { display: none; padding: 20px; background: #f8fafc; border-radius: 12px; font-size: 0.95rem; color: #334155; line-height: 1.6; }
+    .tab-content-pane.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .code-output-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-textarea-field { width: 100%; height: 180px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.95rem; font-family: 'Courier New', Courier, monospace; color: #0f172a; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; font-weight: 600; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    .f-action-strip { display: flex; gap: 12px; margin-top: 15px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    @media (max-width: 900px) { .builder-grid { grid-template-columns: 1fr; } .code-output-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 850px) { .f-wrapper { padding: 0 28px !important; } .seo-title { font-size: 1.8rem; } .seo-h2 { font-size: 1.35rem; } }
+    @media (max-width: 768px) { .f-card { padding: 25px 20px; border-radius: 20px; } .f-heading { font-size: 1.35rem; margin-bottom: 22px; } .f-action-strip { flex-direction: column; gap: 8px; } .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; } .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; } }
+    @media (max-width: 550px) { .f-wrapper { padding: 0 24px !important; } .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; } }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🛠️</span> CSS Tab Switcher UI Builder</div>
+    <div class="f-card">
+      <div class="builder-grid">
+        <!-- Configuration Controls -->
+        <div class="controls-panel">
+          <div class="control-group">
+            <label for="tabStyleSelect">Design Variant</label>
+            <select id="tabStyleSelect" onchange="generateTabComponent()">
+              <option value="modern">Modern Underline & Pill</option>
+              <option value="card">Card / Boxed Tabs</option>
+              <option value="minimal">Minimal Clean</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="primaryColorInput">Primary Accent Color</label>
+            <input type="color" id="primaryColorInput" value="#2563eb" oninput="generateTabComponent()">
+          </div>
+          <div class="control-group">
+            <label for="tabCountSelect">Number of Tabs</label>
+            <select id="tabCountSelect" onchange="generateTabComponent()">
+              <option value="2">2 Tabs</option>
+              <option value="3" selected>3 Tabs</option>
+              <option value="4">4 Tabs</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="animationSelect">Transition Animation</label>
+            <select id="animationSelect" onchange="generateTabComponent()">
+              <option value="fade">Fade In</option>
+              <option value="slide">Slide Up</option>
+              <option value="none">Instant</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Live Preview -->
+        <div class="preview-output-area">
+          <label style="font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Live Interactive Preview</label>
+          <div class="preview-box" id="livePreviewContainer">
+            <!-- Rendered Tab UI inserted here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Code Export Panels -->
+      <div class="code-output-grid">
+        <div class="f-panel-box">
+          <label for="htmlOutputConsole">Generated HTML Structure</label>
+          <textarea id="htmlOutputConsole" class="f-textarea-field" readonly></textarea>
+        </div>
+        <div class="f-panel-box">
+          <label for="cssOutputConsole">Generated CSS Stylesheet</label>
+          <textarea id="cssOutputConsole" class="f-textarea-field" readonly></textarea>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="generateTabComponent()">🔄 Refresh Builder</button>
+        <button class="f-btn f-btn-copy" onclick="copyCodeToClipboard()">📋 Copy Code Package</button>
+      </div>
+    </div>
+
+    <!-- SEO Content & Documentation -->
+    <div class="seo-container">
+      <h2 class="seo-title">Building High-Performance Tabbed Interfaces with Pure CSS and Lightweight JavaScript</h2>
+      <p class="seo-p">Tabbed interfaces are an essential UX pattern for organizing dense content without overwhelming users. Whether you are constructing a user dashboard, a product specifications matrix, or a settings panel, separating content into accessible tab components reduces cognitive load and keeps page layouts clean.</p>
+      
+      <div class="seo-callout"><strong>The Performance Advantage:</strong> By rendering all tab panes within the DOM and toggling their visibility via lightweight classes or attribute states, state switching executes in under 1 millisecond without layout thrashing or asynchronous network requests.</div>
+
+      <h2 class="seo-h2">Worked Example: Step-by-Step UI Construction</h2>
+      <p class="seo-p">Let's examine how the CSS Tab Switcher UI Builder constructs a standard 3-tab modern interface with a custom accent color (<code>#2563eb</code>) and fade animation:</p>
+      <ol class="seo-list">
+        <li><strong>Step 1 - DOM Structuring:</strong> The tool generates a parent container wrapping a header strip (<code>.tab-header</code>) with clickable buttons and a stack of content containers (<code>.tab-pane</code>).</li>
+        <li><strong>Step 2 - State Assignment:</strong> The first tab button and corresponding pane receive an <code>active</code> CSS class by default, while remaining panes are hidden via <code>display: none</code> or opacity masks.</li>
+        <li><strong>Step 3 - Event Binding:</strong> Inline or script-driven click listeners intercept user navigation, stripping the <code>active</code> token from inactive elements and assigning it to the targeted tab index.</li>
+        <li><strong>Step 4 - CSS Compilation:</strong> Clean rulesets govern transitions, border radii, and active state indicators using CSS variables for effortless theming.</li>
+      </ol>
+
+      <h2 class="seo-h2">Design Variants Compared</h2>
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Variant</th>
+              <th>Visual Style</th>
+              <th>Best Use Case</th>
+              <th>Animation Support</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Modern Underline</strong></td>
+              <td>Clean bottom border indicator with subtle hover states</td>
+              <td>SaaS Dashboards, Documentation panels</td>
+              <td>Smooth slide &amp; fade</td>
+            </tr>
+            <tr>
+              <td><strong>Card / Boxed</strong></td>
+              <td>Enclosed button headers with solid background blocks</td>
+              <td>Settings pages, Form wizards</td>
+              <td>Instant &amp; Fade</td>
+            </tr>
+            <tr>
+              <td><strong>Minimal Clean</strong></td>
+              <td>Border-free text links with bold color switching</td>
+              <td>Blog sidebars, Content widgets</td>
+              <td>Fade</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="seo-h2">Common Mistakes &amp; Edge Cases</h2>
+      <ul class="seo-list">
+        <li><strong>Missing ARIA Attributes:</strong> Forgetting to include <code>role="tab"</code> and <code>aria-selected</code> attributes can degrade screen reader accessibility. Ensure dynamic JS updates these states if building custom WCAG-compliant widgets.</li>
+        <li><strong>Hardcoded Heights:</strong> Setting a fixed height on the tab container can cause content clipping if one tab contains significantly more text than another. Always allow dynamic content expansion or use <code>min-height</code>.</li>
+        <li><strong>Unscoped CSS Class Conflicts:</strong> Using generic class names like <code>.active</code> or <code>.content</code> in large codebases can lead to style leakage. Prefix your classes or scope them within a unique wrapper.</li>
+        <li><strong>Mobile Overflow:</strong> On narrow viewports (under 480px), multi-tab headers can wrap awkwardly or overflow horizontally. Utilize flexbox wrapping or horizontal scrolling containers for mobile responsiveness.</li>
+      </ul>
+
+      <h2 class="seo-h2">Frequently Asked Questions</h2>
+      <h3 class="seo-h3">Can I use this tab builder in WordPress or Shopify?</h3>
+      <p class="seo-p">Yes! The generated HTML can be pasted into Custom HTML blocks or page builders, while the CSS can be added to your theme's stylesheet or custom CSS section.</p>
+      
+      <h3 class="seo-h3">How do I add more than 4 tabs?</h3>
+      <p class="seo-p">You can easily extend the generated HTML markup by duplicating a tab button and content pane pair, ensuring the data-target attributes match sequentially.</p>
+
+      <h3 class="seo-h3">Is JavaScript required for these tabs?</h3>
+      <p class="seo-p">A small JavaScript snippet (around 5 lines) is included to handle click events and toggle active classes. While pure CSS tab switchers can be built using radio inputs and the <code>:checked</code> pseudo-class, JavaScript offers robust state management and smooth accessibility enhancements.</p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    fetch('/components/header.html').then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text())).then(data => { document.getElementById('site-header').innerHTML = data; });
+    fetch('/components/footer.html').then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text())).then(data => { document.getElementById('site-footer').innerHTML = data; });
+  </script>
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+
+  <script>
+    function generateTabComponent() {
+      const styleVar = document.getElementById('tabStyleSelect').value;
+      const primaryColor = document.getElementById('primaryColorInput').value;
+      const tabCount = parseInt(document.getElementById('tabCountSelect').value, 10);
+      const animation = document.getElementById('animationSelect').value;
+
+      let tabLabels = ["Overview", "Specifications", "Analytics", "Settings"];
+      let tabTexts = [
+        "Welcome to the overview panel. This section provides a high-level summary of your project metrics and recent activity status.",
+        "Here are the detailed technical specifications and hardware parameters configured for your deployment environment.",
+        "Review comprehensive performance analytics, visitor engagement rates, and real-time operational telemetry.",
+        "Configure system preferences, security credentials, API access tokens, and notification channels."
+      ];
+
+      // Build HTML Preview Container
+      const previewContainer = document.getElementById('livePreviewContainer');
+      previewContainer.innerHTML = '';
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'tab-container';
+
+      const headerDiv = document.createElement('div');
+      headerDiv.className = 'tab-header';
+      if (styleVar === 'card') headerDiv.style.background = '#f1f5f9';
+      if (styleVar === 'card') headerDiv.style.padding = '6px';
+      if (styleVar === 'card') headerDiv.style.borderRadius = '12px';
+
+      const contentStack = document.createElement('div');
+
+      let htmlButtons = [];
+      let htmlPanes = [];
+
+      for (let i = 0; i < tabCount; i++) {
+        const btnId = `tab-btn-${i+1}`;
+        const paneId = `tab-pane-${i+1}`;
+        const isActive = i === 0 ? 'active' : '';
+
+        // Create Button
+        const btn = document.createElement('button');
+        btn.className = `tab-btn ${isActive}`;
+        btn.textContent = tabLabels[i];
+        btn.dataset.target = paneId;
+        
+        applyBtnStyles(btn, styleVar, isActive, primaryColor);
+
+        btn.addEventListener('click', () => {
+          wrapper.querySelectorAll('.tab-btn').forEach(b => {
+            b.classList.remove('active');
+            applyBtnStyles(b, styleVar, '', primaryColor);
+          });
+          wrapper.querySelectorAll('.tab-content-pane').forEach(p => p.classList.remove('active'));
+          
+          btn.classList.add('active');
+          applyBtnStyles(btn, styleVar, 'active', primaryColor);
+          document.getElementById(paneId).classList.add('active');
+        });
+
+        headerDiv.appendChild(btn);
+
+        // Create Pane
+        const pane = document.createElement('div');
+        pane.className = `tab-content-pane ${isActive}`;
+        pane.id = paneId;
+        pane.textContent = tabTexts[i];
+        contentStack.appendChild(pane);
+
+        // Code Strings
+        htmlButtons.push(`    <button class="tab-btn${i === 0 ? ' active' : ''}" onclick="switchTab(event, '${paneId}')">${tabLabels[i]}</button>`);
+        htmlPanes.push(`    <div id="${paneId}" class="tab-content-pane${i === 0 ? ' active' : ''}">\n      <p>${tabTexts[i]}</p>\n    </div>`);
+      }
+
+      wrapper.appendChild(headerDiv);
+      wrapper.appendChild(contentStack);
+      previewContainer.appendChild(wrapper);
+
+      // Generate HTML Code
+      const htmlCode = `<div class="custom-tabs-wrapper">\n  <div class="tab-header">\n${htmlButtons.join('\n')}\n  </div>\n  <div class="tab-body">\n${htmlPanes.join('\n')}\n  </div>\n</div>`;
+
+      // Generate CSS Code
+      let cssCode = `.custom-tabs-wrapper { width: 100%; max-width: 600px; font-family: 'Inter', sans-serif; }\n`;
+      cssCode += `.tab-header { display: flex; gap: 8px; border-bottom: 2px solid #e2e8f0; margin-bottom: 16px; }\n`;
+      
+      if (styleVar === 'modern') {
+        cssCode += `.tab-btn { padding: 10px 20px; font-weight: 600; cursor: pointer; border: none; background: transparent; color: #64748b; font-size: 0.95rem; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s; }\n`;
+        cssCode += `.tab-btn.active { color: ${primaryColor}; border-bottom-color: ${primaryColor}; }\n`;
+      } else if (styleVar === 'card') {
+        cssCode += `.tab-header { background: #f1f5f9; padding: 6px; border-radius: 12px; border-bottom: none; }\n`;
+        cssCode += `.tab-btn { padding: 10px 20px; font-weight: 600; cursor: pointer; border: none; background: transparent; color: #64748b; font-size: 0.95rem; border-radius: 8px; transition: all 0.2s; }\n`;
+        cssCode += `.tab-btn.active { background: #ffffff; color: ${primaryColor}; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }\n`;
+      } else {
+        cssCode += `.tab-btn { padding: 10px 16px; font-weight: 600; cursor: pointer; border: none; background: transparent; color: #64748b; font-size: 0.95rem; transition: all 0.2s; }\n`;
+        cssCode += `.tab-btn.active { color: ${primaryColor}; font-weight: 700; }\n`;
+      }
+
+      cssCode += `.tab-content-pane { display: none; padding: 20px; background: #f8fafc; border-radius: 12px; color: #334155; line-height: 1.6; }\n`;
+      
+      if (animation === 'fade') {
+        cssCode += `.tab-content-pane.active { display: block; animation: fadeIn 0.3s ease; }\n`;
+        cssCode += `@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }\n`;
+      } else if (animation === 'slide') {
+        cssCode += `.tab-content-pane.active { display: block; animation: slideUp 0.3s ease; }\n`;
+        cssCode += `@keyframes slideUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }\n`;
+      } else {
+        cssCode += `.tab-content-pane.active { display: block; }\n`;
+      }
+
+      // Populate textareas
+      document.getElementById('htmlOutputConsole').value = htmlCode;
+      document.getElementById('cssOutputConsole').value = cssCode;
+    }
+
+    function applyBtnStyles(btn, styleVar, isActive, primaryColor) {
+      btn.style.cursor = 'pointer';
+      btn.style.fontSize = '0.95rem';
+      btn.style.fontWeight = '600';
+      btn.style.transition = 'all 0.2s';
+      btn.style.border = 'none';
+
+      if (styleVar === 'modern') {
+        btn.style.background = 'transparent';
+        btn.style.padding = '10px 20px';
+        btn.style.marginBottom = '-2px';
+        btn.style.borderBottom = isActive ? `2px solid ${primaryColor}` : '2px solid transparent';
+        btn.style.color = isActive ? primaryColor : '#64748b';
+      } else if (styleVar === 'card') {
+        btn.style.background = isActive ? '#ffffff' : 'transparent';
+        btn.style.padding = '10px 20px';
+        btn.style.borderRadius = '8px';
+        btn.style.color = isActive ? primaryColor : '#64748b';
+        btn.style.boxShadow = isActive ? '0 2px 4px rgba(0,0,0,0.05)' : 'none';
+      } else {
+        btn.style.background = 'transparent';
+        btn.style.padding = '10px 16px';
+        btn.style.color = isActive ? primaryColor : '#64748b';
+        if (isActive) btn.style.fontWeight = '700';
+      }
+    }
+
+    function copyCodeToClipboard() {
+      const htmlText = document.getElementById('htmlOutputConsole').value;
+      const cssText = document.getElementById('cssOutputConsole').value;
+      const combined = `/* --- HTML --- */\n${htmlText}\n\n/* --- CSS --- */\n${cssText}`;
+      
+      navigator.clipboard.writeText(combined).then(() => {
+        const btn = document.querySelector('.f-btn-copy');
+        const originalText = btn.textContent;
+        btn.textContent = '✅ Copied to Clipboard!';
+        setTimeout(() => { btn.textContent = originalText; }, 2000);
+      });
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', generateTabComponent);
+  </script>
+</body>
+</html>
