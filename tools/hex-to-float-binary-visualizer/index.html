@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hex to Float Binary Visualizer | IEEE 754 Converter</title>
+  <meta name="description" content="Instantly convert Hexadecimal values to IEEE 754 floating-point numbers with interactive binary bit breakdown visualization for 32-bit single and 64-bit double precision." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/hex-to-float-binary-visualizer/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Hex to Float Binary Visualizer",
+    "operatingSystem": "Web",
+    "applicationCategory": "DeveloperApplication",
+    "description": "Interactive IEEE 754 hexadecimal to floating-point converter with real-time binary bit visualization for single and double precision floats.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-textarea-field { width: 100%; height: 130px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+    .mono-font-panel { font-family: 'Courier New', Courier, monospace; font-weight: 700; font-size: 1.1rem; color: #0f172a; background: #f1f5f9; word-break: break-all; }
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* Visualizer specific styles */
+    .precision-selector { display: flex; gap: 12px; margin-bottom: 20px; }
+    .precision-btn { flex: 1; padding: 10px; border: 2px solid #e2e8f0; background: #f8fafc; font-weight: 700; border-radius: 12px; cursor: pointer; color: #475569; text-align: center; transition: all 0.2s; }
+    .precision-btn.active { border-color: #2563eb; background: #eff6ff; color: #2563eb; }
+    
+    .endian-selector { display: flex; gap: 16px; align-items: center; margin-bottom: 20px; font-size: 0.9rem; font-weight: 600; color: #475569; }
+    .endian-selector label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+    .bit-visualization-container { margin-top: 25px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; }
+    .bit-grid-title { font-size: 0.85rem; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 0.5px; }
+    .bit-row { display: flex; flex-wrap: wrap; gap: 4px; font-family: monospace; margin-bottom: 15px; }
+    .bit-cell { flex: 1; min-width: 24px; text-align: center; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 6px 2px; font-size: 0.85rem; font-weight: 700; }
+    .bit-cell.sign { background: #fef2f2; border-color: #fca5a5; color: #dc2626; }
+    .bit-cell.exponent { background: #eff6ff; border-color: #93c5fd; color: #2563eb; }
+    .bit-cell.mantissa { background: #f0fdf4; border-color: #86efac; color: #16a34a; }
+    .bit-index { font-size: 0.65rem; color: #94a3b8; display: block; margin-top: 2px; }
+
+    .breakdown-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 20px; }
+    .breakdown-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+    .breakdown-card h4 { margin: 0 0 8px 0; font-size: 0.85rem; text-transform: uppercase; color: #475569; }
+    .breakdown-card .val { font-size: 1.1rem; font-family: monospace; font-weight: 700; color: #0f172a; word-break: break-all; }
+
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+    @media (max-width: 850px) { .f-wrapper { padding: 0 28px !important; } .seo-title { font-size: 1.8rem; } .seo-h2 { font-size: 1.35rem; } }
+    @media (max-width: 768px) { .f-card { padding: 25px 20px; border-radius: 20px; } .f-heading { font-size: 1.35rem; margin-bottom: 22px; } .f-io-grid { grid-template-columns: 1fr; gap: 20px; } .f-textarea-field { height: 110px; font-size: 1rem; } .f-action-strip { flex-direction: column; gap: 8px; } .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; } .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; } }
+    @media (max-width: 550px) { .f-wrapper { padding: 0 24px !important; } .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; } }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🔢</span> Hex to Float Binary Visualizer</div>
+    <div class="f-card">
+      <div class="precision-selector">
+        <button type="button" class="precision-btn active" id="btn32" onclick="setPrecision(32)">32-bit Single Precision (Float)</button>
+        <button type="button" class="precision-btn" id="btn64" onclick="setPrecision(64)">64-bit Double Precision (Double)</button>
+      </div>
+
+      <div class="endian-selector">
+        <span>Byte Order:</span>
+        <label><input type="radio" name="endian" value="big" checked onchange="convertHexToFloat()"> Big-Endian (MSB)</label>
+        <label><input type="radio" name="endian" value="little" onchange="convertHexToFloat()"> Little-Endian (LSB)</label>
+      </div>
+
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="hexInput">Hexadecimal Input</label>
+          <textarea id="hexInput" class="f-textarea-field mono-font-panel" placeholder="Enter hex (e.g., 41480000)..." oninput="convertHexToFloat()">41480000</textarea>
+        </div>
+        <div class="f-panel-box">
+          <label for="floatOutput">Decimal Floating-Point Output</label>
+          <textarea id="floatOutput" class="f-textarea-field mono-font-panel" readonly placeholder="Calculated decimal value..."></textarea>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="convertHexToFloat()">Compute & Visualize</button>
+        <button class="f-btn f-btn-copy" id="copyResultBtn" onclick="copyResult()">📋 Copy Float Value</button>
+        <button class="f-btn f-btn-clear" onclick="clearWorkspace()">Clear</button>
+      </div>
+
+      <div class="bit-visualization-container">
+        <div class="bit-grid-title">IEEE 754 Bit Breakdown Visualization</div>
+        <div id="bitVisualization" class="bit-row"></div>
+        <div class="breakdown-grid">
+          <div class="breakdown-card">
+            <h4>Sign Bit (S)</h4>
+            <div class="val" id="signVal">-</div>
+          </div>
+          <div class="breakdown-card">
+            <h4>Exponent (E)</h4>
+            <div class="val" id="expVal">-</div>
+          </div>
+          <div class="breakdown-card">
+            <h4>Mantissa / Fraction (M)</h4>
+            <div class="val" id="mantissaVal">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Interactive IEEE 754 Engine:</span>
+        Instantly translates raw hexadecimal bytes into exact floating-point decimals with full bit-level segregation for debugging embedded registers, network packets, or memory dumps.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Demystifying IEEE 754 Hexadecimal to Floating-Point Conversion</h2>
+      <p class="seo-p">Working with low-level systems, embedded firmware, binary network protocols, or GPU memory buffers frequently requires decoding hexadecimal byte sequences back into human-readable floating-point decimal numbers. The IEEE 754 standard is the universal mathematical blueprint governing how computers represent real numbers using binary bits.</p>
+      
+      <div class="seo-callout"><strong>The IEEE 754 Formula:</strong> A floating-point number is calculated using the standard formula: <br><b>Value = (-1)<sup>Sign</sup> × 2<sup>(Exponent - Bias)</sup> × (1 + Mantissa Fraction)</b></div>
+
+      <h2 class="seo-h2">Anatomy of Single (32-bit) vs. Double (64-bit) Precision</h2>
+      <p class="seo-p">The two most common floating-point formats dictate how your hexadecimal input string is parsed into individual bit fields:</p>
+      
+      <ul class="seo-list">
+        <li><strong>32-bit Single Precision (Float):</strong> Occupies 8 hexadecimal characters. Divided into 1 sign bit, 8 exponent bits (with a bias of 127), and 23 mantissa bits.</li>
+        <li><strong>64-bit Double Precision (Double):</strong> Occupies 16 hexadecimal characters. Divided into 1 sign bit, 11 exponent bits (with a bias of 1023), and 52 mantissa bits.</li>
+      </ul>
+
+      <h2 class="seo-h2">Concrete Worked Example: Converting Hex `41480000` to Decimal</h2>
+      <p class="seo-p">Let's walk through a complete manual decoding of the hexadecimal string <code>41480000</code> using 32-bit single precision:</p>
+
+      <ul class="seo-list">
+        <li><strong>Step 1: Convert Hex to Binary:</strong> 
+          Hex <code>41480000</code> converts to binary: <br>
+          <code>01000001 01001000 00000000 00000000</code>
+        </li>
+        <li><strong>Step 2: Parse Bit Fields:</strong>
+          <ul>
+            <li><strong>Sign Bit (1st bit):</strong> <code>0</code> (Positive number)</li>
+            <li><strong>Exponent Bits (next 8 bits):</strong> <code>10000010</code> = Decimal 130</li>
+            <li><strong>Mantissa Bits (remaining 23 bits):</strong> <code>10010000000000000000000</code></li>
+          </ul>
+        </li>
+        <li><strong>Step 3: Apply the Formula:</strong>
+          <ul>
+            <li>Unbiased Exponent = 130 - 127 = 3</li>
+            <li>Mantissa Fraction = 1 + 2<sup>-1</sup> + 2<sup>-4</sup> = 1 + 0.5 + 0.0625 = 1.5625</li>
+            <li>Final Decimal Calculation = (-1)<sup>0</sup> × 2<sup>3</sup> × 1.5625 = 1 × 8 × 1.5625 = <strong>12.5</strong></li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2 class="seo-h2">Common Mistakes & Edge Cases</h2>
+      <ul class="seo-list">
+        <li><strong>Byte Order Confusion (Endianness):</strong> Little-endian systems store the least significant byte first. Failing to reverse byte order when transferring memory dumps between x86 and network streams results in wildly incorrect decimals or NaN values.</li>
+        <li><strong>Incorrect Input Length:</strong> Entering a 32-bit hex string (8 characters) while 64-bit mode is active causes padding errors or misaligned bit extraction. Always match your precision mode to your hex length (8 chars for 32-bit, 16 chars for 64-bit).</li>
+        <li><strong>Subnormal Numbers & Denormals:</strong> When the exponent bits are all zeros, the implied leading 1 in the mantissa becomes 0, requiring special handling to prevent division-by-zero or underflow bugs.</li>
+      </ul>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead><tr><th>Parameter</th><th>32-Bit Single Precision</th><th>64-Bit Double Precision</th></tr></thead>
+          <tbody>
+            <tr><td>Total Bit Width</td><td>32 Bits (4 Bytes)</td><td>64 Bits (8 Bytes)</td></tr>
+            <tr><td>Hex Characters Required</td><td>8 Hex Digits</td><td>16 Hex Digits</td></tr>
+            <tr><td>Sign Bit Width</td><td>1 Bit</td><td>1 Bit</td></tr>
+            <tr><td>Exponent Bit Width</td><td>8 Bits</td><td>11 Bits</td></tr>
+            <tr><td>Exponent Bias</td><td>127</td><td>1023</td></tr>
+            <tr><td>Mantissa Bit Width</td><td>23 Bits</td><td>52 Bits</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="seo-h2">Frequently Asked Questions</h2>
+      
+      <h3 class="seo-h3">Why does my hex string show as Infinity or NaN?</h3>
+      <p class="seo-p">If all exponent bits are set to 1 (e.g., <code>7F800000</code> for 32-bit), the IEEE 754 standard defines this as Infinity. If the mantissa is non-zero in that state, it evaluates to NaN (Not a Number).</p>
+
+      <h3 class="seo-h3">How do I handle Little-Endian byte ordering?</h3>
+      <p class="seo-p">Toggle the "Little-Endian" radio button in the tool. This automatically reverses your hex byte pairs (e.g., <code>00004841</code> becomes <code>41480000</code>) before parsing the IEEE 754 binary structure.</p>
+
+      <h3 class="seo-h3">Can this tool convert negative floating-point numbers?</h3>
+      <p class="seo-p">Yes! If the highest bit (sign bit) is 1, the formula automatically applies a negative multiplier, correctly displaying negative decimal values.</p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  
+  <script>
+    let currentPrecision = 32;
+
+    function setPrecision(bits) {
+      currentPrecision = bits;
+      document.getElementById('btn32').classList.toggle('active', bits === 32);
+      document.getElementById('btn64').classList.toggle('active', bits === 64);
+      
+      const hexInput = document.getElementById('hexInput');
+      if (bits === 32 && hexInput.value.length !== 8) {
+        hexInput.value = "41480000";
+      } else if (bits === 64 && hexInput.value.length !== 16) {
+        hexInput.value = "4029000000000000";
+      }
+      convertHexToFloat();
+    }
+
+    function hexToBinStr(hex) {
+      let bin = "";
+      for (let i = 0; i < hex.length; i++) {
+        const val = parseInt(hex[i], 16);
+        if (isNaN(val)) return null;
+        bin += val.toString(2).padStart(4, '0');
+      }
+      return bin;
+    }
+
+    function formatEndianHex(hex, isLittleEndian) {
+      let cleanHex = hex.replace(/[^0-9a-fA-F]/g, '');
+      if (isLittleEndian) {
+        let pairs = [];
+        for (let i = 0; i < cleanHex.length; i += 2) {
+          pairs.push(cleanHex.substr(i, 2));
+        }
+        cleanHex = pairs.reverse().join('');
+      }
+      return cleanHex;
+    }
+
+    function convertHexToFloat() {
+      const rawHex = document.getElementById('hexInput').value.trim();
+      const isLittleEndian = document.querySelector('input[name="endian"]:checked').value === 'little';
+      
+      const expectedLen = currentPrecision === 32 ? 8 : 16;
+      let cleanHex = formatEndianHex(rawHex, isLittleEndian);
+
+      if (cleanHex.length !== expectedLen) {
+        document.getElementById('floatOutput').value = `Error: Expected ${expectedLen} hex characters for ${currentPrecision}-bit precision (got ${cleanHex.length}).`;
+        clearVisualization();
+        return;
+      }
+
+      const binStr = hexToBinStr(cleanHex);
+      if (!binStr) {
+        document.getElementById('floatOutput').value = "Error: Invalid hexadecimal characters detected.";
+        clearVisualization();
+        return;
+      }
+
+      try {
+        let decimalVal, sign, exponent, mantissa, expBits, mantBits;
+
+        if (currentPrecision === 32) {
+          const buffer = new ArrayBuffer(4);
+          const view = new DataView(buffer);
+          const intVal = parseInt(cleanHex, 16);
+          view.setUint32(0, intVal, false);
+          decimalVal = view.getFloat32(0, false);
+          
+          sign = binStr[0];
+          expBits = binStr.substring(1, 9);
+          mantBits = binStr.substring(9, 32);
+          
+          const bias = 127;
+          const expValDec = parseInt(expBits, 2);
+          
+          if (expValDec === 255) {
+            decimalVal = parseInt(mantBits, 2) === 0 ? (sign === '1' ? -Infinity : Infinity) : NaN;
+          } else if (expValDec === 0) {
+            let mVal = 0;
+            for (let i = 0; i < mantBits.length; i++) {
+              if (mantBits[i] === '1') mVal += Math.pow(2, -(i + 1));
+            }
+            decimalVal = (sign === '1' ? -1 : 1) * Math.pow(2, -126) * mVal;
+          }
+
+        } else {
+          const buffer = new ArrayBuffer(8);
+          const view = new DataView(buffer);
+          const bigIntVal = BigInt("0x" + cleanHex);
+          view.setBigUint64(0, bigIntVal, false);
+          decimalVal = view.getFloat64(0, false);
+
+          sign = binStr[0];
+          expBits = binStr.substring(1, 12);
+          mantBits = binStr.substring(12, 64);
+        }
+
+        document.getElementById('floatOutput').value = decimalVal.toString();
+        renderBitVisualization(binStr, sign, expBits, mantBits);
+
+      } catch (err) {
+        document.getElementById('floatOutput').value = "Conversion Error: " + err.message;
+        clearVisualization();
+      }
+    }
+
+    function renderBitVisualization(binStr, sign, expBits, mantBits) {
+      const container = document.getElementById('bitVisualization');
+      container.innerHTML = '';
+
+      for (let i = 0; i < binStr.length; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'bit-cell';
+        if (i === 0) cell.classList.add('sign');
+        else if (i <= (currentPrecision === 32 ? 8 : 11)) cell.classList.add('exponent');
+        else cell.classList.add('mantissa');
+
+        cell.innerHTML = `${binStr[i]}<span class="bit-index">${i}</span>`;
+        container.appendChild(cell);
+      }
+
+      document.getElementById('signVal').innerText = `${sign} (${sign === '1' ? 'Negative (-)' : 'Positive (+)'})`;
+      document.getElementById('expVal').innerText = `${expBits} (${parseInt(expBits, 2)})`;
+      document.getElementById('mantissaVal').innerText = mantBits;
+    }
+
+    function clearVisualization() {
+      document.getElementById('bitVisualization').innerHTML = '<div style="font-size:0.9rem; color:#64748b; padding:10px;">Awaiting valid input...</div>';
+      document.getElementById('signVal').innerText = '-';
+      document.getElementById('expVal').innerText = '-';
+      document.getElementById('mantissaVal').innerText = '-';
+    }
+
+    function copyResult() {
+      const output = document.getElementById('floatOutput');
+      output.select();
+      navigator.clipboard.writeText(output.value);
+      const btn = document.getElementById('copyResultBtn');
+      const originalText = btn.innerText;
+      btn.innerText = '✅ Copied!';
+      setTimeout(() => btn.innerText = originalText, 1500);
+    }
+
+    function clearWorkspace() {
+      document.getElementById('hexInput').value = '';
+      document.getElementById('floatOutput').value = '';
+      clearVisualization();
+    }
+
+    window.onload = function() {
+      convertHexToFloat();
+    };
+
+    fetch('/components/header.html').then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text())).then(data => { document.getElementById('site-header').innerHTML = data; });
+    fetch('/components/footer.html').then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text())).then(data => { document.getElementById('site-footer').innerHTML = data; });
+  </script>
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
