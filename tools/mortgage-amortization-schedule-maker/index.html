@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mortgage Amortization Schedule Maker | Free Loan Payoff Calculator</title>
+  <meta name="description" content="Generate a detailed monthly mortgage amortization schedule instantly. Calculate principal, interest, extra payments, and remaining balance over time." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/mortgage-amortization-schedule-maker/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Mortgage Amortization Schedule Maker Pro",
+    "operatingSystem": "Web",
+    "applicationCategory": "FinanceApplication",
+    "description": "An advanced financial tool to generate monthly mortgage amortization tables, breakdown interest versus principal ratios, and test extra payment scenarios.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-input-field { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .f-input-field:focus { border-color: #2563eb; background: #ffffff; }
+    .f-action-strip { display: flex; gap: 12px; margin-top: 20px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+    
+    .summary-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 25px 0; }
+    .metric-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; text-align: center; }
+    .metric-card h4 { font-size: 0.8rem; color: #64748b; text-transform: uppercase; margin: 0 0 8px 0; font-weight: 700; letter-spacing: 0.5px; }
+    .metric-card .metric-value { font-size: 1.4rem; color: #0f172a; font-weight: 800; }
+
+    .schedule-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 25px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; max-height: 450px; overflow-y: auto; }
+    .schedule-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .schedule-table th { background: #f8fafc; position: sticky; top: 0; z-index: 10; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.85rem; text-transform: uppercase; }
+    .schedule-table td { border-bottom: 1px solid #e2e8f0; padding: 12px 16px; color: #475569; font-size: 0.9rem; }
+    .schedule-table tr:last-child td { border-bottom: none; }
+    .schedule-table tr:nth-child(even) { background: #fbfcfe; }
+
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+    @media (max-width: 850px) { .f-wrapper { padding: 0 28px !important; } .seo-title { font-size: 1.8rem; } .seo-h2 { font-size: 1.35rem; } .summary-metrics { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .f-card { padding: 25px 20px; border-radius: 20px; } .f-heading { font-size: 1.35rem; margin-bottom: 22px; } .f-io-grid { grid-template-columns: 1fr; gap: 20px; } .f-action-strip { flex-direction: column; gap: 8px; } .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; } .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; } }
+    @media (max-width: 550px) { .f-wrapper { padding: 0 24px !important; } .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; } }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="f-wrapper">
+    <div class="f-heading"><span>📊</span> Mortgage Amortization Schedule Maker</div>
+    <div class="f-card">
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="loanAmount">Home Loan Amount ($)</label>
+          <input type="number" id="loanAmount" class="f-input-field" value="350000" min="1000" step="1000">
+        </div>
+        <div class="f-panel-box">
+          <label for="interestRate">Annual Interest Rate (%)</label>
+          <input type="number" id="interestRate" class="f-input-field" value="6.5" min="0.1" max="30" step="0.1">
+        </div>
+      </div>
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="loanTerm">Loan Term (Years)</label>
+          <input type="number" id="loanTerm" class="f-input-field" value="30" min="1" max="50" step="1">
+        </div>
+        <div class="f-panel-box">
+          <label for="extraPayment">Extra Monthly Payment ($)</label>
+          <input type="number" id="extraPayment" class="f-input-field" value="0" min="0" step="50">
+        </div>
+      </div>
+      
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="generateAmortizationSchedule()">Calculate Amortization</button>
+        <button class="f-btn f-btn-copy" id="exportCsvBtn" onclick="exportScheduleCsv()">📥 Export Schedule CSV</button>
+        <button class="f-btn f-btn-clear" onclick="resetCalculator()">Reset</button>
+      </div>
+
+      <div class="summary-metrics">
+        <div class="metric-card">
+          <h4>Monthly Payment</h4>
+          <div class="metric-value" id="resMonthlyPayment">$2,211.29</div>
+        </div>
+        <div class="metric-card">
+          <h4>Total Interest Paid</h4>
+          <div class="metric-value" id="resTotalInterest">$446,063.85</div>
+        </div>
+        <div class="metric-card">
+          <h4>Total Cost of Loan</h4>
+          <div class="metric-value" id="resTotalCost">$796,063.85</div>
+        </div>
+      </div>
+
+      <div class="schedule-container">
+        <table class="schedule-table" id="scheduleTable">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Payment</th>
+              <th>Principal</th>
+              <th>Interest</th>
+              <th>Extra</th>
+              <th>Remaining Balance</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody">
+            <!-- Populated via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">💡 Amortization Insight:</span>
+        Early in a fixed-rate mortgage term, the majority of your monthly payment goes toward interest charges. As the remaining principal decreases over time, more of each subsequent payment is applied directly to reducing your principal balance.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering Your Home Loan: Understanding Amortization Schedules</h2>
+      <p class="seo-p">Securing a mortgage is one of the largest financial commitments you will make in a lifetime. Understanding how your monthly payments are split between principal and interest is essential for effective personal financial management, budgeting, and long-term wealth building. Our Mortgage Amortization Schedule Maker gives you instant clarity on your loan mechanics, allowing you to model various interest rates, repayment terms, and extra payment strategies with absolute precision.</p>
+
+      <h2 class="seo-h2">How Mortgage Amortization Works</h2>
+      <p class="seo-p">Amortization is the process of gradually paying off a debt over time through scheduled, regular payments. Each monthly mortgage payment consists of two core components:</p>
+      <ul class="seo-list">
+        <li><strong>Principal:</strong> The portion of your payment that directly reduces the outstanding balance you originally borrowed from the lender.</li>
+        <li><strong>Interest:</strong> The fee charged by the lender for borrowing money, calculated as a percentage of your remaining principal balance for that billing cycle.</li>
+      </ul>
+      <div class="seo-callout"><strong>The Amortization Curve:</strong> In the first few years of a 30-year mortgage, upwards of 75% to 80% of your monthly payment covers interest. By the final third of the loan term, this ratio completely reverses, with the vast majority chipping away at the principal.</div>
+
+      <h2 class="seo-h2">Concrete Worked Example</h2>
+      <p class="seo-p">To see how amortization calculations perform in practice, let's walk through a standard home loan scenario:</p>
+      <ul class="seo-list">
+        <li><strong>Loan Amount:</strong> $300,000</li>
+        <li><strong>Interest Rate:</strong> 6.0% annual (0.005 monthly)</li>
+        <li><strong>Loan Term:</strong> 30 years (360 monthly payments)</li>
+      </ul>
+      <p class="seo-p"><strong>Step 1: Compute the Base Monthly Payment</strong><br>
+      Using the standard amortization formula $M = P \frac{r(1+r)^n}{(1+r)^n - 1}$, where $P = 300,000$, $r = 0.005$, and $n = 360$, the fixed monthly principal and interest payment equals <strong>$1,798.65</strong>.</p>
+      <p class="seo-p"><strong>Step 2: Month 1 Breakdown</strong><br>
+      - Interest charged for Month 1 = $300,000 \times 0.005 = $1,500.00<br>
+      - Principal paid for Month 1 = $1,798.65 - $1,500.00 = $298.65<br>
+      - Ending Balance after Month 1 = $300,000 - $298.65 = $299,701.35</p>
+      <p class="seo-p"><strong>Step 3: Month 2 Breakdown</strong><br>
+      - Interest charged for Month 2 = $299,701.35 \times 0.005 = $1,498.51<br>
+      - Principal paid for Month 2 = $1,798.65 - $1,498.51 = $300.14<br>
+      - Ending Balance after Month 2 = $299,701.35 - $300.14 = $299,401.21</p>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Loan Milestone</th>
+              <th>Principal Paid</th>
+              <th>Interest Paid</th>
+              <th>Remaining Principal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>After Year 1 (12 Payments)</td>
+              <td>$3,665.42</td>
+              <td>$17,918.38</td>
+              <td>$296,334.58</td>
+            </tr>
+            <tr>
+              <td>After Year 5 (60 Payments)</td>
+              <td>$20,412.19</td>
+              <td>$87,506.81</td>
+              <td>$279,587.81</td>
+            </tr>
+            <tr>
+              <td>After Year 15 (180 Payments)</td>
+              <td>$84,103.24</td>
+              <td>$239,653.76</td>
+              <td>$215,896.76</td>
+            </tr>
+            <tr>
+              <td>After Year 30 (360 Payments)</td>
+              <td>$300,000.00</td>
+              <td>$347,513.40</td>
+              <td>$0.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="seo-h2">Common Mistakes & Edge Cases</h2>
+      <ul class="seo-list">
+        <li><strong>Confusing P&I with PITI:</strong> Remember that basic amortization covers Principal and Interest (P&I). Your actual monthly housing payment usually includes Property Taxes and Homeowners Insurance (PITI), which are escrowed separately.</li>
+        <li><strong>Ignoring Extra Payment Rules:</strong> While making extra principal payments slashes total interest and shortens loan terms, always confirm with your lender that extra funds are applied directly to principal rather than prepaid interest.</li>
+        <li><strong>Compounding Frequencies:</strong> Most US mortgages calculate interest monthly based on the outstanding principal at the end of the previous cycle, rather than daily compounding.</li>
+      </ul>
+
+      <h2 class="seo-h2">Frequently Asked Questions</h2>
+      <h3 class="seo-h3">How can I shorten my mortgage term without refinancing?</h3>
+      <p class="seo-p">By adding even a modest extra amount to your monthly payment (e.g., $200 extra per month), you chip away at the principal faster. This reduces the base upon which subsequent interest is calculated, potentially shaving 5 to 7 years off a 30-year mortgage.</p>
+
+      <h3 class="seo-h3">Does this calculator include property taxes and homeowners insurance?</h3>
+      <p class="seo-p">No. This tool focuses strictly on the principal and interest amortization schedule. Property taxes and insurance vary heavily by municipality and are typically managed through an escrow account.</p>
+
+      <h3 class="seo-h3">Can I download or export my amortization table?</h3>
+      <p class="seo-p">Yes! Click the "Export Schedule CSV" button to download a complete, itemized spreadsheet of your payment schedule for offline analysis or record-keeping.</p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+
+  <script>
+    let globalScheduleData = [];
+
+    function generateAmortizationSchedule() {
+      const loanAmount = parseFloat(document.getElementById('loanAmount').value) || 0;
+      const annualRate = parseFloat(document.getElementById('interestRate').value) || 0;
+      const loanTermYears = parseInt(document.getElementById('loanTerm').value) || 0;
+      const extraPayment = parseFloat(document.getElementById('extraPayment').value) || 0;
+
+      if (loanAmount <= 0 || annualRate <= 0 || loanTermYears <= 0) {
+        alert('Please enter valid positive numbers for loan amount, interest rate, and term.');
+        return;
+      }
+
+      const monthlyRate = (annualRate / 100) / 12;
+      const totalMonths = loanTermYears * 12;
+
+      // Calculate standard monthly payment (Principal + Interest)
+      const monthlyPayment = (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) / (Math.pow(1 + monthlyRate, totalMonths) - 1);
+
+      let balance = loanAmount;
+      let totalInterestPaid = 0;
+      globalScheduleData = [];
+
+      for (let month = 1; month <= totalMonths; month++) {
+        if (balance <= 0) break;
+
+        let interestPayment = balance * monthlyRate;
+        let principalPayment = monthlyPayment - interestPayment;
+
+        if (principalPayment > balance) {
+          principalPayment = balance;
+        }
+
+        let totalMonthPrincipal = principalPayment + extraPayment;
+        if (totalMonthPrincipal > balance) {
+          totalMonthPrincipal = balance;
+          extraPaymentActual = balance - principalPayment;
+        }
+
+        balance -= totalMonthPrincipal;
+        totalInterestPaid += interestPayment;
+
+        globalScheduleData.push({
+          month: month,
+          payment: monthlyPayment + (balance >= 0 ? extraPayment : 0),
+          principal: principalPayment,
+          interest: interestPayment,
+          extra: extraPayment,
+          balance: Math.max(0, balance)
+        });
+
+        if (balance <= 0) break;
+      }
+
+      const totalCost = loanAmount + totalInterestPaid;
+
+      document.getElementById('resMonthlyPayment').textContent = formatCurrency(monthlyPayment);
+      document.getElementById('resTotalInterest').textContent = formatCurrency(totalInterestPaid);
+      document.getElementById('resTotalCost').textContent = formatCurrency(totalCost);
+
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('scheduleBody');
+      tbody.innerHTML = '';
+
+      globalScheduleData.forEach(row => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${row.month}</td>
+          <td>${formatCurrency(row.payment)}</td>
+          <td>${formatCurrency(row.principal)}</td>
+          <td>${formatCurrency(row.interest)}</td>
+          <td>${formatCurrency(row.extra)}</td>
+          <td>${formatCurrency(row.balance)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function formatCurrency(amount) {
+      return '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function exportScheduleCsv() {
+      if (globalScheduleData.length === 0) {
+        generateAmortizationSchedule();
+      }
+
+      let csvContent = "data:text/csv;charset=utf-8,Month,Payment,Principal,Interest,Extra,Remaining Balance\n";
+      globalScheduleData.forEach(row => {
+        csvContent += `${row.month},${row.payment.toFixed(2)},${row.principal.toFixed(2)},${row.interest.toFixed(2)},${row.extra.toFixed(2)},${row.balance.toFixed(2)}\n`;
+      });
+
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "mortgage_amortization_schedule.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function resetCalculator() {
+      document.getElementById('loanAmount').value = '350000';
+      document.getElementById('interestRate').value = '6.5';
+      document.getElementById('loanTerm').value = '30';
+      document.getElementById('extraPayment').value = '0';
+      generateAmortizationSchedule();
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      generateAmortizationSchedule();
+    });
+
+    fetch('/components/header.html').then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text())).then(data => { document.getElementById('site-header').innerHTML = data; });
+    fetch('/components/footer.html').then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text())).then(data => { document.getElementById('site-footer').innerHTML = data; });
+  </script>
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
