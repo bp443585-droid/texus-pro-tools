@@ -10,10 +10,11 @@ gtag('js', new Date());
 gtag('config', 'G-83V8ELYZ65');
 
 
-
-
-
-
+// ==========================================================
+// GLOBAL AD SLOT CONFIG (Yahan se ek click me ON/OFF karo)
+// ==========================================================
+const SHOW_TOP_AD = true;   // Band karne ke liye false kar dena
+const AD_TEST_MODE = true;  // Abhi sirf blank box dikhega; asli ad lagate waqt false kar dena
 
 
 // related-tools.js - Smart Multi-Selector Universal Engine for Texus Pro Tools
@@ -27,19 +28,94 @@ window.addEventListener('load', function() {
     return;
   }
 
+  // ===== TOP AD BOX INJECTION (Right after #site-header) =====
+  if (SHOW_TOP_AD && !document.getElementById('tx-top-ad-wrap')) {
+    const headerSlot = document.getElementById('site-header');
+    if (headerSlot && headerSlot.parentNode) {
+      const adStyle = document.createElement('style');
+      adStyle.innerHTML = `
+        #tx-top-ad-wrap {
+          width: 100%;
+          max-width: 1100px;
+          margin: 20px auto 0 auto;
+          padding: 0 20px;
+          box-sizing: border-box;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+        #tx-top-ad-box {
+          width: 728px;
+          height: 90px;
+          max-width: 100%;
+          background: #f8fafc;
+          border: 2px dashed #cbd5e1;
+          border-radius: 12px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-family: 'Inter', sans-serif;
+          color: #64748b;
+          font-size: 0.85rem;
+          font-weight: 600;
+          letter-spacing: 0.3px;
+          box-sizing: border-box;
+          overflow: hidden; /* Ad box se bahar bilkul nahi niklega */
+          text-align: center;
+        }
+        #tx-top-ad-box .tx-ad-label::after {
+          content: "Ad Space (728 × 90 — Desktop / Laptop)";
+        }
+        @media (max-width: 768px) {
+          #tx-top-ad-wrap {
+            margin-top: 14px;
+            padding: 0 16px;
+          }
+          #tx-top-ad-box {
+            width: 320px;
+            height: 50px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+          }
+          #tx-top-ad-box .tx-ad-label::after {
+            content: "Ad Space (320 × 50 — Mobile)";
+          }
+        }
+      `;
+      document.head.appendChild(adStyle);
 
-// MULTI TARGET CONTROLLER: Multiple content layouts support karega
-const contentBlock =
-  document.querySelector('.seo-prose-holder') ||
-  document.querySelector('.seo-container') ||
-  document.querySelector('.seo-clean-container') ||
-  document.querySelector('.article-container') ||
-  document.querySelector('.content-area');
+      const adWrap = document.createElement('div');
+      adWrap.id = 'tx-top-ad-wrap';
 
-if (!contentBlock) {
-  console.log("Related tools error: No supported content container found in DOM.");
-  return;
-}
+      const adBox = document.createElement('div');
+      adBox.id = 'tx-top-ad-box';
+
+      if (AD_TEST_MODE) {
+        adBox.innerHTML = '<span class="tx-ad-label"></span>';
+      } else {
+        // Jab asli ad lagana hoga, to uska script/HTML yahan inject hoga
+      }
+
+      adWrap.appendChild(adBox);
+      headerSlot.parentNode.insertBefore(adWrap, headerSlot.nextSibling);
+    }
+  }
+  // ===== END TOP AD BOX INJECTION =====
+
+
+  // MULTI TARGET CONTROLLER: Multiple content layouts support karega
+  const contentBlock =
+    document.querySelector('.seo-prose-holder') ||
+    document.querySelector('.seo-container') ||
+    document.querySelector('.seo-clean-container') ||
+    document.querySelector('.article-container') ||
+    document.querySelector('.content-area');
+
+  if (!contentBlock) {
+    console.log("Related tools error: No supported content container found in DOM.");
+    return;
+  }
+
   // Create the main panel container programmatically
   const wrapper = document.createElement('div');
   wrapper.id = 'automated_related_tools_panel';
