@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CSS Toggle Switch Switcher | Interactive Switch Generator & Customizer</title>
+  <meta name="description" content="Generate and customize production-ready CSS toggle switches instantly. Tweak styles, dimensions, colors, and animations with live preview and copy-paste code." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/css-toggle-switch-switcher/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSS Toggle Switch Switcher",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An advanced web utility to design, customize, and export pure CSS toggle switches with live interactive preview and ready-to-use markup.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-textarea-field { width: 100%; height: 260px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.95rem; font-family: 'Courier New', Courier, monospace; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+    .mono-font-panel { font-weight: 600; }
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+
+    /* Custom Tool Specific Styles */
+    .preview-workbench { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 30px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 260px; box-sizing: border-box; position: relative; gap: 20px; }
+    .controls-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 20px; }
+    .control-group { display: flex; flex-direction: column; gap: 6px; }
+    .control-group label { font-size: 0.8rem; font-weight: 700; color: #475569; text-transform: uppercase; }
+    .control-group select, .control-group input[type="color"], .control-group input[type="range"] { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; font-family: inherit; font-size: 0.9rem; color: #1e293b; box-sizing: border-box; }
+    .control-group input[type="color"] { height: 42px; cursor: pointer; padding: 4px; }
+
+    /* Toggle Switch Component CSS Template Base */
+    .switch-container { position: relative; display: inline-block; width: var(--sw-width, 60px); height: var(--sw-height, 34px); }
+    .switch-container input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--sw-bg-off, #cbd5e1); transition: .3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .slider:before { position: absolute; content: ""; height: var(--sw-knob-size, 26px); width: var(--sw-knob-size, 26px); left: var(--sw-offset, 4px); bottom: var(--sw-offset, 4px); background-color: var(--sw-knob-color, white); transition: .3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
+    input:checked + .slider { background-color: var(--sw-bg-on, #2563eb); }
+    input:focus + .slider { box-shadow: 0 0 1px var(--sw-bg-on, #2563eb); }
+    input:checked + .slider:before { transform: translateX(var(--sw-translate, 26px)); }
+    .slider.round { border-radius: 34px; }
+    .slider.round:before { border-radius: 50%; }
+    .slider.square { border-radius: 4px; }
+    .slider.square:before { border-radius: 2px; }
+
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+    @media (max-width: 850px) { .f-wrapper { padding: 0 28px !important; } .seo-title { font-size: 1.8rem; } .seo-h2 { font-size: 1.35rem; } }
+    @media (max-width: 768px) { .f-card { padding: 25px 20px; border-radius: 20px; } .f-heading { font-size: 1.35rem; margin-bottom: 22px; } .f-io-grid { grid-template-columns: 1fr; gap: 20px; } .f-textarea-field { height: 200px; font-size: 0.9rem; } .f-action-strip { flex-direction: column; gap: 8px; } .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; } .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; } .controls-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 550px) { .f-wrapper { padding: 0 24px !important; } .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; } }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🛠️</span> CSS Toggle Switch Switcher</div>
+    <div class="f-card">
+      
+      <!-- Controls Configuration Grid -->
+      <div class="controls-grid">
+        <div class="control-group">
+          <label for="switchShape">Switch Shape Style</label>
+          <select id="switchShape" onchange="updateSwitchConfig()">
+            <option value="round">Fully Rounded (Pill)</option>
+            <option value="square">Rounded Square</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="switchSize">Switch Scale</label>
+          <select id="switchSize" onchange="updateSwitchConfig()">
+            <option value="small">Compact (48px)</option>
+            <option value="medium" selected>Standard (60px)</option>
+            <option value="large">Large (74px)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="colorActive">Active / ON Color</label>
+          <input type="color" id="colorActive" value="#2563eb" oninput="updateSwitchConfig()">
+        </div>
+        <div class="control-group">
+          <label for="colorInactive">Inactive / OFF Color</label>
+          <input type="color" id="colorInactive" value="#cbd5e1" oninput="updateSwitchConfig()">
+        </div>
+      </div>
+
+      <div class="f-io-grid">
+        <!-- Live Preview Panel -->
+        <div class="f-panel-box">
+          <label>Live Interactive Preview</label>
+          <div class="preview-workbench" id="previewWorkbench">
+            <label class="switch-container" id="liveSwitchContainer">
+              <input type="checkbox" id="liveCheckbox" checked>
+              <span class="slider round" id="liveSlider"></span>
+            </label>
+            <span style="font-size: 0.85rem; color: #64748b; font-weight: 500;">Click switch to test state animation</span>
+          </div>
+        </div>
+
+        <!-- Generated Code Output Panel -->
+        <div class="f-panel-box">
+          <label for="codeOutput">Generated CSS & HTML Code</label>
+          <textarea id="codeOutput" class="f-textarea-field mono-font-panel" readonly placeholder="Generated code appears here..."></textarea>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="updateSwitchConfig()">Refresh Code</button>
+        <button class="f-btn f-btn-copy" id="copyCodeBtn" onclick="copyResultToClipboard()">📋 Copy Code Package</button>
+        <button class="f-btn f-btn-clear" onclick="resetSwitchConfig()">Reset</button>
+      </div>
+
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Zero-JavaScript Toggle Architecture:</span>
+        Powered by native hidden checkbox inputs paired with sibling combinators (`input:checked + .slider`), ensuring maximum accessibility, screen-reader compatibility, and instant zero-latency performance.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Building Accessible & Performant UI Controls with CSS Toggle Switch Switcher</h2>
+      <p class="seo-p">Modern web design relies heavily on intuitive form controls that communicate state clearly and instantly. While standard checkboxes fulfill functional form requirements, customized CSS toggle switches provide a modern, tactile user experience suitable for dark mode settings, notification preferences, settings panels, and feature flags.</p>
+
+      <div class="seo-callout"><strong>The Semantic Foundation:</strong> A robust CSS toggle switch never abandons native HTML semantics. By wrapping a hidden <code>&lt;input type="checkbox"&gt;</code> inside a styled container label, developers preserve complete keyboard navigation (Tab and Spacebar activation) alongside screen reader announcements.</div>
+
+      <h2 class="seo-h2">Anatomy of a Pure CSS Toggle Switch</h2>
+      <p class="seo-p">Creating a smooth, hardware-accelerated toggle switch requires careful orchestration of CSS variables, pseudo-elements, and CSS transitions. Below is a breakdown of the core structural layers:</p>
+      
+      <ul class="seo-list">
+        <li><strong>Container Label (<code>.switch-container</code>):</strong> Establishes a relative positioning context with explicit width and height boundaries.</li>
+        <li><strong>Hidden Checkbox (<code>input</code>):</strong> Visually hidden using opacity zero and zero dimensions while remaining fully focusable and interactive for assistive technologies.</li>
+        <li><strong>Slider Track (<code>.slider</code>):</strong> The background track that transitions background colors dynamically based on the <code>:checked</code> state pseudo-class.</li>
+        <li><strong>Sliding Knob (<code>.slider:before</code>):</strong> An absolutely positioned pseudo-element that translates horizontally along the X-axis using optimized CSS transform properties.</li>
+      </ul>
+
+      <h2 class="seo-h2">Worked Example: Customizing a Compact Switch</h2>
+      <p class="seo-p">Let's walk through generating a custom compact switch with specific color branding. Suppose you need a notification switch with a brand blue active state (<code>#2563eb</code>), neutral gray track (<code>#cbd5e1</code>), and a compact width of 48px.</p>
+
+      <ul class="seo-list">
+        <li><strong>Step 1 (Dimensions):</strong> Select "Compact (48px)" in the scale dropdown. This assigns an overall width of <code>48px</code>, height of <code>26px</code>, and a knob dimension of <code>18px</code> with <code>4px</code> padding.</li>
+        <li><strong>Step 2 (Colors):</strong> Input Active Color <code>#2563eb</code> and Inactive Color <code>#cbd5e1</code>.</li>
+        <li><strong>Step 3 (Calculation):</strong> The script automatically computes the exact translation offset needed for smooth sliding: `48px (width) - 18px (knob) - 8px (padding) = 22px` horizontal travel distance.</li>
+        <li><strong>Step 4 (Export):</strong> Copy the generated HTML markup and CSS block directly into your project stylesheet.</li>
+      </ul>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead><tr><th>Scale Setting</th><th>Width</th><th>Height</th><th>Knob Size</th><th>Translate Offset</th></tr></thead>
+          <tbody>
+            <tr><td>Compact</td><td>48px</td><td>26px</td><td>18px</td><td>22px</td></tr>
+            <tr><td>Standard</td><td>60px</td><td>34px</td><td>26px</td><td>26px</td></tr>
+            <tr><td>Large</td><td>74px</td><td>42px</td><td>34px</td><td>32px</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="seo-h2">Common Mistakes & Edge Cases</h2>
+      <ul class="seo-list">
+        <li><strong>Missing Focus Outlines:</strong> Hiding the checkbox input entirely without providing an alternative focus ring on the slider element creates severe accessibility barriers for keyboard users. Always include a visible <code>:focus</code> state ring.</li>
+        <li><strong>Using Layout Properties for Animation:</strong> Animating switches using <code>left</code> or <code>margin-left</code> causes continuous browser reflows. Always use GPU-accelerated <code>transform: translateX()</code> for smooth 60fps movement.</li>
+        <li><strong>Inadequate Touch Targets:</strong> On mobile viewports, making the toggle track smaller than 44x44px makes it difficult for users to tap accurately. Ensure container padding or outer margins compensate for small visual scales.</li>
+        <li><strong>Z-Index Overlaps:</strong> Placing absolute pseudo-elements without proper stacking context can lead to mouse events being intercepted by sibling DOM nodes.</li>
+      </ul>
+
+      <h2 class="seo-h2">Frequently Asked Questions (FAQ)</h2>
+      
+      <h3 class="seo-h3">How do I capture toggle state changes in JavaScript?</h3>
+      <p class="seo-p">Because the underlying element is a standard checkbox input, you can listen for change events identically: <code>document.querySelector('input[type="checkbox"]').addEventListener('change', (e) => { console.log(e.target.checked); });</code>.</p>
+
+      <h3 class="seo-h3">Are these CSS switches accessible to screen readers?</h3>
+      <p class="seo-p">Yes. Because the native <code>&lt;input type="checkbox"&gt;</code> remains present in the DOM and is only hidden visually, screen readers correctly announce its checked or unchecked state and allow keyboard toggling via spacebar.</p>
+
+      <h3 class="seo-h3">Can I add custom text labels inside the slider track?</h3>
+      <p class="seo-p">Yes, by converting the <code>.slider</code> element into a flex container and injecting localized text strings using CSS content attributes or nested span elements, though simplicity is recommended for smaller scales.</p>
+
+      <h3 class="seo-h3">How do I disable a CSS toggle switch?</h3>
+      <p class="seo-p">Simply add the standard HTML <code>disabled</code> attribute to the input element (<code>&lt;input type="checkbox" disabled&gt;</code>) and apply a reduced opacity style to the corresponding slider container.</p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    // Live Tool Logic for CSS Toggle Switch Switcher
+    function updateSwitchConfig() {
+      const shape = document.getElementById('switchShape').value;
+      const size = document.getElementById('switchSize').value;
+      const colorActive = document.getElementById('colorActive').value;
+      const colorInactive = document.getElementById('colorInactive').value;
+
+      let width, height, knobSize, offset, translate;
+      if (size === 'small') {
+        width = '48px'; height = '26px'; knobSize = '18px'; offset = '4px'; translate = '22px';
+      } else if (size === 'large') {
+        width = '74px'; height = '42px'; knobSize = '34px'; offset = '4px'; translate = '32px';
+      } else {
+        width = '60px'; height = '34px'; knobSize = '26px'; offset = '4px'; translate = '26px';
+      }
+
+      const container = document.getElementById('liveSwitchContainer');
+      const slider = document.getElementById('liveSlider');
+
+      container.style.setProperty('--sw-width', width);
+      container.style.setProperty('--sw-height', height);
+      container.style.setProperty('--sw-bg-on', colorActive);
+      container.style.setProperty('--sw-bg-off', colorInactive);
+      container.style.setProperty('--sw-knob-size', knobSize);
+      container.style.setProperty('--sw-offset', offset);
+      container.style.setProperty('--sw-translate', translate);
+
+      slider.className = 'slider ' + shape;
+
+      const generatedCode = `<!-- HTML Markup -->
+<label class="switch">
+  <input type="checkbox" checked>
+  <span class="slider ${shape}"></span>
+</label>
+
+/* CSS Stylesheet */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: ${width};
+  height: ${height};
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: ${colorInactive};
+  transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: ${shape === 'round' ? '34px' : '4px'};
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: ${knobSize};
+  width: ${knobSize};
+  left: ${offset};
+  bottom: ${offset};
+  background-color: white;
+  transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: ${shape === 'round' ? '50%' : '2px'};
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+input:checked + .slider {
+  background-color: ${colorActive};
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px ${colorActive};
+}
+
+input:checked + .slider:before {
+  transform: translateX(${translate});
+}`;
+
+      document.getElementById('codeOutput').value = generatedCode;
+    }
+
+    function resetSwitchConfig() {
+      document.getElementById('switchShape').value = 'round';
+      document.getElementById('switchSize').value = 'medium';
+      document.getElementById('colorActive').value = '#2563eb';
+      document.getElementById('colorInactive').value = '#cbd5e1';
+      updateSwitchConfig();
+    }
+
+    function copyResultToClipboard() {
+      const textarea = document.getElementById('codeOutput');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        navigator.clipboard.writeText(textarea.value).then(() => {
+          const btn = document.getElementById('copyCodeBtn');
+          const originalText = btn.innerText;
+          btn.innerText = '✅ Code Copied Successfully!';
+          btn.style.background = '#dcfce7';
+          btn.style.color = '#166534';
+          btn.style.borderColor = '#bbf7d0';
+          setTimeout(() => {
+            btn.innerText = originalText;
+            btn.style.background = '';
+            btn.style.color = '';
+            btn.style.borderColor = '';
+          }, 2000);
+        });
+      } catch (err) {
+        document.execCommand('copy');
+      }
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSwitchConfig();
+    });
+
+    fetch('/components/header.html').then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text())).then(data => { document.getElementById('site-header').innerHTML = data; });
+    fetch('/components/footer.html').then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text())).then(data => { document.getElementById('site-footer').innerHTML = data; });
+  </script>
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
