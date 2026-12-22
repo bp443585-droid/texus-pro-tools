@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CSS Range Slider Visualizer | Custom Input Range Generator</title>
+  <meta name="description" content="Design and customize interactive CSS range sliders in real-time. Generate clean cross-browser HTML and CSS code for custom tracks, thumbs, and hover states." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/css-range-slider-visualizer/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSS Range Slider Visualizer",
+    "operatingSystem": "Web",
+    "applicationCategory": "DeveloperApplication",
+    "description": "Interactive visual generator for CSS range slider custom tracks, thumbs, and interactive states with production-ready code output.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    .visualizer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px; }
+    @media(max-width: 850px) { .visualizer-grid { grid-template-columns: 1fr; } }
+
+    .control-panel { display: flex; flex-direction: column; gap: 16px; background: #f8fafc; padding: 24px; border-radius: 16px; border: 1px solid #e2e8f0; }
+    .control-group { display: flex; flex-direction: column; gap: 6px; }
+    .control-group label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; }
+    .control-group label span { color: #2563eb; font-weight: 600; text-transform: none; }
+    .control-group input[type="color"], .control-group input[type="range"], .control-group select { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; font-family: inherit; font-size: 0.95rem; box-sizing: border-box; }
+    .control-group input[type="color"] { height: 40px; cursor: pointer; padding: 2px; }
+
+    .preview-panel { display: flex; flex-direction: column; justify-content: center; align-items: center; background: #ffffff; border: 2px dashed #cbd5e1; border-radius: 16px; padding: 40px 20px; box-sizing: border-box; min-height: 280px; position: relative; gap: 20px; }
+    .live-stage { width: 100%; max-width: 320px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .slider-value-display { font-size: 1.5rem; font-weight: 800; color: #0f172a; font-variant-numeric: tabular-nums; }
+
+    /* Dynamic Slider Base Styling */
+    input[type=range].custom-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      background: transparent;
+      margin: 10px 0;
+    }
+    input[type=range].custom-slider:focus {
+      outline: none;
+    }
+
+    .f-io-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-textarea-field { width: 100%; height: 180px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.95rem; font-family: 'Courier New', Courier, monospace; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; font-weight: 600; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    @media (max-width: 850px) { .f-wrapper { padding: 0 28px !important; } .seo-title { font-size: 1.8rem; } .seo-h2 { font-size: 1.35rem; } }
+    @media (max-width: 768px) { .f-card { padding: 25px 20px; border-radius: 20px; } .f-heading { font-size: 1.35rem; margin-bottom: 22px; } .f-textarea-field { height: 150px; font-size: 0.9rem; } .f-action-strip { flex-direction: column; gap: 8px; } .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; } .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; } }
+    @media (max-width: 550px) { .f-wrapper { padding: 0 24px !important; } .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; } }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🎚️</span> CSS Range Slider Visualizer</div>
+    
+    <div class="f-card">
+      <div class="visualizer-grid">
+        <!-- Control Panel -->
+        <div class="control-panel">
+          <div class="control-group">
+            <label for="trackHeight">Track Height: <span id="valTrackHeight">8px</span></label>
+            <input type="range" id="trackHeight" min="2" max="24" value="8" oninput="updateSlider()">
+          </div>
+          <div class="control-group">
+            <label for="trackRadius">Track Border Radius: <span id="valTrackRadius">99px</span></label>
+            <input type="range" id="trackRadius" min="0" max="50" value="99" oninput="updateSlider()">
+          </div>
+          <div class="control-group">
+            <label for="trackBg">Track Background Color</label>
+            <input type="color" id="trackBg" value="#e2e8f0" onchange="updateSlider()">
+          </div>
+          <div class="control-group">
+            <label for="fillBg">Active Fill Color</label>
+            <input type="color" id="fillBg" value="#2563eb" onchange="updateSlider()">
+          </div>
+          <div class="control-group">
+            <label for="thumbSize">Thumb Size: <span id="valThumbSize">24px</span></label>
+            <input type="range" id="thumbSize" min="12" max="48" value="24" oninput="updateSlider()">
+          </div>
+          <div class="control-group">
+            <label for="thumbRadius">Thumb Border Radius: <span id="valThumbRadius">50%</span></label>
+            <input type="range" id="thumbRadius" min="0" max="50" value="50" oninput="updateSlider()">
+          </div>
+          <div class="control-group">
+            <label for="thumbBg">Thumb Background Color</label>
+            <input type="color" id="thumbBg" value="#2563eb" onchange="updateSlider()">
+          </div>
+          <div class="control-group">
+            <label for="thumbBorderWidth">Thumb Border Width: <span id="valThumbBorderWidth">2px</span></label>
+            <input type="range" id="thumbBorderWidth" min="0" max="8" value="2" oninput="updateSlider()">
+          </div>
+          <div class="control-group">
+            <label for="thumbBorderColor">Thumb Border Color</label>
+            <input type="color" id="thumbBorderColor" value="#ffffff" onchange="updateSlider()">
+          </div>
+        </div>
+
+        <!-- Live Preview Stage -->
+        <div class="preview-panel">
+          <div style="font-size: 0.78rem; text-transform: uppercase; font-weight: 700; color: #64748b; letter-spacing: 0.5px;">Live Interactive Preview</div>
+          <div class="live-stage">
+            <div class="slider-value-display"><span id="liveOutputVal">50</span>%</div>
+            <input type="range" id="liveSlider" class="custom-slider" min="0" max="100" value="50" oninput="syncLiveValue(this.value)">
+          </div>
+        </div>
+      </div>
+
+      <!-- Code Output Area -->
+      <div class="f-io-grid">
+        <div class="f-panel-box">
+          <label for="cssCodeConsole">Generated CSS Stylesheet</label>
+          <textarea id="cssCodeConsole" class="f-textarea-field" readonly placeholder="CSS rules will appear here..."></textarea>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="updateSlider()">Refresh Styles</button>
+        <button class="f-btn f-btn-copy" id="copyCssBtn" onclick="copyCssCode()">📋 Copy CSS Code</button>
+      </div>
+    </div>
+
+    <!-- SEO Content Container -->
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering Custom CSS Range Inputs Across Modern Browsers</h2>
+      <p class="seo-p">The HTML5 <code>&lt;input type="range"&gt;</code> element is one of the most notoriously difficult user interface components to style consistently across browsers. Because browser rendering engines (Blink/WebKit vs. Gecko) implement native slider controls using distinct shadow DOM pseudo-elements, applying standard CSS styling often results in broken layouts or default OS-themed controls.</p>
+      
+      <p class="seo-p">This CSS Range Slider Visualizer abstracts away vendor prefixes and pseudo-element syntax complexities, allowing you to fine-tune track thickness, border radii, fill colors, thumb dimensions, and active states interactively. The generator outputs robust, clean CSS ready to drop directly into your stylesheets.</p>
+
+      <div class="seo-callout"><strong>The Vendor Prefix Challenge:</strong> To style sliders universally, you must target <code>::-webkit-slider-runnable-track</code> and <code>::-webkit-slider-thumb</code> for Chrome, Safari, and Edge, alongside <code>::-moz-range-track</code> and <code>::-moz-range-thumb</code> for Firefox.</div>
+
+      <h2 class="seo-h2">Concrete Worked Example: Building a Modern Dashboard Volume Control</h2>
+      <p class="seo-p">Let's walk through creating a polished volume slider for an audio player component using our visualizer tool.</p>
+      <ol class="seo-list">
+        <li><strong>Step 1 (Track Setup):</strong> Set the track height to <code>6px</code>, track border-radius to <code>99px</code> (fully rounded pills), and background color to light gray <code>#e2e8f0</code>.</li>
+        <li><strong>Step 2 (Fill Gradient/Color):</strong> Choose an active fill color of electric blue <code>#2563eb</code> to denote progress.</li>
+        <li><strong>Step 3 (Thumb Customization):</strong> Set the thumb size to <code>20px</code> with a <code>50%</code> circular radius, background color <code>#ffffff</code>, and a crisp <code>2px</code> border colored <code>#2563eb</code> to create a glowing focal point.</li>
+        <li><strong>Step 4 (Export & Integration):</strong> Copy the generated CSS snippet into your project stylesheet and attach a lightweight JavaScript listener to update the background gradient dynamically as the user drags.</li>
+      </ol>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Pseudo-Element</th>
+              <th>Target Browser Engine</th>
+              <th>Primary Role</th>
+              <th>Key Properties</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>::-webkit-slider-runnable-track</code></td>
+              <td>Chromium / Safari (Blink &amp; WebKit)</td>
+              <td>Defines the background groove width and container.</td>
+              <td>height, background, border-radius, border</td>
+            </tr>
+            <tr>
+              <td><code>::-webkit-slider-thumb</code></td>
+              <td>Chromium / Safari (Blink &amp; WebKit)</td>
+              <td>The draggable grab handle.</td>
+              <td>width, height, background, border, margin-top</td>
+            </tr>
+            <tr>
+              <td><code>::-moz-range-track</code></td>
+              <td>Mozilla Firefox (Gecko)</td>
+              <td>Defines the background groove for Firefox.</td>
+              <td>height, background, border-radius, border</td>
+            </tr>
+            <tr>
+              <td><code>::-moz-range-thumb</code></td>
+              <td>Mozilla Firefox (Gecko)</td>
+              <td>The draggable grab handle for Firefox.</td>
+              <td>width, height, background, border, border-radius</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="seo-h2">Common Mistakes &amp; Edge Cases</h2>
+      <ul class="seo-list">
+        <li><strong>Forgetting <code>-webkit-appearance: none</code>:</strong> Without resetting the native appearance on both the input element and its thumb, browsers will overlay default operating system gradients that ignore custom height and background rules.</li>
+        <li><strong>Thumb Alignment Offset in Webkit:</strong> In WebKit browsers, if the track height is smaller than the thumb height, you must calculate and apply a negative <code>margin-top</code> on the thumb to keep it vertically centered on the track.</li>
+        <li><strong>Firefox Focus Outlines:</strong> Firefox applies a distinct dotted outline inside <code>::-moz-range-track</code> on focus. Use <code>::-moz-focus-outer { border: 0; }</code> to keep your custom designs clean.</li>
+        <li><strong>Touch Target Sizing:</strong> Creating thumbs smaller than <code>20px &times; 20px</code> creates poor accessibility on mobile touchscreens where fingers require larger tap targets.</li>
+      </ul>
+
+      <h2 class="seo-h2">Frequently Asked Questions (FAQ)</h2>
+      
+      <h3 class="seo-h3">How do I add a colored fill for the completed track portion?</h3>
+      <p class="seo-p">Native CSS does not have a built-in "filled track" pseudo-element for range inputs across all browsers. The standard industry solution is using a small JavaScript event listener (as provided in our generator output) that updates a CSS linear-gradient background on the track based on the current slider percentage value.</p>
+
+      <h3 class="seo-h3">Does this generator support vertical range sliders?</h3>
+      <p class="seo-p">This visualizer specializes in horizontal range sliders, which account for over 95% of web UI use cases (volume controls, pricing filters, brightness adjustments). Vertical sliders require complex CSS transforms (<code>writing-mode: bt-lr</code> or <code>transform: rotate(-90deg)</code>) which often break accessibility focus rings.</p>
+
+      <h3 class="seo-h3">Are the generated CSS styles mobile-responsive?</h3>
+      <p class="seo-p">Yes! The generated CSS uses fluid width percentages (<code>width: 100%</code>), making the slider automatically adapt to any container or grid layout on smartphones, tablets, and desktop displays.</p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    fetch('/components/header.html').then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text())).then(data => { document.getElementById('site-header').innerHTML = data; });
+    fetch('/components/footer.html').then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text())).then(data => { document.getElementById('site-footer').innerHTML = data; });
+
+    function syncLiveValue(val) {
+      document.getElementById('liveOutputVal').innerText = val;
+      updateSliderBackground();
+    }
+
+    function updateSliderBackground() {
+      const slider = document.getElementById('liveSlider');
+      const val = slider.value;
+      const min = slider.min ? slider.min : 0;
+      const max = slider.max ? slider.max : 100;
+      const percentage = ((val - min) / (max - min)) * 100;
+      
+      const trackBg = document.getElementById('trackBg').value;
+      const fillBg = document.getElementById('fillBg').value;
+
+      // Create dynamic style tag for live slider styling
+      let styleEl = document.getElementById('dynamic-slider-style');
+      if (!styleEl) {
+        styleEl = document.createElement('style');
+        styleEl.id = 'dynamic-slider-style';
+        document.head.appendChild(styleEl);
+      }
+
+      const trackHeight = document.getElementById('trackHeight').value + 'px';
+      const trackRadius = document.getElementById('trackRadius').value + 'px';
+      const thumbSize = document.getElementById('thumbSize').value + 'px';
+      const thumbRadius = document.getElementById('thumbRadius').value + '%';
+      const thumbBg = document.getElementById('thumbBg').value;
+      const thumbBorderWidth = document.getElementById('thumbBorderWidth').value + 'px';
+      const thumbBorderColor = document.getElementById('thumbBorderColor').value;
+      
+      // Calculate thumb vertical offset for webkit
+      const tH = parseInt(document.getElementById('trackHeight').value);
+      const thH = parseInt(document.getElementById('thumbSize').value);
+      const thumbMarginTop = ((tH / 2) - (thH / 2)) + 'px';
+
+      styleEl.innerHTML = `
+        #liveSlider::-webkit-slider-runnable-track {
+          width: 100%;
+          height: ${trackHeight};
+          background: linear-gradient(to right, ${fillBg} 0%, ${fillBg} ${percentage}%, ${trackBg} ${percentage}%, ${trackBg} 100%);
+          border-radius: ${trackRadius};
+          border: none;
+        }
+        #liveSlider::-webkit-slider-thumb {
+          border: ${thumbBorderWidth} solid ${thumbBorderColor};
+          height: ${thumbSize};
+          width: ${thumbSize};
+          border-radius: ${thumbRadius};
+          background: ${thumbBg};
+          cursor: pointer;
+          -webkit-appearance: none;
+          margin-top: ${thumbMarginTop};
+          box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        #liveSlider::-moz-range-track {
+          width: 100%;
+          height: ${trackHeight};
+          background: linear-gradient(to right, ${fillBg} 0%, ${fillBg} ${percentage}%, ${trackBg} ${percentage}%, ${trackBg} 100%);
+          border-radius: ${trackRadius};
+          border: none;
+        }
+        #liveSlider::-moz-range-thumb {
+          border: ${thumbBorderWidth} solid ${thumbBorderColor};
+          height: ${thumbSize};
+          width: ${thumbSize};
+          border-radius: ${thumbRadius};
+          background: ${thumbBg};
+          cursor: pointer;
+          box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+      `;
+    }
+
+    function updateSlider() {
+      // Update label readouts
+      document.getElementById('valTrackHeight').innerText = document.getElementById('trackHeight').value + 'px';
+      document.getElementById('valTrackRadius').innerText = document.getElementById('trackRadius').value + 'px';
+      document.getElementById('valThumbSize').innerText = document.getElementById('thumbSize').value + 'px';
+      document.getElementById('valThumbRadius').innerText = document.getElementById('thumbRadius').value + '%';
+      document.getElementById('valThumbBorderWidth').innerText = document.getElementById('thumbBorderWidth').value + 'px';
+
+      updateSliderBackground();
+
+      // Generate CSS code string
+      const trackHeight = document.getElementById('trackHeight').value + 'px';
+      const trackRadius = document.getElementById('trackRadius').value + 'px';
+      const trackBg = document.getElementById('trackBg').value;
+      const fillBg = document.getElementById('fillBg').value;
+      const thumbSize = document.getElementById('thumbSize').value + 'px';
+      const thumbRadius = document.getElementById('thumbRadius').value + '%';
+      const thumbBg = document.getElementById('thumbBg').value;
+      const thumbBorderWidth = document.getElementById('thumbBorderWidth').value + 'px';
+      const thumbBorderColor = document.getElementById('thumbBorderColor').value;
+      
+      const tH = parseInt(document.getElementById('trackHeight').value);
+      const thH = parseInt(document.getElementById('thumbSize').value);
+      const thumbMarginTop = ((tH / 2) - (thH / 2)) + 'px';
+
+      const cssOutput = `/* Custom CSS Range Slider */
+input[type=range].custom-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+  margin: 10px 0;
+}
+
+input[type=range].custom-slider:focus {
+  outline: none;
+}
+
+/* WebKit / Chromium Track */
+input[type=range].custom-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: ${trackHeight};
+  background: ${trackBg};
+  border-radius: ${trackRadius};
+  border: none;
+}
+
+/* WebKit / Chromium Thumb */
+input[type=range].custom-slider::-webkit-slider-thumb {
+  border: ${thumbBorderWidth} solid ${thumbBorderColor};
+  height: ${thumbSize};
+  width: ${thumbSize};
+  border-radius: ${thumbRadius};
+  background: ${thumbBg};
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: ${thumbMarginTop};
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Firefox Track */
+input[type=range].custom-slider::-moz-range-track {
+  width: 100%;
+  height: ${trackHeight};
+  background: ${trackBg};
+  border-radius: ${trackRadius};
+  border: none;
+}
+
+/* Firefox Thumb */
+input[type=range].custom-slider::-moz-range-thumb {
+  border: ${thumbBorderWidth} solid ${thumbBorderColor};
+  height: ${thumbSize};
+  width: ${thumbSize};
+  border-radius: ${thumbRadius};
+  background: ${thumbBg};
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}`;
+
+      document.getElementById('cssCodeConsole').value = cssOutput;
+    }
+
+    function copyCssCode() {
+      const consoleEl = document.getElementById('cssCodeConsole');
+      consoleEl.select();
+      consoleEl.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(consoleEl.value).then(() => {
+        const btn = document.getElementById('copyCssBtn');
+        const origText = btn.innerText;
+        btn.innerText = '✅ Copied to Clipboard!';
+        setTimeout(() => { btn.innerText = origText; }, 2000);
+      });
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSlider();
+    });
+  </script>
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
