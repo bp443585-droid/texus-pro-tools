@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bit Shift Left Right Calculator | Online Binary Shift Tool</title>
+  <meta name="description" content="Perform arithmetic and logical bitwise left and right shifts instantly. Calculate binary, decimal, and hexadecimal shift values with binary visualization." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/bit-shift-left-right-calculator/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Bit Shift Left Right Calculator",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "Perform binary bitwise left shift (<<), right shift (>>), and unsigned right shift (>>>) calculations with real-time decimal, binary, and hex breakdowns.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    .f-io-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 20px; }
+    .f-panel-box { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .f-panel-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-textarea-field { width: 100%; height: 120px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 1.05rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+    .mono-font-panel { font-family: 'Courier New', Courier, monospace; font-weight: 700; font-size: 1.1rem; color: #0f172a; background: #f1f5f9; word-break: break-all; }
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+    .f-btn-clear { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; max-width: 120px; }
+    .f-btn-clear:hover { background: #fee2e2; }
+    
+    .calc-controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+    .calc-control-group { display: flex; flex-direction: column; gap: 8px; }
+    .calc-control-group label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .calc-select, .calc-input { width: 100%; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; font-size: 1rem; font-family: inherit; color: #1e293b; outline: none; transition: all 0.2s; box-sizing: border-box; }
+    .calc-select:focus, .calc-input:focus { border-color: #2563eb; background: #ffffff; }
+
+    .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+    .result-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; text-align: left; }
+    .result-box label { font-size: 0.75rem; color: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 6px; }
+    .result-box .val { font-family: 'Courier New', Courier, monospace; font-size: 1.15rem; font-weight: 700; color: #0f172a; word-break: break-all; }
+
+    .binary-viz { margin-top: 20px; background: #0f172a; border-radius: 16px; padding: 20px; color: #e2e8f0; font-family: 'Courier New', Courier, monospace; overflow-x: auto; }
+    .binary-viz-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #94a3b8; font-weight: 700; margin-bottom: 12px; font-family: 'Inter', sans-serif; }
+    .binary-row { display: flex; gap: 4px; align-items: center; margin-bottom: 8px; flex-wrap: nowrap; }
+    .bit-badge { width: 28px; height: 32px; display: flex; align-items: center; justify-content: center; background: #1e293b; border: 1px solid #334155; border-radius: 6px; font-size: 0.95rem; font-weight: 700; color: #f8fafc; }
+    .bit-badge.shifted-in { background: #1e3a8a; border-color: #3b82f6; color: #93c5fd; }
+    .bit-badge.zero-fill { background: #334155; color: #cbd5e1; }
+    .bit-label { width: 110px; font-size: 0.8rem; color: #94a3b8; font-family: 'Inter', sans-serif; font-weight: 600; }
+
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+    @media (max-width: 850px) { .f-wrapper { padding: 0 28px !important; } .seo-title { font-size: 1.8rem; } .seo-h2 { font-size: 1.35rem; } .calc-controls { grid-template-columns: 1fr; } .result-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .f-card { padding: 25px 20px; border-radius: 20px; } .f-heading { font-size: 1.35rem; margin-bottom: 22px; } .f-io-grid { grid-template-columns: 1fr; gap: 20px; } .f-textarea-field { height: 100px; font-size: 1rem; } .f-action-strip { flex-direction: column; gap: 8px; } .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; } .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; } }
+    @media (max-width: 550px) { .f-wrapper { padding: 0 24px !important; } .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; } }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="f-wrapper">
+    <div class="f-heading"><span>⚙️</span> Bit Shift Left Right Calculator</div>
+    <div class="f-card">
+      <div class="calc-controls">
+        <div class="calc-control-group">
+          <label for="inputValue">Input Number (Dec/Hex/Bin)</label>
+          <input type="text" id="inputValue" class="calc-input" value="42" placeholder="e.g. 42, 0x2A, 0b101010" oninput="calculateBitShift()" />
+        </div>
+        <div class="calc-control-group">
+          <label for="shiftType">Shift Operation</label>
+          <select id="shiftType" class="calc-select" onchange="calculateBitShift()">
+            <option value="left">Left Shift (&lt;&lt;)</option>
+            <option value="right">Signed Right Shift (&gt;&gt;)</option>
+            <option value="unsignedRight">Unsigned Right Shift (&gt;&gt;&gt;)</option>
+          </select>
+        </div>
+        <div class="calc-control-group">
+          <label for="shiftAmount">Shift Amount (Bits)</label>
+          <input type="number" id="shiftAmount" class="calc-input" value="2" min="0" max="63" oninput="calculateBitShift()" />
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-box">
+          <label>Decimal Result</label>
+          <div id="resDecimal" class="val">168</div>
+        </div>
+        <div class="result-box">
+          <label>Hexadecimal Result</label>
+          <div id="resHex" class="val">0xA8</div>
+        </div>
+        <div class="result-box">
+          <label>Binary Result (32-bit)</label>
+          <div id="resBinary" class="val">00000000000000000000000010101000</div>
+        </div>
+      </div>
+
+      <div class="binary-viz">
+        <div class="binary-viz-title">Bit-Level Visualization (Lower 16 bits)</div>
+        <div id="vizContainer">
+          <!-- Dynamically populated bit visualization -->
+        </div>
+      </div>
+
+      <div class="f-action-strip" style="margin-top: 24px;">
+        <button class="f-btn f-btn-convert" onclick="calculateBitShift()">Calculate Shift</button>
+        <button class="f-btn f-btn-copy" id="copyResultBtn" onclick="copyShiftResult()">📋 Copy Result</button>
+        <button class="f-btn f-btn-clear" onclick="clearCalculator()">Clear</button>
+      </div>
+
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Multi-Base Input Engine:</span>
+        Enter standard decimal integers (e.g. 100), hexadecimal strings prefixed with <code style="background:#dbeafe; padding:1px 4px; border-radius:4px;">0x</code> (e.g. <code style="background:#dbeafe; padding:1px 4px; border-radius:4px;">0x64</code>), or binary sequences prefixed with <code style="background:#dbeafe; padding:1px 4px; border-radius:4px;">0b</code>.
+      </div>
+    </div>
+
+    <div class="seo-container">
+      <h2 class="seo-title">Mastering Bitwise Shift Operations in Low-Level Computing</h2>
+      <p class="seo-p">Bitwise shifting is a fundamental operation in computer science, computer architecture, and systems programming. By moving the binary digits of a number left or right, programmers can efficiently execute multiplication, division by powers of two, bitmasking, and packing discrete flags into single integer registers. Our Bit Shift Left Right Calculator provides immediate evaluation across signed and unsigned domains with crystal-clear binary visualization.</p>
+      
+      <div class="seo-callout"><strong>The Arithmetic Principle:</strong> Shifting an integer left by $n$ bits multiplies the number by $2^n$ (provided no overflow occurs). Conversely, shifting right divides the number by $2^n$ with truncation toward negative infinity for signed integers.</div>
+
+      <h2 class="seo-h2">Types of Bit Shifts Supported</h2>
+      <p class="seo-p">Depending on your programming language and hardware specifications, bit shifts fall into three distinct categories:</p>
+      
+      <ul class="seo-list">
+        <li><strong>Left Shift (&lt;&lt;):</strong> Shifts all bits to the left. The vacated positions on the right are filled with zeros (<code style="background:#f1f5f9; padding:2px 6px; border-radius:4px;">0</code>). Equivalent to multiplying by $2^{\text{shift}}$.</li>
+        <li><strong>Signed Right Shift (&gt;&gt;):</strong> Shifts all bits to the right. The vacated positions on the left are filled with copies of the original sign bit (MSB), preserving negative or positive polarity. Equivalent to floor division by $2^{\text{shift}}$.</li>
+        <li><strong>Unsigned Right Shift (&gt;&gt;&gt;):</strong> Shifts all bits to the right, strictly filling vacated left positions with zeros (<code style="background:#f1f5f9; padding:2px 6px; border-radius:4px;">0</code>) regardless of the sign bit. Essential for zero-extension in 32-bit unsigned words.</li>
+      </ul>
+
+      <h2 class="seo-h2">Concrete Worked Example</h2>
+      <p class="seo-p">Let us walk through a practical computation using our tool:</p>
+      <ul class="seo-list">
+        <li><strong>Input Value:</strong> Decimal <code style="background:#f1f5f9; padding:2px 6px; border-radius:4px;">20</code> (Binary: <code style="background:#f1f5f9; padding:2px 6px; border-radius:4px;">00010100</code>)</li>
+        <li><strong>Operation:</strong> Left Shift (<code style="background:#f1f5f9; padding:2px 6px; border-radius:4px;">&lt;&lt;</code>)</li>
+        <li><strong>Shift Amount:</strong> <code style="background:#f1f5f9; padding:2px 6px; border-radius:4px;">3</code> bits</li>
+        <li><strong>Step-by-Step Breakdown:</strong> 
+          <br>1. Represent 20 in binary: <code style="background:#f1f5f9; padding:2px 6px; border-radius:4px;">0000 0000 0000 0000 0000 0000 0001 0100</code>
+          <br>2. Shift all bits 3 positions left: <code style="background:#f1f5f9; padding:2px 6px; border-radius:4px;">0000 0000 0000 0000 0000 0000 1010 0000</code>
+          <br>3. Rightmost 3 slots padded with 0s.
+          <br>4. Result in Decimal: $20 \times 2^3 = 20 \times 8 =$ <strong>160</strong> (Hex: <code style="background:#f1f5f9; padding:2px 6px; border-radius:4px;">0xA0</code>).
+        </li>
+      </ul>
+
+      <h2 class="seo-h2">Common Mistakes & Edge Cases</h2>
+      <ul class="seo-list">
+        <li><strong>Shifting by Negative Amounts:</strong> Specifying a negative shift amount or an amount exceeding the data width (e.g., shifting a 32-bit integer by 35) results in undefined behavior in languages like C and C++ or bitmask wrapping in JavaScript (<code style="background:#f1f5f9; padding:2px 6px; border-radius:4px;">amount & 31</code>).</li>
+        <li><strong>Overflow and Data Loss:</strong> Left shifting high-order bits past the sign bit or word boundary discards data silently, turning positive numbers into negative numbers (or vice versa).</li>
+        <li><strong>Ignoring Signedness on Right Shifts:</strong> Using signed right shift (<code style="background:#f1f5f9; padding:2px 6px; border-radius:4px;">>></code>) on raw binary flags or memory addresses instead of unsigned shift (<code style="background:#f1f5f9; padding:2px 6px; border-radius:4px;">>>></code>) causes sign-extension bugs.</li>
+      </ul>
+
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead><tr><th>Operator</th><th>Mathematical Equivalence</th><th>Sign Handling</th><th>Common Use Case</th></tr></thead>
+          <tbody>
+            <tr><td><b>x &lt;&lt; n</b></td><td>$x \times 2^n$</td><td>Ignores sign; fills with 0.</td><td>Fast integer multiplication by powers of 2.</td></tr>
+            <tr><td><b>x &gt;&gt; n</b></td><td>$\lfloor x / 2^n \rfloor$</td><td>Preserves sign bit (Arithmetic).</td><td>Signed division by powers of 2.</td></tr>
+            <tr><td><b>x &gt;&gt;&gt; n</b></td><td>$\lfloor x / 2^n \rfloor$ (Unsigned)</td><td>Always fills with 0 (Logical).</td><td>Bit extraction and color channel masking.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="seo-h2">Frequently Asked Questions</h2>
+      
+      <h3 class="seo-h3">What happens when a bit is shifted off the edge?</h3>
+      <p class="seo-p">Any bit that shifts past the most significant bit (MSB) on the left or the least significant bit (LSB) on the right is permanently discarded.</p>
+
+      <h3 class="seo-h3">Why does JavaScript bitwise shift operate on 32-bit integers?</h3>
+      <p class="seo-p">JavaScript numbers are standard 64-bit floating-point floats internally, but all bitwise operators automatically coerce operands into signed 32-bit big-endian integers before calculation.</p>
+
+      <h3 class="seo-h3">Can I shift negative numbers left?</h3>
+      <p class="seo-p">Yes, left shifting negative numbers works by manipulating their two's complement binary representation, though it requires careful attention to sign bit overflow.</p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    function parseInputNumber(str) {
+      str = str.trim();
+      if (!str) return 0;
+      if (str.startsWith('0x') || str.startsWith('0X')) {
+        return parseInt(str, 16) || 0;
+      } else if (str.startsWith('0b') || str.startsWith('0B')) {
+        return parseInt(str.slice(2), 2) || 0;
+      } else {
+        return parseInt(str, 10) || 0;
+      }
+    }
+
+    function calculateBitShift() {
+      const rawInput = document.getElementById('inputValue').value;
+      const shiftType = document.getElementById('shiftType').value;
+      const shiftAmount = parseInt(document.getElementById('shiftAmount').value, 10) || 0;
+
+      const num = parseInputNumber(rawInput);
+      let result = 0;
+
+      const safeShift = shiftAmount & 31;
+
+      if (shiftType === 'left') {
+        result = (num << safeShift) | 0;
+      } else if (shiftType === 'right') {
+        result = num >> safeShift;
+      } else if (shiftType === 'unsignedRight') {
+        result = num >>> safeShift;
+      }
+
+      // Display Decimal
+      document.getElementById('resDecimal').textContent = result;
+
+      // Display Hex (32-bit unsigned hex representation)
+      const unsignedHex = (result >>> 0).toString(16).toUpperCase();
+      document.getElementById('resHex').textContent = '0x' + unsignedHex;
+
+      // Display 32-bit Binary
+      const unsignedBin = (result >>> 0).toString(2).padStart(32, '0');
+      document.getElementById('resBinary').textContent = unsignedBin;
+
+      // Render Visualization (Lower 16 bits of input vs result)
+      renderVisualization(num, result, shiftType, safeShift);
+    }
+
+    function renderVisualization(inputNum, resultNum, shiftType, shiftAmt) {
+      const vizContainer = document.getElementById('vizContainer');
+      vizContainer.innerHTML = '';
+
+      const inBin = (inputNum >>> 0).toString(2).padStart(32, '0');
+      const outBin = (resultNum >>> 0).toString(2).padStart(32, '0');
+
+      // We show lower 16 bits for clarity
+      const inBits16 = inBin.slice(16);
+      const outBits16 = outBin.slice(16);
+
+      // Input Row
+      const rowIn = document.createElement('div');
+      rowIn.className = 'binary-row';
+      const labelIn = document.createElement('div');
+      labelIn.className = 'bit-label';
+      labelIn.textContent = 'Input (16-bit):';
+      rowIn.appendChild(labelIn);
+      
+      for (let i = 0; i < 16; i++) {
+        const badge = document.createElement('div');
+        badge.className = 'bit-badge';
+        badge.textContent = inBits16[i];
+        rowIn.appendChild(badge);
+      }
+      vizContainer.appendChild(rowIn);
+
+      // Result Row
+      const rowOut = document.createElement('div');
+      rowOut.className = 'binary-row';
+      const labelOut = document.createElement('div');
+      labelOut.className = 'bit-label';
+      labelOut.textContent = 'Result (16-bit):';
+      rowOut.appendChild(labelOut);
+
+      for (let i = 0; i < 16; i++) {
+        const badge = document.createElement('div');
+        badge.className = 'bit-badge';
+        badge.textContent = outBits16[i];
+        
+        // Highlight shifted in bits
+        if (shiftType === 'left' && i >= (16 - shiftAmt)) {
+          badge.classList.add('shifted-in');
+        } else if ((shiftType === 'right' || shiftType === 'unsignedRight') && i < shiftAmt) {
+          badge.classList.add('zero-fill');
+        }
+
+        rowOut.appendChild(badge);
+      }
+      vizContainer.appendChild(rowOut);
+    }
+
+    function copyShiftResult() {
+      const dec = document.getElementById('resDecimal').textContent;
+      const hex = document.getElementById('resHex').textContent;
+      const bin = document.getElementById('resBinary').textContent;
+      const textToCopy = `Decimal: ${dec}\nHex: ${hex}\nBinary: ${bin}`;
+      
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const btn = document.getElementById('copyResultBtn');
+        const orig = btn.textContent;
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => btn.textContent = orig, 1500);
+      });
+    }
+
+    function clearCalculator() {
+      document.getElementById('inputValue').value = '0';
+      document.getElementById('shiftAmount').value = '0';
+      document.getElementById('shiftType').value = 'left';
+      calculateBitShift();
+    }
+
+    // Initial calculation on load
+    window.addEventListener('DOMContentLoaded', () => {
+      calculateBitShift();
+    });
+
+    fetch('/components/header.html').then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/header.html').then(r => r.text())).then(data => { document.getElementById('site-header').innerHTML = data; });
+    fetch('/components/footer.html').then(res => res.ok ? res.text() : fetch('https://www.texusprotools.com/components/footer.html').then(r => r.text())).then(data => { document.getElementById('site-footer').innerHTML = data; });
+  </script>
+  <script src="/related-tools.js" onerror="this.onerror=null;this.src='https://www.texusprotools.com/related-tools.js';" defer></script>
+</body>
+</html>
