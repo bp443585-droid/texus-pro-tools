@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6152067608796164"
+crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CSS Modal Popup Style Builder | Free Online Dialog Generator</title>
+  <meta name="description" content="Design custom CSS modal popups instantly with our free visual generator. Customize overlays, animations, typography, and copy clean CSS & HTML code." />
+  
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="canonical" href="https://www.texusprotools.com/tools/css-modal-popup-style-builder/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSS Modal Popup Style Builder",
+    "operatingSystem": "Web",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "An interactive visual designer for creating production-ready CSS modal popups, dialog boxes, and notification overlays with clean code export.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    }
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <style>
+    .f-wrapper { width: 100%; max-width: 1100px; margin: 40px auto; padding: 0 20px; box-sizing: border-box; font-family: 'Inter', sans-serif; text-align: left; }
+    .f-heading { font-size: 2.2rem; color: #0f172a; font-weight: 800; letter-spacing: -1px; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+    .f-heading span { font-size: 2.4rem; }
+    .f-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); margin-bottom: 40px; box-sizing: border-box; }
+    
+    /* Tool Specific Layout */
+    .modal-builder-grid { display: grid; grid-template-columns: 360px 1fr; gap: 28px; margin-bottom: 24px; }
+    .controls-panel { display: flex; flex-direction: column; gap: 18px; background: #f8fafc; padding: 20px; border-radius: 16px; border: 1px solid #e2e8f0; max-height: 600px; overflow-y: auto; }
+    .control-group { display: flex; flex-direction: column; gap: 6px; }
+    .control-group label { font-size: 0.8rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: flex; justify-content: space-between; }
+    .control-group label span { color: #2563eb; font-weight: 600; }
+    .control-group select, .control-group input[type="range"], .control-group input[type="color"] { width: 100%; box-sizing: border-box; }
+    .control-group select { padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-family: inherit; font-size: 0.95rem; background: #ffffff; outline: none; }
+    .control-group input[type="color"] { height: 40px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 2px; background: #ffffff; cursor: pointer; }
+    .control-group input[type="range"] { accent-color: #2563eb; }
+
+    .preview-output-column { display: flex; flex-direction: column; gap: 20px; }
+    .preview-stage { position: relative; width: 100%; height: 350px; background: #f1f5f9; border-radius: 16px; border: 2px dashed #cbd5e1; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 20px; box-sizing: border-box; }
+    
+    /* Simulated Modal Styling */
+    .sim-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; padding: 15px; box-sizing: border-box; }
+    .sim-modal { background: #ffffff; padding: 24px; width: 100%; max-width: 320px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); position: relative; text-align: left; }
+    .sim-close { position: absolute; top: 12px; right: 12px; background: none; border: none; font-size: 1.1rem; cursor: pointer; color: #64748b; }
+    .sim-modal h4 { margin: 0 0 8px 0; font-size: 1.1rem; color: #0f172a; font-weight: 700; }
+    .sim-modal p { margin: 0 0 16px 0; font-size: 0.88rem; color: #475569; line-height: 1.4; }
+    .sim-btn { display: inline-block; padding: 8px 16px; background: #2563eb; color: #fff; font-size: 0.82rem; font-weight: 600; border-radius: 6px; text-decoration: none; }
+
+    .code-output-box { display: flex; flex-direction: column; gap: 8px; }
+    .code-output-box label { font-size: 0.85rem; color: #475569; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-textarea-field { width: 100%; height: 160px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 16px; font-size: 0.95rem; font-family: 'Courier New', Courier, monospace; color: #0f172a; outline: none; transition: all 0.2s; box-sizing: border-box; resize: vertical; line-height: 1.5; font-weight: 600; }
+    .f-textarea-field:focus { border-color: #2563eb; background: #ffffff; }
+
+    .f-action-strip { display: flex; gap: 12px; margin-top: 10px; }
+    .f-btn { flex: 1; font-weight: 700; padding: 14px 20px; border-radius: 12px; cursor: pointer; font-size: 0.95rem; transition: all 0.15s ease; text-align: center; border: 1px solid transparent; -webkit-user-select: none; user-select: none; text-transform: uppercase; letter-spacing: 0.5px; }
+    .f-btn-convert { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .f-btn-convert:hover { background: #1d4ed8; }
+    .f-btn-copy { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .f-btn-copy:hover { background: #e2e8f0; color: #0f172a; }
+
+    /* SEO Container Styling */
+    .seo-container { width: 100%; padding: 20px 0; box-sizing: border-box; line-height: 1.8; text-align: left; margin-top: 25px; font-family: 'Inter', sans-serif; border-top: 2px solid #e2e8f0; padding-top: 40px; }
+    .seo-title { font-size: 2.2rem; color: #0f172a; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.75px; line-height: 1.25; }
+    .seo-p { font-size: 1.05rem; color: #475569; margin-top: 0; margin-bottom: 22px; }
+    .seo-h2 { font-size: 1.55rem; color: #0f172a; font-weight: 800; margin-top: 40px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+    .seo-h3 { font-size: 1.2rem; color: #1e293b; font-weight: 700; margin-top: 28px; margin-bottom: 12px; }
+    .seo-callout { background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px; border-radius: 0 14px 14px 0; margin: 25px 0; font-size: 1rem; color: #334155; }
+    .seo-table-container { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 25px 0; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff; }
+    .seo-table { width: 100%; min-width: 650px; border-collapse: collapse; text-align: left; }
+    .seo-table th { background: #f8fafc; border-bottom: 2px solid #e2e8f0; padding: 14px 16px; font-weight: 700; color: #0f172a; font-size: 0.9rem; text-transform: uppercase; }
+    .seo-table td { border-bottom: 1px solid #e2e8f0; padding: 14px 16px; color: #475569; font-size: 0.95rem; }
+    .seo-table tr:last-child td { border-bottom: none; }
+    .seo-table tr:nth-child(even) { background: #fbfcfe; }
+    .seo-list { padding-left: 22px; margin-bottom: 22px; color: #475569; }
+    .seo-list li { margin-bottom: 8px; }
+
+    @media (max-width: 950px) { .modal-builder-grid { grid-template-columns: 1fr; } .controls-panel { max-height: none; } }
+    @media (max-width: 850px) { .f-wrapper { padding: 0 28px !important; } .seo-title { font-size: 1.8rem; } .seo-h2 { font-size: 1.35rem; } }
+    @media (max-width: 768px) { .f-card { padding: 25px 20px; border-radius: 20px; } .f-heading { font-size: 1.35rem; margin-bottom: 22px; } .f-action-strip { flex-direction: column; gap: 8px; } .f-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box; padding: 12px; font-size: 0.88rem; } .seo-table th, .seo-table td { padding: 8px 10px; font-size: 0.85rem; } }
+    @media (max-width: 550px) { .f-wrapper { padding: 0 24px !important; } .seo-p, .seo-list li, .seo-table td { font-size: 0.96rem !important; } }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="f-wrapper">
+    <div class="f-heading"><span>🛠️</span> CSS Modal Popup Style Builder</div>
+    <div class="f-card">
+      <div class="modal-builder-grid">
+        <!-- Controls Panel -->
+        <div class="controls-panel">
+          <div class="control-group">
+            <label for="animationType">Animation Effect <span id="valAnim">Fade & Scale</span></label>
+            <select id="animationType" onchange="updateModalBuilder()">
+              <option value="fade-scale">Fade & Scale Up</option>
+              <option value="slide-down">Slide Down from Top</option>
+              <option value="slide-up">Slide Up from Bottom</option>
+              <option value="bounce">Elastic Bounce</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="overlayColor">Overlay Color <span id="valOverlayColor">rgba(0,0,0,0.6)</span></label>
+            <input type="color" id="overlayColor" value="#000000" oninput="updateModalBuilder()">
+          </div>
+
+          <div class="control-group">
+            <label for="overlayOpacity">Overlay Opacity <span id="valOverlayOpacity">0.6</span></label>
+            <input type="range" id="overlayOpacity" min="0.1" max="1" step="0.05" value="0.6" oninput="updateModalBuilder()">
+          </div>
+
+          <div class="control-group">
+            <label for="modalBgColor">Modal Background <span id="valModalBg">#ffffff</span></label>
+            <input type="color" id="modalBgColor" value="#ffffff" oninput="updateModalBuilder()">
+          </div>
+
+          <div class="control-group">
+            <label for="modalRadius">Border Radius <span id="valRadius">12px</span></label>
+            <input type="range" id="modalRadius" min="0" max="36" step="2" value="12" oninput="updateModalBuilder()">
+          </div>
+
+          <div class="control-group">
+            <label for="modalShadow">Box Shadow Intensity <span id="valShadow">Medium</span></label>
+            <select id="modalShadow" onchange="updateModalBuilder()">
+              <option value="subtle">Subtle (0 10px 15px -3px rgba(0,0,0,0.1))</option>
+              <option value="medium" selected>Medium (0 20px 25px -5px rgba(0,0,0,0.1))</option>
+              <option value="heavy">Heavy (0 25px 50px -12px rgba(0,0,0,0.25))</option>
+              <option value="none">None</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="modalWidth">Max Width <span id="valWidth">420px</span></label>
+            <input type="range" id="modalWidth" min="280" max="640" step="20" value="420" oninput="updateModalBuilder()">
+          </div>
+        </div>
+
+        <!-- Preview & Output Column -->
+        <div class="preview-output-column">
+          <div class="preview-stage" id="previewStage">
+            <div class="sim-overlay" id="simOverlay">
+              <div class="sim-modal" id="simModal">
+                <button class="sim-close">&times;</button>
+                <h4>Modal Heading</h4>
+                <p>This is a live preview of your configured dialog box. Test your styles instantly before exporting code.</p>
+                <a href="#" class="sim-btn" onclick="return false;">Action Button</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-output-box">
+            <label for="cssOutputConsole">Generated CSS & HTML Code</label>
+            <textarea id="cssOutputConsole" class="f-textarea-field" readonly></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-action-strip">
+        <button class="f-btn f-btn-convert" onclick="updateModalBuilder()">Refresh Output</button>
+        <button class="f-btn f-btn-copy" id="copyModalCodeBtn" onclick="copyModalCode()">📋 Copy CSS & HTML Code</button>
+      </div>
+
+      <div style="margin-top: 15px; font-size: 0.78rem; line-height: 1.4; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px 14px; border-radius: 12px; text-align: left; font-weight: 500;">
+        <span style="font-weight: 700; display: block; margin-bottom: 2px;">⚡ Production-Ready Snippets:</span>
+        All generated styles use modern CSS flexbox layouts, semantic variables, and hardware-accelerated transitions for silky-smooth performance across desktop and mobile viewports.
+      </div>
+    </div>
+
+    <!-- SEO Deep Content Container -->
+    <div class="seo-container">
+      <h2 class="seo-title">Building High-Performance Modals with Pure CSS and HTML</h2>
+      <p class="seo-p">Web dialog boxes, alert windows, and lightbox popups are fundamental components of modern user interface design. While JavaScript is traditionally used to control open and close state toggling, the visual presentation, layering, drop shadows, and entry animations are best handled entirely through robust, declarative CSS styles.</p>
+      
+      <div class="seo-callout"><strong>The Layout Architecture:</strong> A robust modal structure relies on a fixed backdrop overlay that covers the entire viewport (`position: fixed; inset: 0;`), combined with a centered inner container utilizing Flexbox or CSS Grid alignment.</div>
+
+      <h2 class="seo-h2">Worked Example: Crafting a Slide-Down Confirmation Dialog</h2>
+      <p class="seo-p">Let's examine a concrete implementation of a notification modal featuring a smooth slide-down entrance animation and a subtle dark backdrop.</p>
+      
+      <h3 class="seo-h3">1. The Semantic HTML Markup</h3>
+      <p class="seo-p">Wrap your dialog inside an overlay container. Toggling an `.is-open` class on the parent element activates the transition:</p>
+      <pre style="background: #f8fafc; padding: 16px; border-radius: 12px; border: 1px solid #e2e8f0; font-family: monospace; font-size: 0.9rem; overflow-x: auto; margin-bottom: 20px;"><code>&lt;div class="modal-overlay is-open" id="myModal"&gt;
+  &lt;div class="modal-card"&gt;
+    &lt;button class="modal-close" aria-label="Close modal"&gt;&amp;times;&lt;/button&gt;
+    &lt;h3&gt;Account Updated&lt;/h3&gt;
+    &lt;p&gt;Your subscription settings have been saved successfully.&lt;/p&gt;
+    &lt;button class="btn-primary"&gt;Got it&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+      <h3 class="seo-h3">2. The Complete CSS Stylesheet</h3>
+      <p class="seo-p">Here are the corresponding CSS rules for the backdrop overlay, dialog card styling, and slide-down transition:</p>
+      <pre style="background: #f8fafc; padding: 16px; border-radius: 12px; border: 1px solid #e2e8f0; font-family: monospace; font-size: 0.9rem; overflow-x: auto; margin-bottom: 25px;"><code>.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 9999;
+}
+
+.modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  transform: translateY(-30px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.modal-overlay.is-open .modal-card {
+  transform: translateY(0);
+}</code></pre>
+
+      <h2 class="seo-h2">Modal Styling Comparison Table</h2>
+      <div class="seo-table-container">
+        <table class="seo-table">
+          <thead>
+            <tr>
+              <th>Animation Type</th>
+              <th>Transition Property</th>
+              <th>Initial Transform State</th>
+              <th>Performance Profile</th>
+              <th>Best Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Fade & Scale</strong></td>
+              <td><code>opacity, transform</code></td>
+              <td><code>scale(0.9)</code></td>
+              <td>Hardware Accelerated</td>
+              <td>General dialogs, prompts, login boxes</td>
+            </tr>
+            <tr>
+              <td><strong>Slide Down</strong></td>
+              <td><code>opacity, transform</code></td>
+              <td><code>translateY(-40px)</code></td>
+              <td>Hardware Accelerated</td>
+              <td>Alert banners, announcements, forms</td>
+            </tr>
+            <tr>
+              <td><strong>Slide Up</strong></td>
+              <td><code>opacity, transform</code></td>
+              <td><code>translateY(40px)</code></td>
+              <td>Hardware Accelerated</td>
+              <td>Mobile action sheets, bottom drawers</td>
+            </tr>
+            <tr>
+              <td><strong>Bounce</strong></td>
+              <td><code>transform</code></td>
+              <td><code>scale(0.5) cubic-bezier(...)</code></td>
+              <td>Smooth Custom Curve</td>
+              <td>Promotional offers, success popups</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="seo-h2">Common Mistakes & Edge Cases</h2>
+      <ul class="seo-list">
+        <li><strong>Failing to Handle Body Scroll:</strong> Leaving background scrolling active while a modal is open creates jarring user experiences. Always toggle `overflow: hidden;` on the `&lt;body&gt;` element when your modal opens.</li>
+        <li><strong>Z-Index Collisions:</strong> Placing your modal inside a parent container with an isolated stacking context (`transform`, `opacity`, or `filter`) can cause the modal to render behind other page elements. Always attach modals directly to `&lt;body&gt;` with a high `z-index`.</li>
+        <li><strong>Hardcoding Fixed Heights:</strong> Setting a rigid `height` on modal cards causes content clipping on smaller mobile viewports. Always rely on `max-width` and `padding` with flexible content heights.</li>
+        <li><strong>Neglecting Keyboard Accessibility:</strong> Users expect to close dialogs by pressing the `Esc` key. Ensure you attach a simple keydown listener in your JavaScript to remove the `.is-open` class when `Escape` is triggered.</li>
+      </ul>
+
+      <h2 class="seo-h2">Frequently Asked Questions</h2>
+      <h3 class="seo-h3">How do I center a modal popup on both mobile and desktop screens?</h3>
+      <p class="seo-p">The most reliable modern approach is using CSS Flexbox on the wrapper overlay: `display: flex; align-items: center; justify-content: center;`. Combined with padding on the container, this ensures the modal never touches screen edges on smaller mobile devices.</p>
+
+      <h3 class="seo-h3">Can I trigger this CSS modal without writing JavaScript?</h3>
+      <p class="seo-p">Yes! You can use the native HTML5 `&lt;dialog&gt;` element with its built-in `.showModal()` method, or use CSS checkbox hacks (`input[type="checkbox"]:checked ~ .modal-overlay`). However, adding a few lines of JavaScript gives you robust control over focus trapping and open/close event handling.</p>
+
+      <h3 class="seo-h3">What is the best way to handle background clicks to close the modal?</h3>
+      <p class="seo-p">In your JavaScript event listener, check if the clicked target is the overlay wrapper itself (`e.target === overlayElement`). If true, close the modal. This prevents clicks inside the modal card from accidentally dismissing the dialog.</p>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+
+  <script type="text/javascript">
+    function hexToRgba(hex, alpha) {
+      let c = hex.replace('#','');
+      if(c.length === 3) c = c.split('').map(x => x + x).join('');
+      const num = parseInt(c, 16);
+      return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`;
+    }
+
+    function updateModalBuilder() {
+      const anim = document.getElementById('animationType').value;
+      const overlayHex = document.getElementById('overlayColor').value;
+      const opacity = document.getElementById('overlayOpacity').value;
+      const modalBg = document.getElementById('modalBgColor').value;
+      const radius = document.getElementById('modalRadius').value;
+      const shadowKey = document.getElementById('modalShadow').value;
+      const width = document.getElementById('modalWidth').value;
+
+      // Update span indicators
+      document.getElementById('valAnim').innerText = document.getElementById('animationType').options[document.getElementById('animationType').selectedIndex].text;
+      const rgbaOverlay = hexToRgba(overlayHex, opacity);
+      document.getElementById('valOverlayColor').innerText = rgbaOverlay;
+      document.getElementById('valOverlayOpacity').innerText = opacity;
+      document.getElementById('valModalBg').innerText = modalBg;
+      document.getElementById('valRadius').innerText = radius + 'px';
+      document.getElementById('valShadow').innerText = document.getElementById('modalShadow').options[document.getElementById('modalShadow').selectedIndex].text.split(' ')[0];
+      document.getElementById('valWidth').innerText = width + 'px';
+
+      // Define Shadows
+      let shadowCss = '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)';
+      if (shadowKey === 'subtle') shadowCss = '0 10px 15px -3px rgba(0, 0, 0, 0.1)';
+      if (shadowKey === 'heavy') shadowCss = '0 25px 50px -12px rgba(0, 0, 0, 0.25)';
+      if (shadowKey === 'none') shadowCss = 'none';
+
+      // Apply to preview element
+      const simOverlay = document.getElementById('simOverlay');
+      const simModal = document.getElementById('simModal');
+
+      simOverlay.style.backgroundColor = rgbaOverlay;
+      simModal.style.backgroundColor = modalBg;
+      simModal.style.borderRadius = radius + 'px';
+      simModal.style.boxShadow = shadowCss;
+      simModal.style.maxWidth = width + 'px';
+
+      // Animation specific preview & code generation
+      let animCss = '';
+      let initialTransform = '';
+      let activeTransform = 'translate(0, 0) scale(1)';
+
+      if (anim === 'fade-scale') {
+        initialTransform = 'scale(0.9)';
+        simModal.style.transform = 'scale(1)';
+        simModal.style.transition = 'all 0.3s ease';
+        animCss = `/* Animation: Fade & Scale */
+.modal-overlay {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+.modal-card {
+  transform: scale(0.9);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.modal-overlay.is-open .modal-card {
+  transform: scale(1);
+}`;
+      } else if (anim === 'slide-down') {
+        simModal.style.transform = 'translateY(0)';
+        simModal.style.transition = 'all 0.3s ease';
+        animCss = `/* Animation: Slide Down */
+.modal-overlay {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+.modal-card {
+  transform: translateY(-40px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.modal-overlay.is-open .modal-card {
+  transform: translateY(0);
+}`;
+      } else if (anim === 'slide-up') {
+        simModal.style.transform = 'translateY(0)';
+        simModal.style.transition = 'all 0.3s ease';
+        animCss = `/* Animation: Slide Up */
+.modal-overlay {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+.modal-card {
+  transform: translateY(40px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.modal-overlay.is-open .modal-card {
+  transform: translateY(0);
+}`;
+      } else if (anim === 'bounce') {
+        simModal.style.transform = 'scale(1)';
+        simModal.style.transition = 'all 0.3s ease';
+        animCss = `/* Animation: Elastic Bounce */
+.modal-overlay {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+.modal-card {
+  transform: scale(0.5);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.modal-overlay.is-open .modal-card {
+  transform: scale(1);
+}`;
+      }
+
+      const fullCode = `<!-- HTML Markup Structure -->
+<div class="modal-overlay is-open" id="customModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <h3>Modal Heading</h3>
+    <p>Your modal dialog body content goes right here.</p>
+    <a href="#" class="modal-btn">Confirm Action</a>
+  </div>
+</div>
+
+/* CSS Stylesheet */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: ${rgbaOverlay};
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.modal-card {
+  background-color: ${modalBg};
+  width: 100%;
+  max-width: ${width}px;
+  padding: 30px;
+  border-radius: ${radius}px;
+  box-shadow: ${shadowCss};
+  position: relative;
+  box-sizing: border-box;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: none;
